@@ -2624,7 +2624,7 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
     <p class="say">Most real infrastructure is created from code. So a lot of load balancers are sitting on a ten-year-old default right now, and nobody chose that.</p>
     <p class="say">The fix is one line: name the policy explicitly in your templates. AWS says the same thing in its migration guide.</p>
     <ul><li>AWS: "Leaving policy choice as default or blank may cause regressions to older policies which optimize for backwards compatibility."</li>
-    <li>Terraform and Kubernetes are not named in AWS's sentence, and I could not confirm what they default to. So do not assume: set <code>ssl_policy</code> on the Terraform listener, or the <code>alb.ingress.kubernetes.io/ssl-policy</code> annotation for the AWS Load Balancer Controller, and check what is live with the loop from the "First, look" slide.</li>
+    <li>Terraform and Kubernetes are not named in AWS's sentence, and I could not confirm what they default to. So do not assume: set <code>ssl_policy</code> on the Terraform listener, or the <code>alb.ingress.kubernetes.io/ssl-policy</code> annotation for the AWS Load Balancer Controller, and check what is live with the loop from the "First, list your TLS policies" slide.</li>
     <li>Guardrail for later: there is an IAM condition key, elasticloadbalancing:SecurityPolicy, so an organization policy can refuse old policies outright.</li></ul>
   </aside>
 </section>
@@ -2660,7 +2660,7 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
   <aside class="notes">
     <p class="say">If you want it as a list, for any server, any cloud, here it is.</p>
     <p class="say">On. TLS 1.3. TLS 1.2 as a fallback, but only the suites with ECDHE and AES-GCM in the name. ECDHE is the key exchange that uses a fresh throwaway key per connection. AES-GCM is the modern way to run AES. And for key exchange, put the hybrid first: X25519MLKEM768. Then the classic curves after it, for clients that have not caught up.</p>
-    <p class="say">"But you said 256-bit curves are the suspects." Yes. Inside the hybrid, the ML-KEM half covers for the curve: an attacker has to break both. The plain curves stay only so older clients can still connect at all. Dropping them today would break real users over a risk nobody has demonstrated.</p>
+    <p class="say">"But you said 256-bit curves are the suspects." Yes. Inside the hybrid, the ML-KEM half covers for the curve: an attacker has to break both. The plain curves stay only so older clients can still connect at all. Dropping them today would break real users over a risk nobody has demonstrated. I show what that looks like right after the test.</p>
     <p class="say">Off. SSL 3, TLS 1.0 and 1.1. RSA key exchange: with it, anyone who records your traffic and later gets your private key can read all of it. CBC suites, 3DES and RC4, which are designs from the 1990s. And any 1024-bit key anywhere.</p>
     <p class="say">Notice what is not on the "off" list. Your RSA-2048 certificate. RSA for signatures is fine today. Nobody official has asked you to replace it, and there is no post-quantum certificate to replace it with yet.</p>
     <p class="say">The AWS policy we just set is exactly this list. So if you set that, you are done with this slide too.</p>
@@ -2757,6 +2757,57 @@ Protocol version: TLSv1.3
     <li>For calls your code makes to AWS: CloudTrail records tlsDetails.keyExchange for each API call.</li>
     <li>Cloudflare Radar has a public "does this host support post-quantum" checker.</li>
     <li>In a browser: the developer tools security panel shows the key exchange. Check the exact panel name on the recording machine before filming.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="hybrid-only" data-section="6 · What do I do?" data-title="Requiring the hybrid locks out older clients">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Requiring the hybrid locks out older clients</h2>
+    <div class="body" style="gap:48px;padding-bottom:84px">
+      <div style="flex:1.1;min-width:0;display:grid;gap:34px">
+        <pre class="code in" style="--d:.3s;font-size:26px;margin:0"><span class="c"># nginx: the hybrid and nothing else</span>
+ssl_ecdh_curve <span class="k">X25519MLKEM768</span>;
+<span data-step="1">
+<span class="c"># curl on Ubuntu 24.04 (OpenSSL 3.0)</span>
+$ curl https://example.com
+<span class="r">curl: (35) … sslv3 alert handshake failure</span></span></pre>
+        <div data-step="3" style="display:flex;gap:24px;align-items:center;padding-left:8px">
+          <p class="huge y" style="font-size:108px">27%</p>
+          <p style="margin:0;font-size:29px;line-height:1.25">of human traffic to Cloudflare still<br>connects without the hybrid<br><span class="dim tiny">Cloudflare, 1 Dec 2026</span></p>
+        </div>
+      </div>
+      <div class="card p" data-step="2" style="flex:1">
+        <h3>Also turned away</h3>
+        <ul class="chalk no" style="font-size:30px;gap:18px;margin-top:16px">
+          <li>Safari before iOS 26 and macOS 26</li>
+          <li>Java before 27</li>
+          <li>Anything on OpenSSL older than 3.5<br><span class="dim small">curl and Python on Ubuntu 24.04 or Debian 12</span></li>
+          <li class="q">Webhooks, monitors, customer integrations<br><span class="dim small">clients you cannot upgrade yourself</span></li>
+        </ul>
+      </div>
+      <p class="note-y" data-step="4">Put the hybrid first. Keep the plain curves as the fallback.</p>
+    </div>
+    <p class="src">Sources: <a href="https://support.apple.com/en-us/122756">Apple: iOS 26 and macOS 26</a> · <a href="https://openjdk.org/jeps/527">OpenJDK: JEP 527</a> · <a href="https://raw.githubusercontent.com/openssl/openssl/openssl-3.5/NEWS.md">OpenSSL 3.5 release notes</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare: PQ is still safe</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">AWS: key exchange groups by policy</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">One more question before we leave this setting, because it came up a lot this week. If the hybrid is the safe one, why keep the plain curves at all? Why not allow the hybrid and nothing else?</p>
+    <p class="say">Here is what that looks like in nginx: a curve list with one name in it. And here is what an older client gets. This is curl on Ubuntu 24.04. Handshake failure. It does not fall back, because you removed everything it could fall back to. There is no error page either, because the connection ends before HTTP starts.</p>
+    <p class="say">curl is not alone. Safari on any iPhone or Mac that is not on version 26 yet. Java before 27. Anything built on an OpenSSL older than 3.5, which is what Ubuntu 24.04 and Debian 12 ship. And then the clients you cannot upgrade yourself: the services that call your webhooks, your uptime monitor, your customers' integrations.</p>
+    <p class="say">Remember Cloudflare's 73 percent? Turn it around. 27 percent of human traffic still connects without the hybrid. For bots and API clients the share is higher.</p>
+    <p class="say">And you gain almost nothing for it. A client that supports the hybrid already gets it, because the server picks it first. Someone in the middle cannot quietly strip it out: TLS 1.3 signs the whole negotiation, so tampering makes the handshake fail. The only clients this changes anything for are the older ones, and for them the change is from "connected" to "cannot connect".</p>
+    <p class="say">So: hybrid first, plain curves after it. That is the list on the nginx slide, and it is what the AWS policy does. Remove the fallback later, when your logs show nobody is using it.</p>
+    <ul><li>I tested this. A server on OpenSSL 3.5.9 that accepts only X25519MLKEM768: curl 8.5 and Python on OpenSSL 3.0.13 (Ubuntu 24.04) fail with a handshake failure, and so does Java 21.0.13. Chromium 158, Go 1.24, Node 22 and Python on OpenSSL 3.5 connect. A Go server with CurvePreferences set to only the hybrid gives the same results.</li>
+    <li>With the plain curves added back after the hybrid, every one of those clients connects. Chromium still negotiates X25519MLKEM768. The older clients use X25519.</li>
+    <li>The test server was Node.js on OpenSSL 3.5.9, not nginx. nginx passes the <code>ssl_ecdh_curve</code> list to the same OpenSSL setting.</li>
+    <li>Leaving TLS 1.2 switched on does not rescue the older client. The hybrid only exists in TLS 1.3, so a TLS 1.2 handshake finds no curve it can use either. I tested that too.</li>
+    <li>The "sslv3" in curl's message is OpenSSL's old name for the alert. It does not mean SSL 3 was used.</li>
+    <li>On the server the failure is logged as "no suitable key share" (OpenSSL) or "no key exchanges supported by both client and server" (Go). A failed handshake never becomes an HTTP request, so it is not in your access log.</li>
+    <li>On an AWS load balancer you cannot make this mistake. Every policy with PQ in the name keeps the plain curves. Even the CNSA 2.0 policies for national security customers keep P-384 as a fallback.</li>
+    <li>CloudFront in front of your own server: AWS lists post-quantum for connections to the origin as <a href="https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/">"coming soon"</a>. A hybrid-only origin would turn CloudFront away.</li>
+    <li>How to know when the fallback can go: log the group each client negotiates. nginx: add <code>$ssl_curve</code> to the <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html">log format</a>. AWS: the <code>tls_keyexchange</code> field in <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-connection-logs.html">connection logs</a>. Failed handshakes are counted in the <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html">ClientTLSNegotiationErrorCount</a> metric.</li>
+    <li>Why the fallback does not weaken modern clients: the server signs a hash of the whole handshake, including the list of groups the client offered (<a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446</a>, section 4.4). Removing the hybrid from that list in transit means forging the signature in real time.</li>
+    <li>Where hybrid-only is reasonable today: a service where you control every client, such as calls between your own services.</li></ul>
   </aside>
 </section>
 
@@ -3462,7 +3513,7 @@ Subject: C = US, O = Example CA, CN = Issuing CA
   </div>
   <aside class="notes">
     <p class="say">Every link from every slide, in order. Pause here if you want to check my work. Please do.</p>
-    <ul><li>209 sources over two slides. Research cut-off: 7 December 2026. If you are watching later, check whether the labs have published details.</li>
+    <ul><li>213 sources over two slides. Research cut-off: 7 December 2026. If you are watching later, check whether the labs have published details.</li>
     <li>I could not open nsa.gov directly while preparing this. Quotes from the NSA advisory come from the White House PDF, the press release as reprinted, and summaries that agree with each other.</li></ul>
   </aside>
 </section>
@@ -3536,6 +3587,10 @@ Subject: C = US, O = Example CA, CN = Issuing CA
           <li><a href="https://tldr.fail/">tldr.fail</a> <span class="dim">tldr.fail</span></li>
           <li><a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">Microsoft: testing post-quantum TLS</a> <span class="dim">azure.github.io</span></li>
           <li><a href="https://radar.cloudflare.com/post-quantum">Cloudflare Radar: post-quantum test</a> <span class="dim">radar.cloudflare.com</span></li>
+          <li><a href="https://support.apple.com/en-us/122756">Apple: iOS 26 and macOS 26</a> <span class="dim">support.apple.com</span></li>
+          <li><a href="https://openjdk.org/jeps/527">OpenJDK: JEP 527</a> <span class="dim">openjdk.org</span></li>
+          <li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-connection-logs.html">connection logs</a> <span class="dim">docs.aws.amazon.com</span></li>
+          <li><a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html">ClientTLSNegotiationErrorCount</a> <span class="dim">docs.aws.amazon.com</span></li>
           <li><a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">CCADB notice</a> <span class="dim">groups.google.com</span></li>
           <li><a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let's Encrypt, Dec 3</a> <span class="dim">letsencrypt.org</span></li>
           <li><a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html">AWS ACM certificate types</a> <span class="dim">docs.aws.amazon.com</span></li>

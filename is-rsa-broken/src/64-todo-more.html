@@ -57,6 +57,57 @@ Protocol version: TLSv1.3
   </aside>
 </section>
 
+<section class="slide" id="hybrid-only" data-section="6 · What do I do?" data-title="Requiring the hybrid locks out older clients">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Requiring the hybrid locks out older clients</h2>
+    <div class="body" style="gap:48px;padding-bottom:84px">
+      <div style="flex:1.1;min-width:0;display:grid;gap:34px">
+        <pre class="code in" style="--d:.3s;font-size:26px;margin:0"><span class="c"># nginx: the hybrid and nothing else</span>
+ssl_ecdh_curve <span class="k">X25519MLKEM768</span>;
+<span data-step="1">
+<span class="c"># curl on Ubuntu 24.04 (OpenSSL 3.0)</span>
+$ curl https://example.com
+<span class="r">curl: (35) … sslv3 alert handshake failure</span></span></pre>
+        <div data-step="3" style="display:flex;gap:24px;align-items:center;padding-left:8px">
+          <p class="huge y" style="font-size:108px">27%</p>
+          <p style="margin:0;font-size:29px;line-height:1.25">of human traffic to Cloudflare still<br>connects without the hybrid<br><span class="dim tiny">Cloudflare, 1 Dec 2026</span></p>
+        </div>
+      </div>
+      <div class="card p" data-step="2" style="flex:1">
+        <h3>Also turned away</h3>
+        <ul class="chalk no" style="font-size:30px;gap:18px;margin-top:16px">
+          <li>Safari before iOS 26 and macOS 26</li>
+          <li>Java before 27</li>
+          <li>Anything on OpenSSL older than 3.5<br><span class="dim small">curl and Python on Ubuntu 24.04 or Debian 12</span></li>
+          <li class="q">Webhooks, monitors, customer integrations<br><span class="dim small">clients you cannot upgrade yourself</span></li>
+        </ul>
+      </div>
+      <p class="note-y" data-step="4">Put the hybrid first. Keep the plain curves as the fallback.</p>
+    </div>
+    <p class="src">Sources: <a href="https://support.apple.com/en-us/122756">Apple: iOS 26 and macOS 26</a> · <a href="https://openjdk.org/jeps/527">OpenJDK: JEP 527</a> · <a href="https://raw.githubusercontent.com/openssl/openssl/openssl-3.5/NEWS.md">OpenSSL 3.5 release notes</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare: PQ is still safe</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">AWS: key exchange groups by policy</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">One more question before we leave this setting, because it came up a lot this week. If the hybrid is the safe one, why keep the plain curves at all? Why not allow the hybrid and nothing else?</p>
+    <p class="say">Here is what that looks like in nginx: a curve list with one name in it. And here is what an older client gets. This is curl on Ubuntu 24.04. Handshake failure. It does not fall back, because you removed everything it could fall back to. There is no error page either, because the connection ends before HTTP starts.</p>
+    <p class="say">curl is not alone. Safari on any iPhone or Mac that is not on version 26 yet. Java before 27. Anything built on an OpenSSL older than 3.5, which is what Ubuntu 24.04 and Debian 12 ship. And then the clients you cannot upgrade yourself: the services that call your webhooks, your uptime monitor, your customers' integrations.</p>
+    <p class="say">Remember Cloudflare's 73 percent? Turn it around. 27 percent of human traffic still connects without the hybrid. For bots and API clients the share is higher.</p>
+    <p class="say">And you gain almost nothing for it. A client that supports the hybrid already gets it, because the server picks it first. Someone in the middle cannot quietly strip it out: TLS 1.3 signs the whole negotiation, so tampering makes the handshake fail. The only clients this changes anything for are the older ones, and for them the change is from "connected" to "cannot connect".</p>
+    <p class="say">So: hybrid first, plain curves after it. That is the list on the nginx slide, and it is what the AWS policy does. Remove the fallback later, when your logs show nobody is using it.</p>
+    <ul><li>I tested this. A server on OpenSSL 3.5.9 that accepts only X25519MLKEM768: curl 8.5 and Python on OpenSSL 3.0.13 (Ubuntu 24.04) fail with a handshake failure, and so does Java 21.0.13. Chromium 158, Go 1.24, Node 22 and Python on OpenSSL 3.5 connect. A Go server with CurvePreferences set to only the hybrid gives the same results.</li>
+    <li>With the plain curves added back after the hybrid, every one of those clients connects. Chromium still negotiates X25519MLKEM768. The older clients use X25519.</li>
+    <li>The test server was Node.js on OpenSSL 3.5.9, not nginx. nginx passes the <code>ssl_ecdh_curve</code> list to the same OpenSSL setting.</li>
+    <li>Leaving TLS 1.2 switched on does not rescue the older client. The hybrid only exists in TLS 1.3, so a TLS 1.2 handshake finds no curve it can use either. I tested that too.</li>
+    <li>The "sslv3" in curl's message is OpenSSL's old name for the alert. It does not mean SSL 3 was used.</li>
+    <li>On the server the failure is logged as "no suitable key share" (OpenSSL) or "no key exchanges supported by both client and server" (Go). A failed handshake never becomes an HTTP request, so it is not in your access log.</li>
+    <li>On an AWS load balancer you cannot make this mistake. Every policy with PQ in the name keeps the plain curves. Even the CNSA 2.0 policies for national security customers keep P-384 as a fallback.</li>
+    <li>CloudFront in front of your own server: AWS lists post-quantum for connections to the origin as <a href="https://aws.amazon.com/security/post-quantum-cryptography/aws-pq-readiness-confidentiality/">"coming soon"</a>. A hybrid-only origin would turn CloudFront away.</li>
+    <li>How to know when the fallback can go: log the group each client negotiates. nginx: add <code>$ssl_curve</code> to the <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html">log format</a>. AWS: the <code>tls_keyexchange</code> field in <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-connection-logs.html">connection logs</a>. Failed handshakes are counted in the <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html">ClientTLSNegotiationErrorCount</a> metric.</li>
+    <li>Why the fallback does not weaken modern clients: the server signs a hash of the whole handshake, including the list of groups the client offered (<a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446</a>, section 4.4). Removing the hybrid from that list in transit means forging the signature in real time.</li>
+    <li>Where hybrid-only is reasonable today: a service where you control every client, such as calls between your own services.</li></ul>
+  </aside>
+</section>
+
 <section class="slide" id="certs" data-section="6 · What do I do?" data-title="Certificates: check before 15 March 2027">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
