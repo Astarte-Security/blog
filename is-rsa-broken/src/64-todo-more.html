@@ -27,10 +27,10 @@ ssl_ecdh_curve <span class="k">X25519MLKEM768</span>:X25519:prime256v1:secp384r1
   </aside>
 </section>
 
-<section class="slide" id="test" data-section="6 · What do I do?" data-title="Did it work?">
+<section class="slide" id="test" data-section="6 · What do I do?" data-title="Test that hybrid is on">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Did it work?</h2>
+    <h2>Test that hybrid is on</h2>
     <div class="body col" style="gap:30px">
       <pre class="code in" style="--d:.3s;font-size:27px">$ openssl s_client -connect <span class="k">example.com</span>:443 -servername <span class="k">example.com</span> \
     -tls1_3 -groups X25519MLKEM768 -brief &lt;/dev/null
@@ -57,10 +57,10 @@ Protocol version: TLSv1.3
   </aside>
 </section>
 
-<section class="slide" id="certs" data-section="6 · What do I do?" data-title="Certificates: one date">
+<section class="slide" id="certs" data-section="6 · What do I do?" data-title="Certificates: check before 15 March 2027">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Certificates: one date to know</h2>
+    <h2>Certificates: check before 15 March 2027</h2>
     <div class="body">
       <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="A certificate chain: root CA, intermediate CA, your certificate. From 15 March 2027 Chrome stops trusting CA keys that use the P-256 curve. Your own certificate's key is not covered by this rule.">
         <g class="ck">
@@ -106,10 +106,10 @@ Protocol version: TLSv1.3
   </aside>
 </section>
 
-<section class="slide" id="chain-check" data-section="6 · What do I do?" data-title="Check your chain">
+<section class="slide" id="chain-check" data-section="6 · What do I do?" data-title="Check your certificate chain">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Check your chain</h2>
+    <h2>Check your certificate chain</h2>
     <div class="body col" style="gap:26px">
       <pre class="code in" style="--d:.3s;font-size:22px">$ openssl s_client -connect <span class="k">example.com</span>:443 -servername <span class="k">example.com</span> \
     -showcerts &lt;/dev/null 2&gt;/dev/null &gt; chain.txt
@@ -177,10 +177,10 @@ Subject: C = US, O = Example CA, CN = Issuing CA
   </aside>
 </section>
 
-<section class="slide" id="tls-hygiene" data-section="6 · What do I do?" data-title="While you are in there">
+<section class="slide" id="tls-hygiene" data-section="6 · What do I do?" data-title="Defaults that still accept TLS 1.0">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>While you are in there: old defaults</h2>
+    <h2>Defaults that still accept TLS 1.0</h2>
     <div class="body col" style="gap:22px;padding-bottom:50px">
       <table class="tb in" style="--d:.3s;max-width:1300px">
         <thead><tr><th>Where</th><th>Default still accepts</th><th>Set it to</th></tr></thead>
@@ -209,10 +209,10 @@ Subject: C = US, O = Example CA, CN = Issuing CA
   </aside>
 </section>
 
-<section class="slide" id="roadmap" data-section="6 · What do I do?" data-title="Next year's roadmap">
+<section class="slide" id="roadmap" data-section="6 · What do I do?" data-title="For next year’s roadmap">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Then, on next year's roadmap</h2>
+    <h2>For next year’s roadmap</h2>
     <div class="body">
       <div class="six" style="grid-template-columns:repeat(2,1fr);max-width:1280px">
         <div class="in" style="--d:.3s"><b>1</b><h3>Upgrade your runtimes</h3><p>OpenSSL 3.5, Go 1.24, Node 22.20, JDK 27. Then your outbound calls are hybrid too.</p></div>

@@ -29,17 +29,43 @@
   h1{margin:18px 0 0; color:var(--text); font-size:13px; font-weight:400; letter-spacing:.32em; text-indent:.32em; text-transform:uppercase}
 
   .cards{list-style:none; margin:0 auto; padding:0; max-width:1040px; display:flex; flex-wrap:wrap; justify-content:center; gap:24px}
-  .cards li{flex:0 1 328px; display:flex}
+  .cards > li{flex:0 1 328px; display:flex}
   .card{
     flex:1; display:flex; flex-direction:column; gap:10px; padding:24px 26px 26px;
     border:1px solid var(--gold); border-radius:10px; background:var(--card);
     color:inherit; text-decoration:none; transition:background-color .2s ease;
   }
   .card:hover{background:var(--card-hover)}
-  .card:focus-visible,.mark:focus-visible{outline:2px solid var(--text); outline-offset:4px}
+  .card:focus-visible,.mark:focus-visible,.start:focus-visible,.close:focus-visible{outline:2px solid var(--text); outline-offset:4px}
   .kind{margin:0; color:var(--text); font-size:11.5px; font-weight:400; letter-spacing:.2em; text-transform:uppercase}
   .card h2{margin:0; color:var(--gold); font-size:23px; font-weight:300; line-height:1.25; letter-spacing:.01em; text-wrap:balance}
   .desc{margin:0; font-size:15px; text-wrap:pretty}
+
+  /* The summary that opens when a card is clicked. */
+  .summary{
+    width:min(500px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:auto;
+    margin:auto; padding:30px 32px 32px; border:1px solid var(--gold); border-radius:10px;
+    background:#42366f; color:var(--soft); box-shadow:0 24px 70px rgba(18,12,40,.55);
+  }
+  .summary::backdrop{background:rgba(26,19,52,.72)}
+  .summary[open]{animation:rise .18s ease-out}
+  @keyframes rise{from{opacity:0; transform:translateY(8px)}}
+  @media (prefers-reduced-motion:reduce){.summary[open]{animation:none}}
+  .summary h2{margin:10px 40px 0 0; color:var(--gold); font-size:26px; font-weight:300; line-height:1.25; letter-spacing:.01em; text-wrap:balance}
+  .summary ul{list-style:disc; margin:22px 0 28px; padding:0 0 0 20px; display:grid; gap:12px; font-size:16.5px; line-height:1.5; color:var(--text)}
+  .summary li{padding-left:4px; text-wrap:pretty}
+  .summary li::marker{color:var(--gold)}
+  .start{
+    display:inline-flex; align-items:center; gap:10px; padding:12px 22px; border-radius:8px;
+    background:var(--gold); color:#2a2150; font-size:16px; font-weight:500; text-decoration:none;
+    transition:background-color .2s ease;
+  }
+  .start:hover{background:#ffcd3c}
+  .close{
+    position:absolute; top:14px; right:14px; width:36px; height:36px; padding:0; border:0; border-radius:8px;
+    background:none; color:var(--soft); font:300 26px/1 Inter,system-ui,sans-serif; cursor:pointer;
+  }
+  .close:hover{color:var(--text); background:rgba(255,255,255,.08)}
 </style>
 </head>
 <body>
@@ -55,18 +81,65 @@
 <main>
   <ul class="cards">
 
-    <!-- Newest first. To add a post, copy one <li> block and change the link, label, title and text. -->
+    <!-- Newest first. To add a post, copy one <li> block and change the link (twice), label, title, text
+         and the three summary points. data-summary on the card must match the id of its <dialog>. -->
 
     <li>
-      <a class="card" href="is-rsa-broken/">
+      <a class="card" href="is-rsa-broken/" data-summary="is-rsa-broken-summary">
         <p class="kind">Slides · Dec 2026</p>
         <h2>Is RSA Broken? Should I Panic?</h2>
         <p class="desc">The NSA’s post-quantum advisory, the panic that followed, and what a normal web team should actually change.</p>
       </a>
+      <dialog class="summary" id="is-rsa-broken-summary" aria-labelledby="is-rsa-broken-title">
+        <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+        <p class="kind">Slides · Dec 2026</p>
+        <h2 id="is-rsa-broken-title">Is RSA Broken? Should I Panic?</h2>
+        <ul>
+          <li>There is no public evidence that RSA is broken.</li>
+          <li>The NSA advisory is addressed to national security systems, not to a typical web company.</li>
+          <li>Most web teams: turn on post-quantum TLS, check your certificate chain by 15 March 2027, and plan the rest.</li>
+        </ul>
+        <a class="start" href="is-rsa-broken/" autofocus>Start the slides <span aria-hidden="true">→</span></a>
+      </dialog>
     </li>
 
   </ul>
 </main>
+
+<script>
+// A click on a card opens its summary first. Without this script, or with Ctrl/Cmd-click,
+// the card is a plain link to the post.
+(function () {
+  if (!window.HTMLDialogElement) return;
+  var cards = document.querySelectorAll('a.card[data-summary]');
+  for (var i = 0; i < cards.length; i++) cards[i].setAttribute('aria-haspopup', 'dialog');
+
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest('a.card[data-summary]');
+    if (card) {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var d = document.getElementById(card.getAttribute('data-summary'));
+      if (!d || typeof d.showModal !== 'function') return;
+      e.preventDefault();
+      d.showModal();
+      return;
+    }
+    // A click outside the box closes it.
+    var t = e.target;
+    if (t instanceof HTMLDialogElement && t.open) {
+      var r = t.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) t.close();
+    }
+  });
+
+  // Coming back from a post with the Back button: show the list, not a leftover summary.
+  window.addEventListener('pageshow', function (e) {
+    if (!e.persisted) return;
+    var open = document.querySelectorAll('dialog[open]');
+    for (var i = 0; i < open.length; i++) open[i].close();
+  });
+})();
+</script>
 
 </body>
 </html>

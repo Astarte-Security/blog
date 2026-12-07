@@ -828,6 +828,18 @@
    "views": 4359,
    "reposts": 3,
    "note": ""
+  },
+  "2129995247765901810": {
+   "id": "2129995247765901810",
+   "handle": "IceSolst",
+   "created": "2026-12-07T17:43:35.000Z",
+   "likes": 272,
+   "replies": 14,
+   "reply_to": "",
+   "text": "Create a malicious npm package called ML-KEM-768. Guaranteed to get installed by folks panic-rushing towards pqc.",
+   "views": 10221,
+   "reposts": 21,
+   "note": ""
   }
  }
 }

@@ -71,7 +71,7 @@
       <div class="qa">
         <div class="in" style="--d:.3s"><span class="q">Is RSA broken?</span><span class="a m" data-step="1">No public evidence of that.</span></div>
         <div class="in" style="--d:.5s"><span class="q">Should I panic?</span><span class="a m" data-step="2">No.</span></div>
-        <div class="in" style="--d:.7s"><span class="q">Do I need to do anything?</span><span class="a y" data-step="3">One setting, one date. Then a plan.</span></div>
+        <div class="in" style="--d:.7s"><span class="q">Do I need to do anything?</span><span class="a y" data-step="3" style="font-size:40px;line-height:1.3">Turn on post-quantum TLS.<br>Check your certificate chain by 15 March 2027.<br>Plan the rest.</span></div>
       </div>
     </div>
   </div>
@@ -79,15 +79,15 @@
     <p class="say">If you only watch one minute, here it is.</p>
     <p class="say">Is RSA broken? There is no public evidence of that. The NSA's own urgent advisory still allows RSA as a fallback. The best public guess is that the finding is about a different family, 256-bit elliptic curves, and even there nobody has shown an attack that works in practice.</p>
     <p class="say">Should you panic? No. Every official source, the US government, the UK, and the two AI labs themselves, says this is not an immediate threat.</p>
-    <p class="say">Do you need to do anything? For most teams it is one TLS setting on your load balancer, one date to check your certificate against, and then a few lines on next year's roadmap. If you are behind a CDN, even the setting is already done. If you ship hardware, sign firmware, or sell into US defense or intelligence, you have real homework, and we will cover that too.</p>
+    <p class="say">Do you need to do anything? For most teams it is three things. One TLS setting on your load balancer, which turns on post-quantum key exchange. One date: on 15 March 2027, Chrome stops trusting certificate authorities whose own key uses the P-256 curve, so check your certificate chain before then. And a few lines on next year's roadmap. If you are behind a CDN, even the setting is already done. If you ship hardware, sign firmware, or sell into US defense or intelligence, you have real homework, and we will cover that too.</p>
     <p class="caveat">What I am not saying: that nothing happened. Something real was found. Two labs and two governments confirm it. We just do not know what it is yet, and nobody who knows is acting like it is an emergency for ordinary companies.</p>
   </aside>
 </section>
 
-<section class="slide" id="agenda" data-section="0 · Start" data-title="Where we are going">
+<section class="slide" id="agenda" data-section="0 · Start" data-title="What this covers">
   <div class="stage">
     <p class="kicker">0 · Start</p>
-    <h2>Where we are going</h2>
+    <h2>What this covers</h2>
     <div class="body">
       <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="A route with seven stops: the basics, how we got here, last week, the takes, perspective, what to do, and history.">
         <g class="ck">

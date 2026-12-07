@@ -1,7 +1,7 @@
-<section class="slide" id="path" data-section="6 · What do I do?" data-title="Where the crypto lives">
+<section class="slide" id="path" data-section="6 · What do I do?" data-title="Where your app uses crypto">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Where the crypto lives in your app</h2>
+    <h2>Where your app uses crypto</h2>
     <div class="body">
       <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="Request path: browser to load balancer or CDN to your app, then to AWS APIs, a database, and data at rest. The browser, AWS APIs and data at rest are already handled. The TLS policy on the load balancer is yours to set. The internal hops go on the roadmap.">
         <g class="ck">
@@ -94,10 +94,10 @@
   </aside>
 </section>
 
-<section class="slide" id="alb-look" data-section="6 · What do I do?" data-title="First, look">
+<section class="slide" id="alb-look" data-section="6 · What do I do?" data-title="First, list your TLS policies">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>First, look</h2>
+    <h2>First, list your TLS policies</h2>
     <div class="body col" style="gap:30px">
       <pre class="code in" style="--d:.3s;font-size:26px"><span class="c"># every listener in this region, and its TLS policy</span>
 for lb in $(aws elbv2 describe-load-balancers \
@@ -123,10 +123,10 @@ done</pre>
   </aside>
 </section>
 
-<section class="slide" id="alb" data-section="6 · What do I do?" data-title="The ten-minute change">
+<section class="slide" id="alb" data-section="6 · What do I do?" data-title="Then switch to the hybrid policy">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>The ten-minute change</h2>
+    <h2>Then switch to the hybrid policy</h2>
     <div class="body col" style="gap:30px">
       <pre class="code in" style="--d:.3s;font-size:28px"><span class="c"># switch a listener to the policy AWS recommends</span>
 aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
@@ -154,10 +154,10 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
   </aside>
 </section>
 
-<section class="slide" id="cost" data-section="6 · What do I do?" data-title="What does it cost?">
+<section class="slide" id="cost" data-section="6 · What do I do?" data-title="What does hybrid cost?">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>What does the hybrid cost?</h2>
+    <h2>What does hybrid cost?</h2>
     <div class="body" style="gap:80px">
       <div class="in" style="--d:.3s;text-align:center"><p class="huge" style="font-size:120px">+1.6 kB</p><p class="dim" style="margin:14px 0 0">per new connection</p></div>
       <div data-step="1" style="text-align:center"><p class="huge" style="font-size:120px">+0.1 ms</p><p class="dim" style="margin:14px 0 0">of CPU per handshake</p></div>
@@ -175,10 +175,10 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
   </aside>
 </section>
 
-<section class="slide" id="iac-trap" data-section="6 · What do I do?" data-title="Mind the default">
+<section class="slide" id="iac-trap" data-section="6 · What do I do?" data-title="Templates default to a 2016 policy">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>Mind the default</h2>
+    <h2>Templates default to a 2016 policy</h2>
     <div class="body" style="padding-bottom:70px">
       <svg class="dg" viewBox="0 0 1400 470" width="1400" height="470" role="img" aria-label="A new HTTPS listener created in the AWS console defaults to the 2025 post-quantum policy. One created by the CLI, CloudFormation or the CDK defaults to the 2016 policy, which allows TLS 1.0 and has no TLS 1.3.">
         <g class="ck">
@@ -214,10 +214,10 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
   </aside>
 </section>
 
-<section class="slide" id="ciphers" data-section="6 · What do I do?" data-title="On and off">
+<section class="slide" id="ciphers" data-section="6 · What do I do?" data-title="TLS settings: on and off">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>What should be on, what should be off</h2>
+    <h2>TLS settings: what to turn on and off</h2>
     <div class="body" style="padding-bottom:56px">
       <div class="cols" style="gap:60px;align-items:stretch">
         <div class="card m in" style="--d:.3s">
@@ -257,10 +257,10 @@ aws elbv2 modify-listener --listener-arn &lt;listener-arn&gt; \
   </aside>
 </section>
 
-<section class="slide" id="not-alb" data-section="6 · What do I do?" data-title="A different front door?">
+<section class="slide" id="not-alb" data-section="6 · What do I do?" data-title="TLS ends somewhere else?">
   <div class="stage">
     <p class="kicker">6 · What do I do?</p>
-    <h2>A different front door?</h2>
+    <h2>TLS ends somewhere else?</h2>
     <div class="body col" style="gap:22px;padding-bottom:40px">
       <table class="tb in" style="--d:.3s;max-width:1380px;font-size:30px">
         <thead><tr><th>TLS ends at</th><th>Hybrid key exchange</th></tr></thead>

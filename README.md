@@ -16,7 +16,10 @@ Every post lives in its own folder with an `index.html`, so its address is `/<fo
 ## Add a post
 
 1. Put the post in a new folder with an `index.html`.
-2. In the landing page, copy one `<li>` card, put it first, and change the link, label, title and text.
+2. In the landing page, copy one `<li>` block and put it first. The block holds the card and the short summary that opens when the card is clicked. Change the link (it appears twice), the label, the title, the text and the three summary points.
+3. Give the summary its own `id`, and put the same value in `data-summary` on the card.
+
+A click on a card opens the summary, and its "Start the slides" button opens the post. With JavaScript off, the card links straight to the post.
 
 Links on the landing page are relative, so the site works at any address.
 
