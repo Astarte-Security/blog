@@ -230,33 +230,38 @@
   </aside>
 </section>
 
-<section class="slide" id="take-balance" data-section="4 · The takes" data-title="Nadim Kobeissi: weakened, not broken">
+<section class="slide" id="take-years" data-section="4 · The takes" data-title="Former CISA director: migrations take years">
   <div class="stage">
     <p class="kicker">4 · The takes</p>
-    <h2>Nadim Kobeissi: weakened, not broken</h2>
-    <div class="body col" style="gap:40px">
-      <x-tweet id="2128769567778312276" class="stamped in" style="--d:.3s;max-width:1120px;font-size:28px">
-        <p>As of right now, everything points to 128-bit security elliptic curves being partially weakened without being broken outright.</p>
-        <p>There is absolutely no reason to think that these curves are practically broken today.</p>
-        <p>However, all signs point to a significant reduction in the security margin such that migration within the next two to three years is necessary.</p>
-        <p><mark class="pk">Calling them broken today is irresponsible.</mark> <mark>Delaying a migration beyond two-three years is equally irresponsible.</mark></p>
+    <h2>Former CISA director: migrations take years</h2>
+    <div class="body col" style="gap:32px">
+      <x-tweet id="2128262749243204093" class="stamped in" style="--d:.3s;max-width:1120px;font-size:27px">
+        <p><span class="cut">[…]</span> The UK NCSC's more measured statement, keeping its <mark>2031 deadline for the highest-priority systems</mark>, is worth pointing out, too. It supports the idea that today's systems aren't at risk... yet. <mark class="pk">But these migrations take years, so hitting 2031 means starting now.</mark> <span class="cut">[…]</span></p>
         <span class="stamp ok abs" data-step="1">valid</span>
       </x-tweet>
-      <p data-step="2" class="lead">For your migration, the unit is <span class="y">years</span>. Not days.</p>
+      <figure class="paper xs r" data-step="2" style="max-width:1000px">
+        <blockquote>“…with a particular focus on completing the highest priority actions by <mark>1st January 2031</mark>. […] For most users and systems, it remains important to improve their overall cyber resilience, while ensuring <mark>a measured approach to PQC migration</mark> is taken.”</blockquote>
+        <figcaption>The statement he points to: Richard Horne, CEO of the UK National Cyber Security Centre, Dec 2</figcaption>
+      </figure>
+      <p data-step="3" class="lead">For your migration, the unit is <span class="y">years</span>. Not days.</p>
     </div>
-    <p class="src">Sources: <a href="https://x.com/kaepora/status/2128769567778312276">Kobeissi on X, Dec 4</a> · <a href="https://x.com/C_C_Krebs/status/2128939252725461323">Chris Krebs: “Keep Calm and Migrate On. Just faster.”</a> · <a href="https://soatok.blog/2026/12/02/rumors-will-metastasize/">Soatok: “Rumors will metastasize”</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: the long version, with dates</a></p>
+    <p class="src">Sources: <a href="https://x.com/C_C_Krebs/status/2128262749243204093">Chris Krebs on X, Dec 2</a> · <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK NCSC statement, Dec 2</a> · <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">UK NCSC: migration timelines</a> · <a href="https://x.com/C_C_Krebs/status/2128939252725461323">Krebs, Dec 4: “Keep Calm and Migrate On. Just faster.”</a></p>
   </div>
   <aside class="notes">
-    <p class="say">If you want one line to send your boss, this is it. From Nadim Kobeissi, who spent the first two days of the week as the loudest skeptic and then updated in public as evidence came in, which is to his credit.</p>
-    <p class="say">"Calling them broken today is irresponsible. Delaying a migration beyond two to three years is equally irresponsible."</p>
-    <p class="say">Both halves. Not broken today. Do not sit on it for five years either. And look at the unit he picked. Years.</p>
+    <p class="say">If you want one line to send your boss, this is my pick. Chris Krebs was the first director of CISA, the US agency that co-signed last week's government statement. He posted this on the day of the advisory.</p>
+    <p class="say">He points at the UK. The UK's National Cyber Security Centre answered the NSA advisory the same day and kept its date: highest-priority systems by 2031. Then his line. "These migrations take years, so hitting 2031 means starting now."</p>
+    <p class="say">Both halves. Today's systems are not at risk yet. And you start now, because the work is slow. Look at the unit he picked. Years.</p>
+    <p class="say">Here is the UK statement itself. Highest priority actions by the first of January 2031. That is four years away, and it is the date for the most important systems. Then the sentence for the rest of us: for most users and systems, improve your overall cyber resilience, and take a measured approach to the migration.</p>
+    <p class="say">The UK agency is not playing this down. Its chief technology officer is the one who told reporters the discovery is new and valid. Same agency, and the date is still 2031.</p>
     <p class="say">That lines up with what the people who have seen the findings actually did. The labs moved their own deadline to the first half of 2027. Cloudflare moved from 2029 to 2027.</p>
     <p class="say">The one fast mover is Chrome. Its date is March 15, and because certificates last ninety days, certificate authorities have to switch within about ten days. That is as fast as the web's plumbing can move without breaking sites. It is still a scheduled change with notice, done by a handful of companies. It is not something you patch tonight.</p>
-    <ul><li>Full post: "As of right now, everything points to 128-bit security elliptic curves being partially weakened without being broken outright. There is absolutely no reason to think that these curves are practically broken today. However, all signs point to a significant reduction in the security margin such that migration within the next two to three years is necessary."</li>
-    <li>The "two to three years" is his estimate, not an official number. His firm's write-up turns it into dates: aim for December 2028, finish by December 2029, for systems that depend on these curves alone. It adds: "The NSA sets no such deadline in its advisory."</li>
-    <li>What "depend on these curves alone" means for a web app: the TLS key exchange before you switch on the hybrid, and later your certificates and token-signing keys. The first is today's ten-minute change. The others arrive through your vendors.</li>
-    <li>Valsorda on Chrome: "Chrome's actual deadline is not in three months. It's in 10 days. … This is as fast as anything can move without breaking millions of websites."</li>
-    <li>Chris Krebs, first director of CISA: "A weakness in cryptography doesn't necessarily translate into a practical attack against deployed systems. … Keep Calm and Migrate On. Just faster."</li></ul>
+    <ul><li>The NCSC statement, first sentence in full: "Today's advisory from our US counterparts, NSA, which discusses a threat to certain forms of cryptographic systems currently in use, reflects the importance of our advice that organisations with high value data, running critical systems, or with complex technical dependencies, should be working towards the NCSC's advised timelines to post-quantum cryptography (PQC) migration, with a particular focus on completing the highest priority actions by 1st January 2031."</li>
+    <li>The same statement says what to do now: "adopting the NCSC's recommendation PQC profiles for Transport Layer Security (TLS) and ensuring you understand your cloud provider's plans for PQC." That is the TLS setting and the vendor check from Part 6.</li>
+    <li>The NCSC's milestones date from March 2025: by 2028, find where you use cryptography and write a plan. By 2031, migrate the highest-priority systems. By 2035, finish.</li>
+    <li>Two days later Krebs tightened one line of his post: "A weakness in cryptography doesn't necessarily translate into a practical attack against deployed systems. We haven't seen the latter demonstrated publicly. But given how long these migrations take, it would be galactically stupid to wait for one. … Keep Calm and Migrate On. Just faster."</li>
+    <li>The same post says "Q-day keeps getting closer", which is the day a quantum computer can break today's keys. The labs later described a weakness in the math, on ordinary computers. His point about timelines holds either way.</li>
+    <li>What "starting now" means for a web app: the TLS key exchange today, which is the ten-minute change. Certificates and token-signing keys come later, through your vendors.</li>
+    <li>Valsorda on Chrome: "Chrome's actual deadline is not in three months. It's in 10 days. … This is as fast as anything can move without breaking millions of websites."</li></ul>
   </aside>
 </section>
 

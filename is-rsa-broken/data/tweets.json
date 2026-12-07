@@ -648,9 +648,12 @@
    "handle": "C_C_Krebs",
    "created": "2026-12-02T22:59:15.000Z",
    "likes": 285,
-   "replies": null,
+   "replies": 16,
    "reply_to": "",
-   "text": "Another newsy few days in AI cyber land. Here's my take:\n\nMonday's lattice papers from @Anthropic were theoretical and galactically impractical. The new quantum-safe standards stand, and the experts who reviewed the work said keep migrating.\n\nAlong those lines, I don't read"
+   "text": "Another newsy few days in AI cyber land. Here's my take:\n\nMonday's lattice papers from @Anthropic were theoretical and galactically impractical. The new quantum-safe standards stand, and the experts who reviewed the work said keep migrating.\n\nAlong those lines, I don't read today's NSA advisory as saying our encryption is broken. Whether it's driven by the lattice work (unlikely), the AI discoveries companies disclosed to the government (which officials say don't pose an immediate, widespread threat), or the general direction of travel in cryptanalysis, the message is that the clock is ticking. AI is accelerating the hunt for weaknesses, whether it speeds the path to quantum computers or finds a way around the math without them. Either way, Q-day keeps getting closer. \n\nIt's also meant, by design, to light a fire under organizations that aren't moving fast enough or haven't secured the budget to move at all. The message: get off old protocols and onto quantum-resistant ones.\n\nThe UK NCSC's more measured statement, keeping its 2031 deadline for the highest-priority systems, is worth pointing out, too. It supports the idea that today's systems aren't at risk... yet. But these migrations take years, so hitting 2031 means starting now. Back on this side of the pond, I suspect CISA is taking a hard look at requirements that put federal agencies on a set schedule. Watch for more guidance.\n\nLooking out, there's clearly more research where all this came from, and some (most?) of it will be published as it's reviewed. But where findings touch systems in use today, I'd expect the technical details or proofs to lag a bit. That's just prompting fodder for China.\n\nOn that note, one more reminder of why we have to keep our frontier AI edge. It buys us time, and every month counts. It's also why export controls on advanced AI chips matter: they keep the gap.",
+   "views": 56315,
+   "reposts": 86,
+   "note": ""
   },
   "2128941103760220336": {
    "id": "2128941103760220336",
