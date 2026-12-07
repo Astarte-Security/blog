@@ -1,0 +1,142 @@
+<section class="slide" id="lastweek" data-section="3 · Last week" data-title="Six days">
+  <div class="stage center">
+    <p class="kicker in" style="--d:.2s">3 · Last week</p>
+    <p class="huge in" style="--d:.4s">Six days</p>
+    <p class="sub in" style="--d:.9s;font-size:38px">November 30 to December 5, 2026. In order.</p>
+  </div>
+  <aside class="notes">
+    <p class="say">Section three. Six days, in order. The order matters, because two separate stories landed on top of each other and most of the confusion comes from mixing them up.</p>
+  </aside>
+</section>
+
+<section class="slide" id="rumours" data-section="3 · Last week" data-title="First, a rumour">
+  <div class="stage">
+    <p class="kicker">3 · Last week · late November</p>
+    <h2>First, a rumour</h2>
+    <div class="body" style="gap:44px">
+      <svg class="dg in" viewBox="0 0 430 360" width="430" height="360" style="--d:.3s;flex:none" role="img" aria-label="A speech bubble with the rumour: an AI lab cracked RSA-2048.">
+        <g class="ck"><path class="ln draw s-p" d="M30 40 H400 a16 16 0 0 1 16 16 V210 a16 16 0 0 1 -16 16 H150 L96 290 L104 226 H30 a16 16 0 0 1 -16 -16 V56 a16 16 0 0 1 16 -16 Z" style="--d:.3s;--t:1.2s"/></g>
+        <g class="in" style="--d:.8s"><text x="215" y="104" class="mid lbl-l f-p">“An AI lab</text><text x="215" y="148" class="mid lbl-l f-p">cracked RSA-2048”</text><text x="215" y="196" class="mid lbl-s f-d">posts on X, from mid-November</text><text x="215" y="340" class="mid lbl-s f-d">no source, no paper, no proof</text></g>
+      </svg>
+      <div style="display:grid;gap:28px;flex:1">
+        <x-tweet id="2126472666718613584" class="sm flat" data-step="1" style="font-size:22px">
+          <p>Just came off a call. There are still rumors that one of the frontier AI labs cracked 2048-bit RSA.</p>
+          <p>Here are 10 ways how you can prepare, just in case you prefer to be paranoid:</p>
+          <p>1) <mark class="pk">Replace all your RSA SSH keys with Ed25519.</mark></p>
+          <p>2) Strongly prefer TLS 1.3 with ECDSA certs. <span class="cut">[…]</span></p>
+        </x-tweet>
+        <x-tweet handle="elonmusk" reply-to="franzbruckhoff" stats="none" class="sm r" data-step="2" style="font-size:22px">
+          <p>I’ve heard this from a few people.</p>
+        </x-tweet>
+        <p class="y" data-step="3" style="margin:0;font-size:27px">One week later, suspicion had moved to exactly those 256-bit curves. Not RSA.</p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://fortune.com/2026/12/01/elon-musk-rsa-encryption-rumor-anthropic-claude-post-quantum-lattice-cryptography/">Fortune: how the RSA rumour spread</a> · <a href="https://scottaaronson.blog/?p=10387">Scott Aaronson, Nov 27</a> · <a href="https://x.com/franzbruckhoff/status/2129058407898300662">The thread author's Dec 5 follow-up</a> · <a href="https://x.com/Polymarket/status/2127150356685586850">Polymarket post</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Before the six days, a rumour. Through the second half of November, posts on X say an AI lab has cracked RSA-2048. No source. No paper. No proof.</p>
+    <p class="say">Then come the advice threads. One of the most viral ones, five million views, opened with "there are still rumors" and listed ten ways to prepare. Number one: replace all your RSA SSH keys with Ed25519. Number two: prefer ECDSA certificates.</p>
+    <p class="say">Elon Musk replied to it: "I've heard this from a few people." That is all it takes. Now it is news.</p>
+    <p class="say">Now jump ahead a week. As we will see, the best guess among cryptographers today is that whatever was found affects 256-bit elliptic curves, which is Ed25519 and the common ECDSA curve, and leaves RSA alone. So anyone who jumped on that advice spent a weekend moving toward the thing now under suspicion.</p>
+    <p class="say">That is the whole lesson of this video in one example. Acting fast on a rumour is not the safe option. It is a different risk.</p>
+    <ul><li>People who work on this were more careful at the time. MIT cryptographer Vinod Vaikuntanathan called the speculation partly "blown up" and partly "flat out wrong". Scott Aaronson wrote on Nov 27 that a real result was coming, and that the one he knew of "will not lead to imminent danger for any currently deployed cryptosystems". He was right that something real was on the way.</li>
+    <li>Polymarket amplified it too: "BREAKING: Elon Musk reveals he's heard from multiple people that a frontier AI lab may have cracked 2048-bit RSA encryption." 4.8M views.</li>
+    <li>To be clear: Ed25519 SSH keys are fine today. Nobody public is saying otherwise. The point is the direction of the advice, not that you should now go the other way.</li></ul>
+    <p class="caveat">This slide shows a rumour so we can track where the panic came from. Nothing on it is evidence. As of December 6 nobody has shown a break of RSA-2048.</p>
+  </aside>
+</section>
+
+<section class="slide" id="lattice" data-section="3 · Last week" data-title="Story one: the lattice papers">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Nov 30</p>
+    <h2>Story one: Anthropic's lattice papers</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="A scale of key sizes. Real key sizes sit at the far left. The new quantum attack only becomes faster than existing attacks at key sizes far off to the right, which the authors call galactic.">
+        <g class="ck">
+          <line class="ln draw" x1="60" y1="330" x2="1340" y2="330" data-arrow style="--d:.3s;--t:1.4s"/>
+          <circle class="ln pop s-m" cx="150" cy="330" r="14" fill="var(--mint)" style="--d:.9s"/>
+          <path class="ln thin s-d in" d="M650 312 l-16 36 M676 312 l-16 36" style="--d:1.2s"/>
+          <path class="ln draw s-o" d="M1180 330 m-70 0 c 10 -60, 70 -80, 90 -30 c 12 34, -30 50, -48 26 c -10 -16, 6 -32, 20 -22" data-step="1" style="--t:1.2s"/>
+          <path class="ln thin s-o" d="M1040 210 l6 12 l12 4 l-12 4 l-6 12 l-6 -12 l-12 -4 l12 -4 Z M1270 240 l4 8 l8 3 l-8 3 l-4 8 l-4 -8 l-8 -3 l8 -3 Z M1250 400 l4 8 l8 3 l-8 3 l-4 8 l-4 -8 l-8 -3 l8 -3 Z" data-step="1"/>
+        </g>
+        <g>
+          <text x="1340" y="376" class="end lbl-s f-d in" style="--d:.6s">key size</text>
+          <g class="in" style="--d:1s"><text x="150" y="268" class="mid lbl-l f-m">real keys</text><text x="150" y="296" class="mid lbl-s f-m">ML-KEM, ML-DSA</text></g>
+          <g data-step="1"><text x="1160" y="196" class="mid lbl-l f-o">where the new attack wins</text><text x="1160" y="448" class="mid lbl-s f-o">the authors' own word: “galactic”</text></g>
+          <text x="60" y="80" class="lbl-l in" style="--d:.5s">A new quantum attack on the math behind the <tspan class="f-y">new</tspan> algorithms.</text>
+          <text x="60" y="126" class="f-d in" style="--d:.7s">Not RSA. Not elliptic curves. And it needs a quantum computer.</text>
+          <text x="60" y="506" class="f-y" data-step="2">At real key sizes it is slower than the attacks we already had.</text>
+        </g>
+      </svg>
+      <span class="stamp ok sm" data-step="2" style="position:absolute;right:40px;bottom:34px">no practical impact</span>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/AnthropicAI/status/2127538548119339339">Anthropic on X, Nov 30</a> · <a href="https://github.com/anthropics/formal-math/tree/main/lattices">The four papers (GitHub)</a> · <a href="https://cirg.org/statements/1/">Outside review: CIRG</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement</a> · <a href="https://www.ncsc.gov.uk/news/ncsc-statement-on-recent-post-quantum-cryptography-research">UK NCSC</a> · <a href="https://blog.cloudflare.com/pq-is-still-safe/">Cloudflare: PQ is still safe</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Monday evening, November 30. Anthropic publishes four math papers, written with an unreleased Claude model. And this is story one. Keep it separate in your head.</p>
+    <p class="say">The headline result is a new quantum algorithm against lattice problems. Lattices are the math under the new post-quantum standards, ML-KEM and ML-DSA. So this is about the replacements, not about RSA.</p>
+    <p class="say">Here is the catch, and the authors say it in the title. The algorithm is "galactic". It only beats existing attacks at key sizes enormously larger than anything real. At the sizes people actually use, it is slower than what we already had. And it needs a large quantum computer, which nobody has.</p>
+    <p class="say">Anthropic said it. An outside group of cryptographers who reviewed it said it. NIST said it. The UK's cyber agency said it. Practical impact today: none. The only lasting effect is a slightly lower long-term confidence in one family of lattices, which is an argument for hybrid setups.</p>
+    <p class="say">But the internet was primed for "RSA is broken", so a paper that did not break anything, about a different kind of crypto, got read as confirmation. And then the next thing landed two days later.</p>
+    <ul><li>Anthropic: "The results do not have practical, real-world consequences for today's security systems." And: "We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available."</li>
+    <li>Repository README: "The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA."</li>
+    <li>The outside review (Cryptography Incident Review Group, 21 academic and industry cryptographers) put the cost far above 2^1000 quantum operations. For scale, the observable universe has roughly 2^266 atoms.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="gov" data-section="3 · Last week" data-title="Story two: the government speaks">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2</p>
+    <h2>Story two: three government documents</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="Three documents released on December 2: a joint statement from the White House cyber office, NSA and CISA for everyone; an NSA press release for national security systems; and a seven page NSA advisory with six actions.">
+        <g class="ck">
+          <use href="#i-doc" x="150" y="40" width="170" height="170" class="pop" style="--sw:2.6;--d:.3s"/>
+          <use href="#i-doc" x="615" y="40" width="170" height="170" class="pop" style="--sw:2.6;--d:.6s"/>
+          <use href="#i-doc" x="1080" y="40" width="170" height="170" class="pop" style="--sw:2.6;--d:.9s;color:var(--yellow)"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.5s"><text x="235" y="262" class="mid lbl-l">Joint statement</text><text x="235" y="298" class="mid lbl-s f-d">White House cyber office,</text><text x="235" y="324" class="mid lbl-s f-d">NSA and CISA · 2 pages</text></g>
+          <g class="in" style="--d:.8s"><text x="700" y="262" class="mid lbl-l">NSA press release</text><text x="700" y="298" class="mid lbl-s f-d">“immediately accelerate</text><text x="700" y="324" class="mid lbl-s f-d">the transition”</text></g>
+          <g class="in" style="--d:1.1s"><text x="1165" y="262" class="mid lbl-l f-y">NSA advisory</text><text x="1165" y="298" class="mid lbl-s f-d">7 pages · six actions</text><text x="1165" y="324" class="mid lbl-s f-d">the actual to-do list</text></g>
+          <g data-step="1"><text x="235" y="392" class="mid lbl-s f-b">for: everyone</text><text x="700" y="392" class="mid lbl-s f-b">for: national security systems</text><text x="1165" y="392" class="mid lbl-s f-b">for: national security systems,</text><text x="1165" y="418" class="mid lbl-s f-b">defense, defense contractors</text></g>
+          <text x="700" y="492" class="mid f-y" data-step="2">None of the three says which algorithm is affected, how, or sets a new deadline.</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement (PDF)</a> · <a href="https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities">CISA copy</a> · <a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Wednesday, December 2. This is story two, and it is the real one. The US government releases three documents on the same day.</p>
+    <p class="say">One: a joint statement from the White House cyber office, the NSA and CISA. Two pages, written for the general public. Two: an NSA press release telling owners and vendors of national security systems to "immediately accelerate" the move to post-quantum. Three: the NSA advisory itself. Seven pages, six actions. That is the to-do list everyone was arguing about, usually without reading it.</p>
+    <p class="say">Look at who each one is for. The joint statement is for everyone, and as we will see it is the calm one. The two NSA documents are addressed to national security systems, the defense department and the defense industrial base.</p>
+    <p class="say">And notice what is missing from all three. None says which algorithm is affected. No attack is described. No new deadline is set.</p>
+    <ul><li>The documents say "SI", for "Super Intelligence". That is the current administration's term for advanced AI. Same thing.</li>
+    <li>CISA published nothing of its own for ordinary organizations last week. Its only item is its signature on the joint statement.</li>
+    <li>The advisory says it "may be shared broadly to reach all appropriate stakeholders". So it is not secret or restricted. It is just written for a specific audience.</li>
+    <li class="caveat">I could not load nsa.gov directly while preparing this. The advisory text was read from an identical copy hosted by the American Hospital Association, and the press release from a verbatim reprint.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="gov-quote" data-section="3 · Last week" data-title="The sentence that matters">
+  <div class="stage center">
+    <figure class="paper in" style="--d:.3s;max-width:1240px;font-size:36px">
+      <blockquote>
+        <p style="margin:0 0 .7em">“Recently, American SI companies have disclosed discoveries that <mark class="pk">impact the security of some cryptography currently in use</mark>.</p>
+        <p style="margin:0">Our current assessment, in consultation with these technology companies, is that recent SI advances <mark data-step="1">do not present an immediate and widespread threat</mark> to that cryptography.”</p>
+      </blockquote>
+      <figcaption>Joint statement of the Office of the National Cyber Director, NSA and CISA, December 2, 2026. “SI” is the administration's term for advanced AI.</figcaption>
+    </figure>
+    <p class="src">Source: <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is the sentence all of last week hangs on. Two halves.</p>
+    <p class="say">First half: AI companies have disclosed discoveries that impact the security of some cryptography currently in use. So yes, something real was found. This is the government confirming it.</p>
+    <p class="say">Second half: our current assessment is that these advances do not present an immediate and widespread threat to that cryptography.</p>
+    <p class="say">Both halves are true at the same time. Most of the hot takes only quoted one of them. The panic side quoted the first half. The "nothing to see here" side quoted the second.</p>
+    <p class="say">Also notice the words they chose. "Some" cryptography. "Impact the security". Nobody wrote "broken".</p>
+    <ul><li>The NSA press release uses stronger language for its own audience: the discoveries, together with quantum computing, present "a significant threat to cryptographic systems protecting sensitive information". Reuters pointed out the tension between "significant threat" and "not immediate and widespread". They are aimed at different readers: one at people guarding state secrets for decades, the other at everyone.</li>
+    <li>The press release also says: "Adversaries are already collecting encrypted information to decrypt once the capabilities become available." That is harvest now, decrypt later.</li></ul>
+  </aside>
+</section>
+

@@ -1,0 +1,107 @@
+<!-- ===================== 5 · PERSPECTIVE ===================== -->
+<section class="slide" id="perspective" data-section="5 · Perspective" data-title="Part 5: Put it in perspective">
+  <div class="stage center">
+    <p class="kicker in" style="--d:.15s">Part 5</p>
+    <p class="huge in" style="--d:.3s">Perspective</p>
+    <p class="sub in" style="--d:.6s">Who is this for, how urgent is it, and who profits from the noise.</p>
+  </div>
+  <aside class="notes">
+    <p class="say">So we know what was said and how people reacted. Now the part that matters for your planning: how much of this is about you?</p>
+  </aside>
+</section>
+
+<section class="slide" id="audience" data-section="5 · Perspective" data-title="Who was the NSA talking to?">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>Who was the NSA talking to?</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 560" width="1400" height="560" role="img" aria-label="A pyramid. At the top, National Security Systems. Then their vendors. Then organizations with long-lived secrets. At the wide bottom, everyone else.">
+        <g class="ck">
+          <path class="in" d="M500 30 L592 150 H408 Z" fill="url(#hatch-p)" style="--d:.3s"/>
+          <path class="ln draw s-p" d="M500 30 L592 150 H408 Z" style="--d:.3s"/>
+          <path class="ln draw s-o" d="M408 150 H592 L685 270 H315 Z" data-step="1"/>
+          <path class="ln draw s-y" d="M315 270 H685 L777 390 H223 Z" data-step="2"/>
+          <path class="ln draw s-m" d="M223 390 H777 L870 510 H130 Z" data-step="3"/>
+          <path class="ln draw thin s-p" d="M570 92 H900" style="--d:.7s"/>
+          <path class="ln draw thin s-o" d="M650 212 H900" data-step="1"/>
+          <path class="ln draw thin s-y" d="M745 332 H900" data-step="2"/>
+          <path class="ln draw thin s-m" d="M835 452 H900" data-step="3"/>
+          <path class="ln draw s-d" d="M70 500 V60" data-arrow style="--d:1s"/>
+          <circle class="pop wiggle" cx="500" cy="452" r="13" fill="#a9e5a4" data-step="4"/>
+        </g>
+        <g>
+          <text x="46" y="280" class="mid lbl-s f-d in" style="--d:1s" transform="rotate(-90 46 280)">more urgent, fewer organizations</text>
+          <g class="in" style="--d:.7s"><text x="920" y="86" class="lbl-l f-p">National Security Systems</text><text x="920" y="120" class="lbl-s">military, intelligence, classified networks</text></g>
+          <g data-step="1"><text x="920" y="206" class="lbl-l f-o">Their vendors</text><text x="920" y="240" class="lbl-s">defense contractors, network and hardware makers</text></g>
+          <g data-step="2"><text x="920" y="326" class="lbl-l f-y">Keepers of long-lived secrets</text><text x="920" y="360" class="lbl-s">critical infrastructure, banks, health records</text></g>
+          <g data-step="3"><text x="920" y="446" class="lbl-l f-m">Everyone else</text><text x="920" y="480" class="lbl-s">ordinary web apps, SaaS, startups</text></g>
+          <text x="500" y="496" class="mid lbl-s f-m" data-step="4">you are probably here</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory (Dec 2026)</a> · <a href="https://www.cisa.gov/topics/risk-management/quantum">CISA: post-quantum initiative</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement, Dec 3</a> · <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK NCSC, Dec 2</a> · <a href="https://x.com/C_C_Krebs/status/2129275422411997508">Chris Krebs</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Start with the audience, because almost nobody on social media did.</p>
+    <p class="say">The NSA sets crypto rules for National Security Systems. That is military, intelligence, anything classified. That is who the advisory is addressed to. Their binding dates come from a separate NSA policy; the advisory tells them what to do first.</p>
+    <p class="say">Next tier: the companies that sell to those systems. Defense contractors, people who make routers and radios and chips. If your product has to pass their procurement, their deadline is your deadline.</p>
+    <p class="say">Then organizations that keep secrets for decades: power grids, banks, hospitals. For them CISA says plan and get moving.</p>
+    <p class="say">And then the huge bottom of the pyramid. A normal web app. A B2B SaaS tool. If that is you, the advisory was not written for you. You will get most of this for free as your vendors update. We will look at the small part that is yours in a minute.</p>
+    <p class="say">That is the view from the sender. Now the view from your own product.</p>
+  </aside>
+</section>
+
+<section class="slide" id="shipping" data-section="5 · Perspective" data-title="What do you ship?">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>What do you ship?</h2>
+    <div class="body" style="padding-bottom:50px">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="Four kinds of product and how long one key has to hold. Hardware with a key burned in: 10 to 20 years or more, and the fix is to replace the device. Firmware you sign: the life of the fleet, and the fix is to update every device first. A certificate authority: about 15 years, and the fix is a new root with a slow rollout. A web app with croissant recipes: a 90-day certificate, and the fix is one setting.">
+        <g class="ck">
+          <use href="#i-chip" x="20" y="14" width="78" height="78" class="in" style="--d:.3s;--sw:3.2"/>
+          <rect class="grow" x="560" y="34" width="760" height="34" fill="url(#hatch-p)" style="--d:.5s"/>
+          <path class="ln thin s-p in" d="M1326 51 h34 m-10 -9 l10 9 l-10 9" style="--d:1.1s"/>
+          <g data-step="1">
+            <use href="#i-box" x="20" y="134" width="78" height="78" style="--sw:3.2"/>
+            <rect x="560" y="154" width="570" height="34" fill="url(#hatch-y)"/>
+          </g>
+          <g data-step="2">
+            <use href="#i-shield" x="20" y="254" width="78" height="78" style="--sw:3.2"/>
+            <path class="ln thin" d="M46 292 l10 11 l19 -22"/>
+            <rect x="560" y="274" width="570" height="34" fill="url(#hatch-b)"/>
+          </g>
+          <g data-step="3">
+            <path class="ln s-m" d="M24 418 C26 380 62 366 96 392 C80 388 56 394 46 426 Q30 432 24 418 Z M44 386 L54 402 M62 380 L66 396 M79 382 L78 396"/>
+            <circle cx="566" cy="411" r="9" fill="#a9e5a4"/>
+          </g>
+          <path class="ln thin s-d in" d="M560 470 H1330 M560 462 v16 M750 462 v16 M940 462 v16 M1130 462 v16 M1320 462 v16" style="--d:.3s"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.3s"><text x="120" y="48" class="lbl-l f-p">Hardware, key burned in</text><text x="120" y="82" class="lbl-s f-d">routers, cars, medical devices</text></g>
+          <g class="in" style="--d:1s"><text x="572" y="98" class="lbl-s f-p">10 to 20+ years · the fix is a new device</text></g>
+          <g data-step="1"><text x="120" y="168" class="lbl-l f-y">Firmware you sign</text><text x="120" y="202" class="lbl-s f-d">every device checks your key</text><text x="572" y="218" class="lbl-s f-y">the life of the fleet · update every device first</text></g>
+          <g data-step="2"><text x="120" y="288" class="lbl-l f-b">A certificate authority</text><text x="120" y="322" class="lbl-s f-d">browsers trust your root key</text><text x="572" y="338" class="lbl-s f-b">about 15 years · new root, slow rollout</text></g>
+          <g data-step="3"><text x="120" y="408" class="lbl-l f-m">A croissant recipe web app</text><text x="120" y="442" class="lbl-s f-d">TLS at the edge, nothing else</text><text x="590" y="418" class="lbl-s f-m">90-day certificate · the fix is one setting</text></g>
+          <g class="in" style="--d:.3s"><text x="560" y="504" class="mid lbl-s f-d">0</text><text x="750" y="504" class="mid lbl-s f-d">5</text><text x="940" y="504" class="mid lbl-s f-d">10</text><text x="1130" y="504" class="mid lbl-s f-d">15</text><text x="1320" y="504" class="mid lbl-s f-d">20 years</text></g>
+        </g>
+      </svg>
+      <p class="note-y" data-step="4">Same headline. Four different <span class="term" data-term="threat-model">threat models</span>.</p>
+    </div>
+    <p class="src">Sources: <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: firmware, roots of trust and PKI</a> · <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory</a> · <a href="https://letsencrypt.org/certificates/">Let's Encrypt: root certificates</a> · <a href="https://letsencrypt.org/2015/11/09/why-90-days">Let's Encrypt: 90-day certificates</a> · <a href="https://x.com/IceSolst/status/2128484878312198170">my thread, Dec 3</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is the same question from the other side, and it is the one I would ask first. Forget who the NSA was talking to. What do you ship?</p>
+    <p class="say">The bar is how long one key has to hold once you have shipped it.</p>
+    <p class="say">If you ship hardware with a verification key burned into the chip, that key has to hold for the life of the device. Ten, twenty years, sometimes more. If it turns out to be weak, there is no patch. The fix is a new device.</p>
+    <p class="say">If you sign firmware, every device in the field checks your updates against your key. To change that key you first have to get a new one onto every device, using the old one, while the old one can still be trusted. That is years of lead time.</p>
+    <p class="say">If you run a certificate authority, browsers trust your root key for about fifteen years, and a new root takes years to reach every client. That is why the one hard date from last week, Chrome's, is aimed at certificate authorities.</p>
+    <p class="say">And if you ship a web app with croissant recipes? Your certificate lasts ninety days and renews itself. Your session keys live for seconds. Nobody is going to spend a government's compute budget to learn which croissant somebody looked at. Your fix is one setting, and we will do it in a few minutes.</p>
+    <p class="say">Same headline. Four different threat models. A threat model is just three questions: what are you protecting, from whom, and for how long. The NSA's answer and the croissant site's answer are both correct. They are just not the same answer, and last week most people read the first one as if it were theirs.</p>
+    <ul><li>The bars are typical lifetimes to show the scale. They are not measurements.</li>
+    <li>Symbolic Software on firmware: "work backward from the last device that must recognize the replacement key. … If the verifier is fixed in ROM, the migration schedule must include hardware replacement or retirement."</li>
+    <li>Their date for firmware teams, labelled as their own judgment: retire any update path that accepts Ed25519 alone by December 2029.</li>
+    <li>Same post: "An international commercial service, a secure messaging application, a cryptocurrency protocol and a classified government network have substantially different threat models and operational constraints."</li>
+    <li>Root lifetime example: Let's Encrypt's first root was generated in 2015 and is trusted until 2030.</li>
+    <li>Most products are a mix. A SaaS company that also ships an on-premise agent with a pinned update key has one foot in row two. That is what the inventory later in this video is for.</li></ul>
+  </aside>
+</section>

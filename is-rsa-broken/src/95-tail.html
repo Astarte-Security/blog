@@ -1,0 +1,277 @@
+</main>
+<div class="frame" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<nav class="hud" aria-label="Deck controls">
+  <button type="button" id="b-prev" aria-label="Previous">&#8592;</button>
+  <span class="count" id="count" aria-live="polite">1 / 1</span>
+  <button type="button" id="b-next" aria-label="Next">&#8594;</button>
+  <button type="button" id="b-notes" aria-pressed="false">Notes <kbd>N</kbd></button>
+  <button type="button" id="b-gloss">Glossary <kbd>G</kbd></button>
+  <button type="button" id="b-toc">Contents <kbd>C</kbd></button>
+  <button type="button" id="b-full">Full screen <kbd>F</kbd></button>
+</nav>
+
+<aside class="drawer" id="drawer" aria-label="Presenter notes">
+  <header><b>Presenter notes</b><span id="drawer-title"></span></header>
+  <div class="nbody" id="drawer-body"></div>
+</aside>
+
+<div class="overlay" id="ov-toc" role="dialog" aria-modal="true" aria-label="Contents">
+  <button type="button" class="close" data-close>Close <kbd>Esc</kbd></button>
+  <h3>Contents</h3>
+  <p class="hint">Click a slide to jump to it.</p>
+  <div class="toc" id="toc"></div>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  root.classList.add('js');
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const W = 1600, H = 900, NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, lock = false, settleT = 0;
+
+  /* ---------- one-time prep ---------- */
+  slides.forEach((s, i) => {
+    s.setAttribute('aria-roledescription', 'slide');
+    const h = s.querySelector('h2');
+    if (!s.dataset.title) s.dataset.title = h ? h.textContent.trim() : 'Slide ' + (i + 1);
+    s.setAttribute('aria-label', (i + 1) + ': ' + s.dataset.title);
+  });
+  document.querySelectorAll('.slide h2:not(.plain)').forEach(h => {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'uline'); svg.setAttribute('viewBox', '0 0 300 14');
+    svg.setAttribute('preserveAspectRatio', 'none'); svg.setAttribute('aria-hidden', 'true');
+    const p = document.createElementNS(NS, 'path');
+    p.setAttribute('d', 'M3 8 C 50 3, 95 12, 150 7 S 250 4, 297 9');
+    p.setAttribute('class', 'draw');
+    p.style.setProperty('--d', '.35s'); p.style.setProperty('--t', '.7s');
+    svg.appendChild(p); h.appendChild(svg);
+  });
+  document.querySelectorAll('[data-stagger]').forEach(g => {
+    const gap = parseFloat(g.dataset.stagger) || .12, base = parseFloat(g.dataset.delay || '.3');
+    [...g.children].forEach((c, n) => { if (!c.style.getPropertyValue('--d')) c.style.setProperty('--d', (base + n * gap).toFixed(2) + 's'); });
+  });
+  document.querySelectorAll('svg [data-arrow]').forEach(el => {
+    try {
+      const L = el.getTotalLength(), a = el.getPointAtLength(L), b = el.getPointAtLength(Math.max(0, L - 8));
+      const ang = Math.atan2(a.y - b.y, a.x - b.x), s = parseFloat(el.dataset.arrow) || 17;
+      const pt = da => (a.x - s * Math.cos(ang + da)).toFixed(1) + ' ' + (a.y - s * Math.sin(ang + da)).toFixed(1);
+      const h = document.createElementNS(NS, 'path');
+      h.setAttribute('d', 'M' + pt(.48) + ' L' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + ' L' + pt(-.48));
+      h.setAttribute('class', (el.getAttribute('class') || '').replace(/\bdash\b/, '') + ' ahead');
+      if (el.getAttribute('transform')) h.setAttribute('transform', el.getAttribute('transform'));
+      if (el.dataset.step) h.dataset.step = el.dataset.step;
+      if (el.dataset.hide) h.dataset.hide = el.dataset.hide;
+      const cs = getComputedStyle(el);
+      const d = parseFloat(cs.getPropertyValue('--d')), t = parseFloat(cs.getPropertyValue('--t'));
+      const hasStep = !!el.dataset.step;
+      h.style.setProperty('--d', (((isNaN(d) ? (hasStep ? 0 : .25) : d)) + (isNaN(t) ? .9 : t) * .8).toFixed(2) + 's');
+      h.style.setProperty('--t', '.22s');
+      el.after(h);
+    } catch (e) {}
+  });
+  document.querySelectorAll('.draw').forEach(el => el.setAttribute('pathLength', '1'));
+  document.querySelectorAll('.slide a[href^="http"], .drawer a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+
+  /* ---------- steps ---------- */
+  const maxStep = s => (s._max ??= Math.max(0, ...[...s.querySelectorAll('[data-step]')].map(e => +e.dataset.step), ...[...s.querySelectorAll('[data-hide]')].map(e => +e.dataset.hide)));
+  function setStep(s, n) {
+    s._step = n;
+    s.querySelectorAll('[data-step]').forEach(e => { const v = +e.dataset.step; e.classList.toggle('on', v <= n); e.classList.toggle('past', v < n); });
+    s.querySelectorAll('[data-hide]').forEach(e => { e.style.opacity = (+e.dataset.hide <= n) ? '0' : ''; });
+    s.dataset.at = n;
+  }
+  function runCounts(s) {
+    s.querySelectorAll('[data-count]').forEach(el => {
+      const to = +el.dataset.count, dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+      const fmt = v => pre + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+      if (reduce) { el.textContent = fmt(to); return; }
+      const t0 = performance.now() + parseFloat(el.dataset.delay || '.3') * 1000, dur = 1200;
+      el.textContent = fmt(0);
+      (function f(t) {
+        const x = Math.min(1, Math.max(0, (t - t0) / dur));
+        el.textContent = fmt(to * (1 - Math.pow(1 - x, 3)));
+        if (x < 1 && s.classList.contains('is-active')) requestAnimationFrame(f); else el.textContent = fmt(to);
+      })(performance.now());
+    });
+  }
+
+  /* ---------- navigation ---------- */
+  function go(i, o = {}) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    const prev = cur, s = slides[i];
+    cur = i;
+    if (i !== prev) {
+      const old = slides[prev];
+      setTimeout(() => { if (cur !== prev) { old.classList.remove('is-active'); setStep(old, 0); } }, reduce ? 0 : 750);
+    }
+    slides.forEach((x, j) => x.classList.toggle('near', Math.abs(j - i) <= 1 || j === prev));
+    if (o.step != null || i !== prev) setStep(s, o.step ?? 0);
+    if (!s.classList.contains('is-active')) { s.classList.add('is-active'); runCounts(s); }
+    if (!o.fromScroll) {
+      const far = Math.abs(i - prev) > 1;
+      lock = true;
+      deck.scrollTo({ left: i * deck.clientWidth, behavior: (o.instant || far || reduce) ? 'auto' : 'smooth' });
+      clearTimeout(settleT); settleT = setTimeout(settle, 900);
+    }
+    chrome();
+    if (!o.silent) cast();
+  }
+  function next() {
+    const s = slides[cur], n = s._step || 0;
+    if (n < maxStep(s)) { setStep(s, n + 1); chrome(); cast(); }
+    else if (cur < slides.length - 1) go(cur + 1, { step: 0 });
+  }
+  function prev() {
+    const s = slides[cur], n = s._step || 0;
+    if (n > 0) { setStep(s, n - 1); chrome(); cast(); }
+    else if (cur > 0) go(cur - 1, { step: maxStep(slides[cur - 1]) });
+  }
+  function settle() {
+    lock = false;
+    const i = Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth));
+    if (i !== cur) go(i, { fromScroll: true, step: i < cur ? maxStep(slides[i]) : 0 });
+  }
+  deck.addEventListener('scroll', () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); }, { passive: true });
+
+  /* ---------- fit ---------- */
+  function fit() {
+    const k = Math.min((deck.clientWidth - 20) / W, (deck.clientHeight - 20) / H);
+    root.style.setProperty('--k', Math.max(.1, k).toFixed(4));
+    lock = true; deck.scrollLeft = cur * deck.clientWidth;
+    clearTimeout(settleT); settleT = setTimeout(() => { lock = false; }, 200);
+  }
+  addEventListener('resize', fit);
+
+  /* ---------- chrome ---------- */
+  const count = document.getElementById('count'), bar = document.querySelector('.progress i');
+  const drawerTitle = document.getElementById('drawer-title'), drawerBody = document.getElementById('drawer-body');
+  function chrome() {
+    const s = slides[cur], m = maxStep(s);
+    count.textContent = (cur + 1) + ' / ' + slides.length;
+    root.style.setProperty('--p', slides.length > 1 ? cur / (slides.length - 1) : 1);
+    drawerTitle.textContent = (cur + 1) + '. ' + s.dataset.title + (m ? '  ·  step ' + (s._step || 0) + ' of ' + m : '') + (s.dataset.section ? '  ·  ' + s.dataset.section : '');
+    if (drawerBody._for !== cur) {
+      const n = s.querySelector(':scope > .notes');
+      drawerBody.innerHTML = n ? n.innerHTML : '<p>No notes for this slide.</p>';
+      drawerBody.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+      drawerBody.scrollTop = 0; drawerBody._for = cur;
+    }
+    document.querySelectorAll('#toc button').forEach(b => b.setAttribute('aria-current', +b.dataset.i === cur ? 'true' : 'false'));
+    try { history.replaceState(null, '', '#' + s.id); } catch (e) {}
+  }
+  function toggleNotes(force) {
+    const on = force ?? !root.classList.contains('notes-open');
+    root.classList.toggle('notes-open', on);
+    root.style.setProperty('--notes-h', on ? Math.round(Math.min(innerHeight * .34, 340)) + 'px' : '0px');
+    document.getElementById('b-notes').setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('pqc-deck-notes', on ? '1' : '0'); } catch (e) {}
+    fit();
+  }
+
+  /* ---------- overlays ---------- */
+  const toc = document.getElementById('toc');
+  (() => {
+    let sec = null, ol = null;
+    slides.forEach((s, i) => {
+      const name = s.dataset.section || 'Slides';
+      if (name !== sec) {
+        sec = name; const wrap = document.createElement('section'); const h = document.createElement('h4'); h.textContent = name;
+        ol = document.createElement('ol'); wrap.append(h, ol); toc.appendChild(wrap);
+      }
+      const li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('span');
+      b.type = 'button'; b.dataset.i = i; n.textContent = String(i + 1).padStart(2, '0'); b.append(n, s.dataset.title);
+      b.addEventListener('click', () => { closeOverlays(); go(i, { instant: true }); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+  })();
+  const overlays = [...document.querySelectorAll('.overlay')];
+  const anyOverlay = () => overlays.some(o => o.classList.contains('open'));
+  function closeOverlays() { overlays.forEach(o => o.classList.remove('open')); deck.focus({ preventScroll: true }); }
+  function openOverlay(id) {
+    const o = document.getElementById(id), was = o.classList.contains('open');
+    closeOverlays(); if (!was) { o.classList.add('open'); o.querySelector('.close').focus(); }
+  }
+  document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', closeOverlays));
+
+  /* glossary tooltips */
+  const tip = document.getElementById('tip');
+  function showTip(el) {
+    const g = document.getElementById('g-' + el.dataset.term); if (!g) return;
+    tip.innerHTML = ''; const b = document.createElement('b'); b.textContent = g.querySelector('dt').textContent;
+    tip.append(b, g.querySelector('dd').textContent);
+    tip.style.display = 'block';
+    const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    let x = Math.max(16, Math.min(innerWidth - tr.width - 16, r.left + r.width / 2 - tr.width / 2));
+    let y = r.bottom + 10; if (y + tr.height > innerHeight - 16) y = r.top - tr.height - 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  document.querySelectorAll('.term[data-term]').forEach(el => {
+    el.tabIndex = 0;
+    el.addEventListener('mouseenter', () => showTip(el)); el.addEventListener('focus', () => showTip(el));
+    el.addEventListener('mouseleave', () => tip.style.display = 'none'); el.addEventListener('blur', () => tip.style.display = 'none');
+  });
+
+  /* ---------- input ---------- */
+  function fullscreen() {
+    try {
+      if (document.fullscreenElement) document.exitFullscreen(); else { const p = root.requestFullscreen && root.requestFullscreen(); if (p && p.catch) p.catch(() => {}); }
+    } catch (e) {}
+  }
+  document.getElementById('b-prev').addEventListener('click', prev);
+  document.getElementById('b-next').addEventListener('click', next);
+  document.getElementById('b-notes').addEventListener('click', () => toggleNotes());
+  document.getElementById('b-gloss').addEventListener('click', () => openOverlay('ov-gloss'));
+  document.getElementById('b-toc').addEventListener('click', () => openOverlay('ov-toc'));
+  document.getElementById('b-full').addEventListener('click', fullscreen);
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key, onControl = e.target.closest && e.target.closest('button,a,input,textarea,select');
+    if (k === 'Escape') { if (anyOverlay()) { closeOverlays(); e.preventDefault(); } return; }
+    if (k === 'g' || k === 'G') { openOverlay('ov-gloss'); e.preventDefault(); return; }
+    if (k === 'c' || k === 'C') { openOverlay('ov-toc'); e.preventDefault(); return; }
+    if (anyOverlay()) return;
+    if ((k === ' ' || k === 'Enter') && onControl) return;
+    switch (k) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter': next(); break;
+      case 'ArrowLeft': case 'PageUp': case 'Backspace': prev(); break;
+      case 'ArrowDown': if (cur < slides.length - 1) go(cur + 1, { step: 0 }); break;
+      case 'ArrowUp': if (cur > 0) go(cur - 1, { step: 0 }); break;
+      case 'Home': go(0, { instant: true }); break;
+      case 'End': go(slides.length - 1, { instant: true }); break;
+      case 'n': case 'N': toggleNotes(); break;
+      case 'f': case 'F': fullscreen(); break;
+      default: return;
+    }
+    e.preventDefault();
+  });
+  let idleT = 0;
+  const wake = () => { document.body.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(() => { if (!anyOverlay() && !document.querySelector('.hud:hover')) document.body.classList.add('idle'); }, 2600); };
+  addEventListener('mousemove', wake); addEventListener('touchstart', wake, { passive: true });
+
+  /* ---------- sync between two windows of this page ---------- */
+  let bc = null;
+  try { bc = new BroadcastChannel('pqc-deck-sync'); bc.onmessage = e => { const d = e.data; if (d && typeof d.i === 'number') go(d.i, { step: d.step, silent: true, instant: true }); }; } catch (e) {}
+  function cast() { try { bc && bc.postMessage({ i: cur, step: slides[cur]._step || 0 }); } catch (e) {} }
+
+  /* ---------- start ---------- */
+  function fromHash() { const id = location.hash.slice(1); const i = id ? slides.findIndex(s => s.id === id) : -1; return i; }
+  addEventListener('hashchange', () => { const i = fromHash(); if (i >= 0 && i !== cur) go(i, { instant: true }); });
+  let notesOn = false; try { notesOn = localStorage.getItem('pqc-deck-notes') === '1'; } catch (e) {}
+  const start = Math.max(0, fromHash());
+  cur = start; fit();
+  slides.forEach(s => setStep(s, 0));
+  go(start, { instant: true, silent: true });
+  slides[start].classList.add('is-active');
+  if (notesOn) toggleNotes(true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  wake(); deck.focus({ preventScroll: true });
+})();
+</script>
+</body>
+</html>

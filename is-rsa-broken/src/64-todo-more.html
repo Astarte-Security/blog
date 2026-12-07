@@ -1,0 +1,269 @@
+<section class="slide" id="nginx" data-section="6 · What do I do?" data-title="Running your own server?">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Running your own server?</h2>
+    <div class="body col" style="gap:26px">
+      <pre class="code in" style="--d:.3s;font-size:24px;max-width:1210px"><span class="c"># nginx, built on OpenSSL 3.5 or newer</span>
+ssl_protocols  TLSv1.2 TLSv1.3;
+ssl_ecdh_curve <span class="k">X25519MLKEM768</span>:X25519:prime256v1:secp384r1;
+<span class="hang">ssl_ciphers    <span style="white-space:nowrap">ECDHE-ECDSA-AES128-GCM-SHA256:</span><wbr><span style="white-space:nowrap">ECDHE-RSA-AES128-GCM-SHA256:</span><wbr><span style="white-space:nowrap">ECDHE-ECDSA-AES256-GCM-SHA384:</span><wbr><span style="white-space:nowrap">ECDHE-RSA-AES256-GCM-SHA384:</span><wbr><span style="white-space:nowrap">ECDHE-ECDSA-CHACHA20-POLY1305:</span><wbr><span style="white-space:nowrap">ECDHE-RSA-CHACHA20-POLY1305;</span></span>ssl_prefer_server_ciphers off;</pre>
+      <div style="display:flex;gap:70px;font-size:28px;align-items:flex-start">
+        <p data-step="1" style="margin:0;max-width:560px"><span class="y">Check <span class="mono">openssl version</span> first.</span><br><span class="dim small">Below 3.5 (Ubuntu 24.04 ships 3.0), <span class="mono">nginx -t</span> rejects the hybrid name. Leave it out until you upgrade.</span></p>
+        <p data-step="2" style="margin:0;max-width:620px"><span class="p">An old curve list switches it off silently.</span><br><span class="dim small">Search your configs for <span class="mono">ssl_ecdh_curve</span>, <span class="mono">CurvePreferences</span>, <span class="mono">ecdh_curves</span>.</span></p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://docs.tlsref.org/server-side-tls.html">TLSRef (Mozilla) “Intermediate” profile, v6.0</a> · <a href="https://raw.githubusercontent.com/openssl/openssl/openssl-3.5/NEWS.md">OpenSSL 3.5 release notes</a> · <a href="https://nginx.org/en/docs/http/ngx_http_ssl_module.html">nginx ssl module</a> · <a href="https://go.dev/doc/go1.24">Go 1.24</a> · <a href="https://tldr.fail/">tldr.fail</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">If you terminate TLS yourself, say nginx on a VM, it is four lines. This is the current Mozilla-style "intermediate" profile. Two protocols. The hybrid first in the curve list. Six cipher suites for TLS 1.2. Let the client pick.</p>
+    <p class="say">Two things that will catch you.</p>
+    <p class="say">One. The hybrid needs OpenSSL 3.5 or newer underneath. Ubuntu 24.04 ships OpenSSL 3.0. On that, nginx does not recognise the name and refuses the config. So check the version, run nginx -t before you reload, and if you are on an old OpenSSL, leave the hybrid name out until your next base image upgrade. That is a normal upgrade on a normal schedule.</p>
+    <p class="say">Two. If someone on your team pinned a curve list years ago for a compliance scan, that old line now silently switches the hybrid off, even on a new OpenSSL. Search your configs. It is the most common reason "we upgraded and it still is not on".</p>
+    <ul><li>I tested the first point: nginx 1.24 on OpenSSL 3.0.13 fails the config test with "group 'X25519MLKEM768' cannot be set". Without that name the same config passes.</li>
+    <li>On OpenSSL 3.5 you do not strictly need the ssl_ecdh_curve line at all. nginx's default is "auto", which uses OpenSSL's own list, and that list already puts the hybrid first.</li>
+    <li>ssl_ciphers is one long line with no spaces. It wraps on the slide only because of its length.</li>
+    <li>Same idea elsewhere: Go 1.24+ has the hybrid on by default unless you set CurvePreferences. Node.js 22.20+ and 24.5+. JDK 27. Envoy 1.40 (ecdh_curves). Recent rustls.</li>
+    <li>Rare failure: some old middleboxes choke on the larger first packet. It is documented at tldr.fail. If one customer's corporate proxy breaks, that is the cause.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="test" data-section="6 · What do I do?" data-title="Did it work?">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Did it work?</h2>
+    <div class="body col" style="gap:30px">
+      <pre class="code in" style="--d:.3s;font-size:27px">$ openssl s_client -connect <span class="k">example.com</span>:443 -servername <span class="k">example.com</span> \
+    -tls1_3 -groups X25519MLKEM768 -brief &lt;/dev/null
+<span data-step="1">
+Protocol version: TLSv1.3
+<span class="g">Negotiated TLS1.3 group: X25519MLKEM768</span></span></pre>
+      <p class="dim" data-step="2" style="margin:0;font-size:30px">No hybrid on the server: you get <span class="mono p">handshake failure</span> in place of those two lines.</p>
+      <p class="dim" data-step="3" style="margin:0;font-size:30px">Your own <span class="mono">openssl</span> must be 3.5 or newer. A Mac's built-in one is not. Use a current container.</p>
+    </div>
+    <p class="src">Sources: <a href="https://azure.github.io/AppService/2026/11/09/post-quantum-tls-app-service-azure-functions.html">Microsoft: testing post-quantum TLS</a> · <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">AWS: ALB connection logs</a> · <a href="https://radar.cloudflare.com/post-quantum">Cloudflare Radar: post-quantum test</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Do not take my word or AWS's word for it. Test it. One command.</p>
+    <p class="say">This asks your server for TLS 1.3 and offers only the hybrid group. If the server supports it, you get two lines back: protocol version TLS 1.3, and negotiated group X25519MLKEM768. That second line is your proof.</p>
+    <p class="say">If the server does not support the hybrid, you get a handshake failure and no "negotiated group" line. That is a clear no.</p>
+    <p class="say">One catch: your own openssl has to be version 3.5 or newer. The one that ships with macOS is LibreSSL, and Ubuntu 24.04 has 3.0. There the command fails with "group cannot be set" before it ever reaches your server. That is your client being old, not your server. Run it from a current container image, and check with openssl version first.</p>
+    <p class="say">Put this in a CI check or a monitoring probe and you will know if a future config change quietly turns it off.</p>
+    <ul><li>Images with OpenSSL 3.5 or newer include Debian 13 and current Alpine. I did not test a specific tag for this video, so run <code>openssl version</code> inside it before trusting a failure.</li>
+    <li>One passing test proves one connection. It does not tell you what your other clients negotiate, or what happens on the hop behind your CDN. For that you need the logs.</li>
+    <li>On AWS, the load balancer's connection logs record the TLS version and key exchange group for every connection, so you can see what real clients negotiate.</li>
+    <li>For calls your code makes to AWS: CloudTrail records tlsDetails.keyExchange for each API call.</li>
+    <li>Cloudflare Radar has a public "does this host support post-quantum" checker.</li>
+    <li>In a browser: the developer tools security panel shows the key exchange. Check the exact panel name on the recording machine before filming.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="certs" data-section="6 · What do I do?" data-title="Certificates: one date">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Certificates: one date to know</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="A certificate chain: root CA, intermediate CA, your certificate. From 15 March 2027 Chrome stops trusting CA keys that use the P-256 curve. Your own certificate's key is not covered by this rule.">
+        <g class="ck">
+          <use href="#i-doc" x="90" y="170" width="150" height="150" class="in" style="--d:.2s"/>
+          <use href="#i-doc" x="420" y="170" width="150" height="150" class="in" style="--d:.4s"/>
+          <use href="#i-doc" x="750" y="170" width="150" height="150" class="in" style="--d:.6s"/>
+          <path class="ln draw" d="M252 245 H408" data-arrow style="--d:.5s"/>
+          <path class="ln draw" d="M582 245 H738" data-arrow style="--d:.7s"/>
+          <path class="ln draw s-p" d="M80 150 V124 H580 V150" data-step="1"/>
+        </g>
+        <g>
+          <text x="165" y="356" class="mid in" style="--d:.3s">root CA</text>
+          <text x="495" y="356" class="mid in" style="--d:.5s">intermediate CA</text>
+          <text x="825" y="356" class="mid in" style="--d:.7s">your certificate</text>
+          <text x="330" y="228" class="mid lbl-s f-d in" style="--d:.6s">signs</text>
+          <text x="660" y="228" class="mid lbl-s f-d in" style="--d:.8s">signs</text>
+          <g data-step="1">
+            <text x="330" y="60" class="mid lbl-l f-p">CA key on P-256?</text>
+            <text x="330" y="98" class="mid lbl-s f-p">Chrome stops trusting it</text>
+            <text x="1160" y="210" class="mid disp f-y" style="font-size:84px">15 March</text>
+            <text x="1160" y="296" class="mid disp f-y" style="font-size:84px">2027</text>
+          </g>
+          <g data-step="2"><text x="825" y="392" class="mid lbl-s f-m">your own key: not covered by this rule</text></g>
+          <g data-step="3">
+            <text x="700" y="462" class="mid lbl-l">Check your chain. Keep renewal automatic.</text>
+            <text x="700" y="504" class="mid f-d">Post-quantum certificates: not on sale yet.</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Google: keeping HTTPS connections safe in Chrome</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">CCADB notice</a> · <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let's Encrypt, Dec 3</a> · <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html">AWS ACM certificate types</a> · <a href="https://www.amazontrust.com/repository/">Amazon Trust Services</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">That was key exchange. Now the slow half, signatures and certificates. Earlier I said signatures can wait. For a normal web app there is exactly one exception with a date on it, and it is new as of last week.</p>
+    <p class="say">Your certificate is signed by an intermediate certificate authority, which is signed by a root. On December 3, Chrome announced that from March 15, 2027, it will stop trusting CA keys that use the P-256 elliptic curve. If a CA in your chain uses P-256, Chrome shows a full-page warning for your site after that date.</p>
+    <p class="say">Read that carefully. The rule is about the CA's key. Your own certificate's key is not blocked, even if it is P-256. Chrome does encourage moving your own key off P-256 when you next can, and we will come back to that.</p>
+    <p class="say">For most people this fixes itself: your CA switches its intermediates and your next automatic renewal picks up a good chain. About a quarter of live certificates chain to a P-256 CA today, and almost all of them expire before the date anyway. But check, because "almost all" is not all, and this is the one item with a hard deadline.</p>
+    <p class="say">And post-quantum certificates? You cannot buy one yet. No public CA issues them. They arrive during 2027 in a new format, through your normal automatic renewal. So the action is: keep renewal automatic.</p>
+    <ul><li>Chrome's wording: subscriber keys, meaning yours, "are not affected at this time". It also says it may move the date earlier.</li>
+    <li>If you issue 90-day certificates: one issued from a P-256 CA on or after 15 December 2026 is still valid on 15 March, and would stop working in Chrome before it expires. So the practical cut-off for your CA is days away, not months. That is your CA's problem to solve, and yours to check.</li>
+    <li>Let's Encrypt's elliptic-curve roots and intermediates are already P-384, so they are not hit. It now recommends P-384 or RSA 3072 as client defaults and aims to offer the new post-quantum certificate format (Merkle Tree Certificates) in early February 2027.</li>
+    <li>This is the strongest public hint about what was found: Chrome singled out 256-bit curve keys in CAs. It is still a precaution with notice, and Google did not say P-256 is broken.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="chain-check" data-section="6 · What do I do?" data-title="Check your chain">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Check your chain</h2>
+    <div class="body col" style="gap:26px">
+      <pre class="code in" style="--d:.3s;font-size:22px">$ openssl s_client -connect <span class="k">example.com</span>:443 -servername <span class="k">example.com</span> \
+    -showcerts &lt;/dev/null 2&gt;/dev/null &gt; chain.txt
+$ openssl crl2pkcs7 -nocrl -certfile chain.txt | openssl pkcs7 -print_certs -text -noout \
+    | grep -E "Subject:|Public Key Algorithm|Public-Key|NIST CURVE"
+<span data-step="1">
+Subject: CN = example.com                      <span class="c"># 1st: yours. Any key type passes.</span>
+    Public Key Algorithm: rsaEncryption
+        Public-Key: (2048 bit)
+Subject: C = US, O = Example CA, CN = Issuing CA
+    Public Key Algorithm: id-ecPublicKey
+        <span class="r">NIST CURVE: P-256</span>                      <span class="c"># a CA on P-256: the one to fix</span></span></pre>
+      <div style="display:flex;gap:70px;font-size:28px;align-items:flex-start">
+        <p data-step="2" style="margin:0;font-size:30px"><span class="y">A CA on P-256?</span> <span class="dim">Reissue from a different chain, then run it again.</span></p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">CCADB notice</a> · <a href="https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate-characteristics.html">AWS ACM certificate types</a> · <a href="https://www.amazontrust.com/repository/">Amazon Trust Services roots</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is how you check. Two commands, and they work with any openssl, old or new.</p>
+    <p class="say">The first saves the certificates your server sends. The second prints who each one belongs to and what kind of key it has.</p>
+    <p class="say">The first certificate in the output is yours. Ignore its key type for this check. Look at the ones after it, the CAs. If any of them says NIST CURVE P-256, that is a P-256 CA, and you need a certificate from a different chain before March 15.</p>
+    <p class="say">If every CA line says RSA or P-384, you are done.</p>
+    <p class="say">If you do find one: reissue the certificate so it comes from a different chain, install it, and run the check again. On AWS Certificate Manager that means requesting a new certificate as RSA 2048 or as EC secp384r1. Then re-check, because I could not confirm which chain each type gets.</p>
+    <ul><li>Servers usually do not send the root, so this command cannot see it. Look at the issuer of the last certificate printed. For AWS: Amazon Root CA 3 is P-256, Root CA 1 is RSA 2048, Root CA 4 is P-384.</li>
+    <li>AWS had not commented on the Chrome date when I checked. If your ACM certificate is an ECDSA P-256 one, this slide is for you.</li>
+    <li>Behind Cloudflare, Vercel or another platform that issues certificates for you: run the check anyway. If it fails, the fix is theirs, and it is worth a support ticket in January if nothing has changed.</li>
+    <li>I ran the second command against the Amazon root files. I could not run the first against a live site from my environment, so try both on your own domain before filming.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="whatabout" data-section="6 · What do I do?" data-title="What about my other keys?">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>What about my other keys?</h2>
+    <div class="body col" style="gap:22px;padding-bottom:50px">
+      <table class="tb in" style="--d:.3s;max-width:1340px;font-size:30px">
+        <thead><tr><th>You have</th><th>Do now</th></tr></thead>
+        <tbody>
+          <tr><td>RSA-2048 certificate</td><td class="m">keep</td></tr>
+          <tr data-step="1"><td>Your own certificate key on P-256</td><td class="m">keep <span class="dim small">· choose P-384 or RSA at the next reissue</span></td></tr>
+          <tr data-step="2"><td>Login tokens signed with RS256 or ES256</td><td class="m">keep <span class="dim small">· wait for your identity provider</span></td></tr>
+          <tr data-step="3"><td>SSH keys, Ed25519 or RSA</td><td class="m">keep <span class="dim small">· the key exchange is already hybrid</span></td></tr>
+          <tr data-step="4"><td>Passkeys</td><td class="m">keep <span class="dim small">· the platform's job</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note-y" data-step="5">Nothing to rip out this week. For a brand-new key, pick P-384 or RSA.</p>
+    </div>
+    <p class="src">Sources: <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome, Dec 3</a> · <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let's Encrypt, Dec 3</a> · <a href="https://www.openssh.com/pq.html">OpenSSH: post-quantum</a> · <a href="https://www.rfc-editor.org/info/rfc9964/">RFC 9964</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: the 2029 target</a> · <a href="https://x.com/BRIAN_____/status/2129326591360860646">Brian Smith on P-384</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">By now you are thinking of every other key you own. Here is the short version: keep all of them.</p>
+    <p class="say">Your RSA-2048 certificate. Keep. Nothing official points at it.</p>
+    <p class="say">Your own certificate key on P-256. Keep. It is not blocked. Chrome encourages moving server keys off P-256, and Let's Encrypt now recommends P-384 by default. So the next time you issue a certificate anyway, pick P-384 or RSA. That costs nothing.</p>
+    <p class="say">The keys that sign your login tokens. Keep. The post-quantum standard for tokens exists, but your identity provider has to ship it first.</p>
+    <p class="say">SSH keys. Keep. The part of SSH that protects the session, the key exchange, has been hybrid by default for years. Your key only proves who you are at login.</p>
+    <p class="say">Passkeys. Keep. There is nothing for you to change, and it is Apple's, Google's and Microsoft's job when the time comes.</p>
+    <p class="say">One rule for everything on this board: do not rip anything out because of a rumour. If you are creating a brand-new key today, P-384 or RSA is the choice that agrees with everyone.</p>
+    <ul><li>Why I am not saying "replace P-256 now": the 256-bit-curve theory is informed speculation, nobody has shown a practical attack, and the people with details set a deadline only for CA keys.</li>
+    <li>Why "P-384 or RSA for new keys" is still reasonable: it is the one piece of advice Chrome, Let's Encrypt and the NSA's old list all agree on, and it is free at creation time.</li>
+    <li>Tokens: ES256 is the P-256 one. If your library makes switching to RS256 or ES384 a config flag, do it at your next key rotation. Not as an emergency.</li>
+    <li>Passkeys mostly use P-256. No vendor has announced a change. This row is my reading, not an official statement.</li>
+    <li>"Keep" means keep for now, not forever. One cryptography firm's target for anything that relies on a 256-bit curve alone: move it by the end of 2028, and by the end of 2029 at the latest. That is their engineering judgment, not a government date. For the keys on this board, the move arrives through your certificate authority, your identity provider and your operating system.</li>
+    <li>A caveat on P-384 from Brian Smith, who wrote a widely used crypto library: "many P-384 implementations are not very good, in various ways." P-256 code has had twenty years of tuning and bug-hunting. P-384 has had far less. So use the P-384 that ships in your mainstream TLS library, and do not pull in a new dependency for it. RSA avoids the question.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="tls-hygiene" data-section="6 · What do I do?" data-title="While you are in there">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>While you are in there: old defaults</h2>
+    <div class="body col" style="gap:22px;padding-bottom:50px">
+      <table class="tb in" style="--d:.3s;max-width:1300px">
+        <thead><tr><th>Where</th><th>Default still accepts</th><th>Set it to</th></tr></thead>
+        <tbody>
+          <tr><td>Cloudflare zone</td><td class="p">TLS 1.0</td><td>Minimum TLS Version <span class="mono">1.2</span></td></tr>
+          <tr><td>CloudFront, default certificate</td><td class="p">TLS 1.0</td><td>your own domain, then <span class="mono">TLSv1.2_2021</span></td></tr>
+          <tr><td>API Gateway, Regional REST API</td><td class="p">TLS 1.0</td><td><span class="mono">SecurityPolicy_TLS13_1_2_PFS_PQ_2025_09</span></td></tr>
+          <tr><td>Load balancer made from code</td><td class="p">TLS 1.0</td><td><span class="mono">…TLS13-1-2-Res-PQ-2025-09</span></td></tr>
+        </tbody>
+      </table>
+      <p class="note-y" data-step="1">Hygiene, not an emergency. Check your logs for old clients first.</p>
+    </div>
+    <p class="src">Sources: <a href="https://developers.cloudflare.com/ssl/reference/protocols/">Cloudflare: TLS protocols (default)</a> · <a href="https://developers.cloudflare.com/ssl/edge-certificates/additional-options/minimum-tls/">Cloudflare: Minimum TLS Version</a> · <a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html">CloudFront defaults</a> · <a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-security-policies.html">API Gateway security policies</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">While you have those settings open, here is something that says a lot about how slowly crypto really moves. Look at the defaults.</p>
+    <p class="say">A Cloudflare zone, by default, still accepts TLS 1.0. Their own docs say so. CloudFront with the default certificate: TLS 1.0. A new API Gateway REST API: TLS 1.0. A load balancer created from code: TLS 1.0.</p>
+    <p class="say">TLS 1.0 was officially retired in 2021 and has had a known attack since 2011. And it is still the out-of-the-box minimum on some of the biggest platforms on the internet.</p>
+    <p class="say">I am not telling you this is dangerous. We will see in the history section that there is no breach on record tied to a TLS 1.0 attack. I am telling you so you have a sense of scale. Raise the minimum to TLS 1.2 while you are in there. It is hygiene.</p>
+    <p class="say">One warning. Raising the minimum is the change that can break an old client. Turning the hybrid on does not. So check your logs for TLS 1.0 and 1.1 before you raise it.</p>
+    <ul><li>Cloudflare docs: "TLS 1.0 is the version that Cloudflare sets by default for all customers using certificate-based encryption." Change it under SSL/TLS, Edge Certificates, Minimum TLS Version.</li>
+    <li>On Cloudflare the hybrid key exchange is on regardless of this setting. The minimum version only decides how old a client you still accept.</li>
+    <li>API Gateway's newer policies also need an "endpoint access mode" set, so that one is slightly more than a single field. Test in staging.</li>
+    <li>CloudFront: the hybrid is already on for every policy. Raising the policy is only about old clients. With the default cloudfront.net certificate the policy is fixed at TLSv1; you choose a policy once you attach your own domain and certificate. TLSv1.2_2021 is my suggestion; AWS does not name one as "recommended".</li>
+    <li>API Gateway: the policy shown is for Regional and private REST APIs. Edge-optimized APIs have their own set ending in _EDGE.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="roadmap" data-section="6 · What do I do?" data-title="Next year's roadmap">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Then, on next year's roadmap</h2>
+    <div class="body">
+      <div class="six" style="grid-template-columns:repeat(2,1fr);max-width:1280px">
+        <div class="in" style="--d:.3s"><b>1</b><h3>Upgrade your runtimes</h3><p>OpenSSL 3.5, Go 1.24, Node 22.20, JDK 27. Then your outbound calls are hybrid too.</p></div>
+        <div data-step="1"><b>2</b><h3>A one-page inventory</h3><p>Where does TLS end? What signs your tokens? What do you sign that lives for years?</p></div>
+        <div data-step="2"><b>3</b><h3>The internal hops</h3><p>Load balancer to app. App to database. Mostly version upgrades.</p></div>
+        <div data-step="3"><b>4</b><h3>Certificates and tokens</h3><p>New formats arrive during 2027 through auto-renewal and your identity provider.</p></div>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html">AWS SDK post-quantum support</a> · <a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html">RDS PostgreSQL TLS</a> · <a href="https://letsencrypt.org/2026/12/03/crypto-algorithms.html">Let's Encrypt</a> · <a href="https://www.rfc-editor.org/info/rfc9964/">RFC 9964 (ML-DSA for JWTs)</a> · <a href="https://www.ncsc.gov.uk/guidance/pqc-migration-timelines">UK NCSC: migration timelines</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">After the ten-minute change, four items for next year's roadmap. None of these is a fire.</p>
+    <p class="say">One. Upgrade your runtimes and base images. When your code calls another service, your side has to offer the hybrid. That comes with OpenSSL 3.5, Go 1.24, recent Node, JDK 27. You were going to do these upgrades anyway.</p>
+    <p class="say">Two. Write a one-page inventory. Where does TLS end. Which hops are still TLS 1.2. What signs your login tokens. And the important one: do you sign anything that someone has to verify years from now? If the answer is no, your signature migration is going to be boring.</p>
+    <p class="say">Three. The internal hops. On AWS these are mostly database engine upgrades and a parameter change.</p>
+    <p class="say">Four. Certificates and tokens. Post-quantum versions arrive during 2027, and they arrive through automation: your certificate renewal and your identity provider. Your job is to keep those current.</p>
+    <ul><li>RDS and Aurora PostgreSQL need version 18 and an ssl_groups change. MySQL needs 8.4.x. CloudFront to origin is "coming soon".</li>
+    <li>JWTs: nothing urgent. Forging a token needs the attack to exist while the token is valid, and tokens live for minutes. The standard exists (RFC 9964); wait for your identity provider.</li>
+    <li>The UK's guidance has the same shape: discover and plan first, highest-priority migrations by 2031, everything by 2035.</li>
+    <li>B2B tip: write down which of your hops are hybrid today. Customer security questionnaires will start asking in 2027.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="ignore" data-section="6 · What do I do?" data-title="What you can ignore">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>What you can ignore</h2>
+    <div class="body col" style="gap:30px;padding-bottom:56px">
+      <p class="dim in" style="--d:.2s;margin:0">…unless you ship hardware, sign firmware, or sell to US national security.</p>
+      <ul class="chalk no" style="font-size:33px;gap:16px">
+        <li class="in" style="--d:.4s">NSA-only parameter sets and “CNSA 2.0” policies</li>
+        <li class="in" style="--d:.6s">Running your own post-quantum certificate authority</li>
+        <li class="in" style="--d:.8s">Re-encrypting stored data “for quantum”</li>
+        <li class="in" style="--d:1s">Replacing every RSA key this month</li>
+        <li class="in" style="--d:1.2s">Anything sold as “proprietary quantum-safe encryption”</li>
+      </ul>
+      <p class="note-y" data-step="1">If the pitch opens with last week's headlines, it can wait.</p>
+    </div>
+    <p class="src">Sources: <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/alb-cnsa-2-0-tls-policies/">AWS: CNSA 2.0 policies</a> · <a href="https://csrc.nist.gov/Projects/post-quantum-cryptography/faqs">NIST PQC FAQ</a> · <a href="https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography">UK NCSC, Dec 2</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software, Dec 2</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Just as useful: what you can leave alone. Unless you are in one of the three special buckets from earlier.</p>
+    <p class="say">The NSA's own parameter sets. Bigger keys, no hybrid, special policies with CNSA in the name. Those are for national security systems.</p>
+    <p class="say">Running your own post-quantum certificate authority. The tools exist. You almost certainly have no use for one.</p>
+    <p class="say">Re-encrypting stored data. Your data at rest is AES. Nothing published last week is about AES.</p>
+    <p class="say">Replacing every RSA key this month. Remember the viral advice to swap your RSA SSH keys for Ed25519? If the leading theory is right, that moves you toward the suspect, not away from it. This is what rushing looks like.</p>
+    <p class="say">And anything sold as proprietary quantum-safe encryption. The standards are free and already in your libraries.</p>
+    <p class="say">A simple filter for your inbox this quarter: if a sales pitch opens with last week's headlines, it can wait.</p>
+    <ul><li>SSH keys specifically: the key exchange in OpenSSH is already hybrid. Your user key is only used to sign a login at that moment. Leave your keys alone until OpenSSH ships its post-quantum key type as a default.</li>
+    <li>UK NCSC, Dec 2: "For most users and systems, it remains important to improve their overall cyber resilience, while ensuring a measured approach to PQC migration is taken."</li>
+    <li>Symbolic Software, on the sales pitches: "We would particularly caution against replacing established, well-reviewed security products with unfamiliar alternatives on the strength of claims that they offer superior protection against quantum computers or artificial intelligence."</li></ul>
+  </aside>
+</section>
+

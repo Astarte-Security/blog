@@ -1,0 +1,268 @@
+<!-- ===================== 7 · HISTORY ===================== -->
+<section class="slide" id="history" data-section="7 · History" data-title="Part 7: How bad is “broken”?">
+  <div class="stage center">
+    <p class="kicker in" style="--d:.15s">Part 7</p>
+    <p class="huge in" style="--d:.3s">How bad is "broken"?</p>
+    <p class="sub in" style="--d:.6s">Thirty years of crypto failures, and what happened next.</p>
+  </div>
+  <aside class="notes">
+    <p class="say">Last part. Let's zoom out. Crypto has been "broken" many times before. What actually happened each time? That history is the best guide we have for how worried to be now.</p>
+  </aside>
+</section>
+
+<section class="slide" id="worst" data-section="7 · History" data-title="The worst ones">
+  <div class="stage">
+    <p class="kicker">7 · History</p>
+    <h2>The worst crypto failures so far</h2>
+    <div class="body top" style="padding-bottom:56px">
+      <div class="cols" style="gap:56px;align-items:stretch">
+        <div class="card y in" style="--d:.3s">
+          <h3>The math or the design failed</h3>
+          <p class="dim small" style="margin-bottom:14px">rare, and usually old or home-made</p>
+          <p>WEP Wi-Fi <span class="dim small">2001 · key in minutes on a laptop</span></p>
+          <p style="margin-top:10px">DES <span class="dim small">1998 · 56-bit key brute-forced for $250k</span></p>
+          <p style="margin-top:10px">MD5 <span class="dim small">2008 · a forged certificate authority</span></p>
+          <p style="margin-top:10px">DVD and transit-card ciphers <span class="dim small">secret designs, broken once seen</span></p>
+        </div>
+        <div class="card p" data-step="1">
+          <h3>The code around it failed</h3>
+          <p class="dim small" style="margin-bottom:14px">common, and where the real damage is</p>
+          <p>Debian OpenSSL <span class="dim small">2008 · about 32,000 possible keys</span></p>
+          <p style="margin-top:10px">Heartbleed <span class="dim small">2014 · server memory leaked to anyone</span></p>
+          <p style="margin-top:10px">Infineon chips (ROCA) <span class="dim small">2017 · 750,000 ID cards</span></p>
+          <p style="margin-top:10px">Zerologon <span class="dim small">2020 · all-zero IV, Windows domain takeover</span></p>
+        </div>
+      </div>
+      <p class="note-y" data-step="2">RSA, AES and the standard elliptic curves are in neither column.</p>
+    </div>
+    <p class="src">Sources: <a href="https://en.wikipedia.org/wiki/Wired_Equivalent_Privacy">WEP</a> · <a href="https://en.wikipedia.org/wiki/EFF_DES_cracker">EFF DES cracker</a> · <a href="https://marc-stevens.nl/research/hashclash/rogue-ca/">MD5 rogue CA</a> · <a href="https://lists.debian.org/debian-security-announce/2008/msg00152.html">Debian DSA-1571</a> · <a href="https://en.wikipedia.org/wiki/Heartbleed">Heartbleed</a> · <a href="https://crocs.fi.muni.cz/public/papers/rsa_ccs17">ROCA</a> · <a href="https://en.wikipedia.org/wiki/Zerologon">Zerologon</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Let us look at the worst cryptographic failures we have had, and sort them by what actually failed.</p>
+    <p class="say">Left column: the math or the design itself. WEP, the original Wi-Fi encryption, where anyone with a laptop could get the key in minutes. DES, whose 56-bit key was brute-forced in 1998 by a machine that cost a quarter of a million dollars. MD5, where researchers forged a certificate authority in 2008. And a pile of secret, home-made ciphers in DVDs, transit cards and car keys, which fell as soon as someone looked inside.</p>
+    <p class="say">Right column: the algorithm was fine and the code around it was not. Debian shipped a patched OpenSSL that, for about two years, could only produce about thirty-two thousand different keys of each type. Heartbleed let anyone read a server's memory. A chip maker generated RSA keys with a shortcut, and about seven hundred and fifty thousand Estonian ID cards were affected. Zerologon used an all-zero starting value and let attackers take over Windows domains.</p>
+    <p class="say">Two things to notice. The right column is where most of the real-world damage happened. And the well-studied public algorithms, RSA at proper sizes, AES, the standard curves, are in neither column. In fifty years they have been worn down slowly, never knocked over.</p>
+    <p class="say">That is the base rate. Last week's finding could turn out to be the exception. History says bet against it, and keep your libraries patched.</p>
+    <ul><li>Everything in the left column was either too small by design (DES, WEP) or a hash with a known structural weakness for years before the real attack (MD5: weakness 1996, collision 2004, forged CA 2008).</li>
+    <li>ROCA costs per key at the time: about $40 to $80 for 1024-bit, $20,000 to $40,000 for 2048-bit.</li>
+    <li>Debian: the bug was in the package from 2006 until the advisory of May 2008. The usual figure is 32,767 possible keys per key type and size, because the process ID was the only randomness left.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="lag" data-section="7 · History" data-title="From “broken” to actually exploited">
+  <div class="stage">
+    <p class="kicker">7 · History</p>
+    <h2>From "broken" to actually exploited</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 580" width="1400" height="580" role="img" aria-label="Timeline for MD5, SHA-1, RC4, TLS 1.0 and WEP showing the year a weakness was published, the year a working attack was demonstrated, and the year a real attack was seen, if ever.">
+        <g class="ck">
+          <line class="ln draw thin s-d" x1="240" y1="520" x2="1380" y2="520" style="--d:.2s;--t:1s"/>
+          <path class="ln thin s-d in" d="M250 512 V528 M430 512 V528 M610 512 V528 M790 512 V528 M970 512 V528 M1150 512 V528 M1330 512 V528" style="--d:.6s"/>
+          <!-- legend -->
+          <circle class="ln s-y in" cx="262" cy="22" r="10" style="--d:.5s"/>
+          <circle class="in" cx="560" cy="22" r="11" fill="#f5aa70" style="--d:.6s"/>
+          <rect class="in" x="882" y="10" width="24" height="24" fill="#f79c9c" style="--d:.7s"/>
+          <!-- MD5 -->
+          <g data-step="1">
+            <line class="ln thin s-d" x1="286" y1="110" x2="862" y2="110"/>
+            <circle class="ln s-y" cx="286" cy="110" r="10" fill="#1f3d31"/>
+            <circle cx="574" cy="110" r="11" fill="#f5aa70"/>
+            <rect x="850" y="98" width="24" height="24" fill="#f79c9c"/>
+          </g>
+          <!-- SHA-1 -->
+          <g data-step="2">
+            <line class="ln thin s-d" x1="610" y1="200" x2="1042" y2="200"/>
+            <circle class="ln s-y" cx="610" cy="200" r="10" fill="#1f3d31"/>
+            <circle cx="1042" cy="200" r="11" fill="#f5aa70"/>
+          </g>
+          <!-- RC4 in TLS -->
+          <g data-step="3">
+            <line class="ln thin s-d" x1="466" y1="290" x2="970" y2="290"/>
+            <circle class="ln s-y" cx="466" cy="290" r="10" fill="#1f3d31"/>
+            <circle cx="970" cy="290" r="11" fill="#f5aa70"/>
+          </g>
+          <!-- TLS 1.0 -->
+          <g data-step="4">
+            <line class="ln thin s-d" x1="502" y1="380" x2="826" y2="380"/>
+            <circle class="ln s-y" cx="502" cy="380" r="10" fill="#1f3d31"/>
+            <circle cx="826" cy="380" r="11" fill="#f5aa70"/>
+          </g>
+          <!-- WEP -->
+          <g data-step="5">
+            <line class="ln thin s-d" x1="466" y1="470" x2="610" y2="470"/>
+            <circle class="ln s-y" cx="466" cy="470" r="10" fill="#1f3d31"/>
+            <circle cx="494" cy="470" r="11" fill="#f5aa70"/>
+            <rect x="598" y="458" width="24" height="24" fill="#f79c9c"/>
+          </g>
+        </g>
+        <g>
+          <text x="282" y="30" class="lbl-s in" style="--d:.5s">weakness on paper</text>
+          <text x="581" y="30" class="lbl-s in" style="--d:.6s">working attack in a lab</text>
+          <text x="916" y="30" class="lbl-s in" style="--d:.7s">used on real victims</text>
+          <g class="lbl-s f-d in" style="--d:.7s"><text x="250" y="556" class="mid">1995</text><text x="430" y="556" class="mid">2000</text><text x="610" y="556" class="mid">2005</text><text x="790" y="556" class="mid">2010</text><text x="970" y="556" class="mid">2015</text><text x="1150" y="556" class="mid">2020</text><text x="1330" y="556" class="mid">2025</text></g>
+          <g data-step="1">
+            <text x="20" y="118" class="lbl-l">MD5</text><text x="20" y="146" class="lbl-s f-d">hash</text>
+            <text x="286" y="88" class="mid lbl-s">1996</text><text x="574" y="88" class="mid lbl-s">2004</text><text x="862" y="88" class="mid lbl-s">2012</text>
+            <text x="890" y="118" class="lbl-s f-p">Flame malware: a nation-state</text>
+          </g>
+          <g data-step="2">
+            <text x="20" y="208" class="lbl-l">SHA-1</text><text x="20" y="236" class="lbl-s f-d">hash</text>
+            <text x="610" y="178" class="mid lbl-s">2005</text><text x="1042" y="178" class="mid lbl-s">2017</text>
+            <text x="1070" y="208" class="lbl-s f-m">no real attack known</text>
+          </g>
+          <g data-step="3">
+            <text x="20" y="298" class="lbl-l">RC4 in TLS</text><text x="20" y="326" class="lbl-s f-d">cipher</text>
+            <text x="466" y="268" class="mid lbl-s">2001</text><text x="970" y="268" class="mid lbl-s">2015</text>
+            <text x="998" y="298" class="lbl-s f-m">no real attack known</text>
+          </g>
+          <g data-step="4">
+            <text x="20" y="388" class="lbl-l">TLS 1.0</text><text x="20" y="416" class="lbl-s f-d">protocol (BEAST)</text>
+            <text x="502" y="358" class="mid lbl-s">2002</text><text x="826" y="358" class="mid lbl-s">2011</text>
+            <text x="854" y="388" class="lbl-s f-m">no real attack known</text>
+          </g>
+          <g data-step="5">
+            <text x="20" y="478" class="lbl-l">WEP</text><text x="20" y="506" class="lbl-s f-d">Wi-Fi</text>
+            <text x="466" y="448" class="mid lbl-s">2001</text><text x="610" y="448" class="mid lbl-s">2005</text>
+            <text x="638" y="478" class="lbl-s f-p">TJX breach: ordinary criminals, through store Wi-Fi</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://marc-stevens.nl/research/hashclash/rogue-ca/">MD5 rogue CA</a> · <a href="https://en.wikipedia.org/wiki/Flame_(malware)">Flame</a> · <a href="https://shattered.io/">SHAttered</a> · <a href="https://sha-mbles.github.io/">SHA-1 is a Shambles</a> · <a href="https://www.rc4nomore.com/">RC4 NOMORE</a> · <a href="https://www.rfc-editor.org/rfc/rfc8996.html">RFC 8996</a> · <a href="https://www.priv.gc.ca/en/opc-actions-and-decisions/investigations/investigations-into-businesses/2007/tjx_rep_070925/">TJX investigation report</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here are five famous breaks. For each one: the yellow ring is the year a weakness was first published. Orange is the first working attack in a lab. Pink is the first time we know it was used on a real victim.</p>
+    <p class="say">MD5. Weakness in 1996. Real collisions in 2004. First known real-world use: 2012, in the Flame malware, which forged a Microsoft certificate. Sixteen years, and it took a nation-state.</p>
+    <p class="say">SHA-1. Theory in 2005. First real collision in 2017, at a cost usually put at around a hundred thousand dollars of rented compute. Known real-world attacks: none.</p>
+    <p class="say">RC4 in TLS, and TLS 1.0 itself with the BEAST attack. Same story. Clever lab attacks that need the attacker to sit in the middle of your connection and run code in your browser for hours. Known real-world victims: none that anyone has documented.</p>
+    <p class="say">Now the exception, because I promised not to dismiss risk either. WEP, the original Wi-Fi encryption. Broken in 2001, point-and-click tools the same year, and by 2005 criminals were inside TJX, where about 45 million card numbers were stolen. TJX itself said the intruders came in through store Wi-Fi that was only protected by WEP. What was different? The attack was cheap, fast, and you could do it from a parking lot.</p>
+    <p class="say">So the pattern is: the usual gap from "broken" to "practical" is about a decade, and real abuse is rare. The exception is when the attack is cheap and anyone can reach the target.</p>
+    <ul><li>Dates: MD5 1996 Dobbertin, 2004 Wang; rogue CA demo by researchers 2008; Flame 2012. SHA-1 2005 Wang, 2017 SHAttered, 2020 chosen-prefix for about $45k. RC4 2001 Fluhrer-Mantin-Shamir, 2013 TLS biases, 2015 RC4 NOMORE in about 75 hours. TLS 1.0 CBC flaw noted 2002, BEAST 2011.</li>
+    <li>TJX: the regulators' report hedges ("may have gained entry" via the wireless network) and most of the damage came from what happened after entry. Say "TJX said", not "a court proved".</li>
+    <li class="caveat">"No real attack known" means none publicly documented. Intelligence agencies do not publish. It is still a meaningful signal for the rest of us.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="tls10" data-section="7 · History" data-title="TLS 1.0: broken since 2011">
+  <div class="stage">
+    <p class="kicker">7 · History</p>
+    <h2>TLS 1.0: "broken" since 2011</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="Timeline. 2011: the BEAST attack on TLS 1.0. 2018: banned for card payments. 2020: browsers drop it. 2021: officially retired by the IETF. 2025: 23.5 percent of popular sites still accept it. 2026: still the default minimum at Cloudflare. Breaches publicly tied to a TLS 1.0 attack: zero.">
+        <g class="ck">
+          <line class="ln draw" x1="60" y1="210" x2="1350" y2="210" data-arrow style="--d:.2s;--t:1.4s"/>
+          <circle class="pop" cx="100" cy="210" r="13" fill="var(--pink)" style="--d:.6s"/>
+          <path class="ln thin s-d draw" d="M100 196 V150" style="--d:.7s"/>
+          <path class="ln thin s-d draw" d="M660 224 V268" data-step="1"/>
+          <path class="ln thin s-d draw" d="M820 196 V150" data-step="1"/>
+          <path class="ln thin s-d draw" d="M900 224 V268" data-step="1"/>
+          <path class="ln thin s-d draw" d="M1220 196 V150" data-step="2"/>
+          <path class="ln s-y draw" d="M1300 224 V268" data-step="2"/>
+          <circle class="pop" cx="1300" cy="210" r="13" fill="var(--yellow)" data-step="2"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.8s"><text x="100" y="98" class="lbl-l f-p">2011</text><text x="100" y="132" class="lbl-s f-p">BEAST attack demo</text></g>
+          <g data-step="1">
+            <text x="660" y="300" class="mid lbl-l">2018</text><text x="660" y="330" class="mid lbl-s f-d">banned for</text><text x="660" y="356" class="mid lbl-s f-d">card payments</text>
+            <text x="820" y="98" class="mid lbl-l">2020</text><text x="820" y="132" class="mid lbl-s f-d">browsers drop it</text>
+            <text x="900" y="300" class="mid lbl-l">2021</text><text x="900" y="330" class="mid lbl-s f-d">officially retired</text>
+          </g>
+          <g data-step="2">
+            <text x="1220" y="72" class="end lbl-l">2025</text><text x="1220" y="106" class="end lbl-s f-d">1 in 4 popular sites</text><text x="1220" y="132" class="end lbl-s f-d">still accept it</text>
+            <text x="1340" y="300" class="end lbl-l f-y">2026</text><text x="1340" y="330" class="end lbl-s f-y">still Cloudflare's</text><text x="1340" y="356" class="end lbl-s f-y">default minimum</text>
+          </g>
+          <g data-step="3">
+            <text x="800" y="470" class="end lbl-l">Breaches publicly tied to a TLS 1.0 attack:</text>
+            <text x="832" y="488" class="disp f-m" style="font-size:110px">0</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://www.rfc-editor.org/rfc/rfc8996.html">RFC 8996</a> · <a href="https://blog.pcisecuritystandards.org/are-you-ready-for-30-june-2018-sayin-goodbye-to-ssl-early-tls">PCI: 30 June 2018</a> · <a href="https://www.ssllabs.com/ssl-pulse/">Qualys SSL Pulse (June 2025)</a> · <a href="https://developers.cloudflare.com/ssl/reference/protocols/">Cloudflare: default TLS version</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a> · <a href="https://x.com/IceSolst/status/2128573823142506644">my post</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">One case study, because it is the best cure for panic I know.</p>
+    <p class="say">TLS 1.0. In 2011 two researchers showed a working attack on it, called BEAST. By the cryptographer's definition, TLS 1.0 has been broken since that day.</p>
+    <p class="say">What happened next? The card payment industry banned it in 2018. Browsers dropped it in 2020. The IETF officially retired it in 2021. Ten years.</p>
+    <p class="say">And it is still not gone. In mid-2025, about one in four popular websites still accepted TLS 1.0 connections. And as we saw, it is still the default minimum on a new Cloudflare zone today.</p>
+    <p class="say">Now the number that matters. Fifteen years of a "broken" protocol on a quarter of the web. How many breaches have been publicly tied to an attack on TLS 1.0? I could not find one. The retirement document does not cite one. CISA's list of exploited vulnerabilities has no entry for it.</p>
+    <p class="say">Why? Because the attack needs the attacker to sit on your network path and also run code in your browser. If they can do that, they have easier options. That is what "broken" usually means in cryptography. Weaker than designed. Not "your data is gone".</p>
+    <p class="caveat">Careful wording: "none on public record" is not "it never happened". A quiet, targeted use would not show up. But fifteen years without one confirmed case tells you about the cost of these attacks.</p>
+    <ul><li>The underlying weakness was described in 2002, so the gap from paper to demo was nine years, and from demo to today another fifteen.</li>
+    <li>SSL Pulse, June 2025: 23.5% of 134,380 popular sites accepted TLS 1.0. That is the last data file Qualys published. Almost no real traffic uses it; sites just have not switched it off.</li>
+    <li>This is not an argument for keeping TLS 1.0. Turn it off. It is an argument about speed and scale.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="who-exploited" data-section="7 · History" data-title="Who actually pulled it off">
+  <div class="stage">
+    <p class="kicker">7 · History</p>
+    <h2>Who actually pulled it off</h2>
+    <div class="body top">
+      <div class="cols" style="--n:3;gap:36px;align-items:stretch">
+        <div class="card m in" style="--d:.3s">
+          <h3>Lab only</h3>
+          <p class="dim small" style="margin-bottom:12px">no known real-world victims</p>
+          <p>BEAST <span class="dim small">2011</span><br>CRIME <span class="dim small">2012</span><br>Lucky 13 <span class="dim small">2013</span><br>POODLE <span class="dim small">2014</span><br>FREAK <span class="dim small">2015</span><br>DROWN <span class="dim small">2016</span><br>SHA-1 collision <span class="dim small">2017</span></p>
+        </div>
+        <div class="card y" data-step="1">
+          <h3>Nation-states</h3>
+          <p class="dim small" style="margin-bottom:12px">big budgets, patient</p>
+          <p>Flame: a forged Microsoft certificate via an MD5 collision <span class="dim small">2012</span></p>
+          <p style="margin-top:10px">Old phone encryption (GSM A5/1) <span class="dim small">per leaked NSA files</span></p>
+          <p style="margin-top:10px">1024-bit Diffie-Hellman <span class="dim small">suspected, 2015</span></p>
+        </div>
+        <div class="card p" data-step="2">
+          <h3>Ordinary criminals</h3>
+          <p class="dim small" style="margin-bottom:12px">cheap, scriptable, pays directly</p>
+          <p>WEP Wi-Fi <span class="dim small">TJX, 2005</span><br>Bad random numbers on Android <span class="dim small">Bitcoin theft, 2013</span><br>Heartbleed <span class="dim small">2014</span><br>Zerologon <span class="dim small">2020</span><br>Cracking weak password hashes <span class="dim small">every day</span></p>
+        </div>
+      </div>
+      <p class="y" style="position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center" data-step="3">Nothing in the right-hand column broke RSA, elliptic curves or AES. It is bugs, bad randomness and misuse.</p>
+    </div>
+    <p class="src">Sources: <a href="https://raccoon-attack.com/">Raccoon authors on real-world use</a> · <a href="https://drownattack.com/">DROWN</a> · <a href="https://weakdh.org/">Logjam</a> · <a href="https://en.wikipedia.org/wiki/A5/1">A5/1</a> · <a href="https://thedfirreport.com/2020/10/18/ryuk-in-5-hours/">Ryuk in 5 hours (Zerologon)</a> · <a href="https://trustedsec.com/blog/chs-hacked-heartbleed-exclusive-trustedsec">CHS via Heartbleed</a> · <a href="https://bitcoin.org/en/alert/2013-08-11-android">Android Bitcoin alert</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Sort the famous crypto failures by who actually used them, and three piles appear.</p>
+    <p class="say">Pile one: lab only. BEAST, CRIME, POODLE, DROWN, the SHA-1 collision. All real research, all worth fixing, and no documented real-world victims. None of them is in CISA's catalog of exploited vulnerabilities. The researchers who find these attacks say it themselves: cryptographic attacks on TLS are not used much by real attackers, as far as anyone knows.</p>
+    <p class="say">Pile two: nation-states. Flame is the textbook case. Leaked documents say the NSA could process the old GSM phone cipher. And the Logjam researchers argued the NSA could plausibly break the most common 1024-bit Diffie-Hellman groups. Big budgets, long patience, high-value targets.</p>
+    <p class="say">Pile three: ordinary criminals. This is the pile that should drive your priorities. Look at what is in it. A memory leak. A bad random number generator. A protocol that used AES the wrong way. Weak password hashing. None of them broke RSA, elliptic curves or AES. Criminals go for the plumbing, not the math.</p>
+    <p class="say">What the criminal pile has in common: the attack was cheap, you could script it, you did not need to sit in the middle of someone's connection, and it paid out directly. Zerologon ticked every box. BEAST ticked none.</p>
+    <ul><li>Heartbleed: Canada Revenue Agency lost 900 social insurance numbers in six hours; Community Health Systems lost 4.5 million patient records, reportedly through Heartbleed; that attribution comes from an unnamed source.</li>
+    <li>Zerologon (CVE-2020-1472): an all-zero IV in Netlogon's AES-CFB8. One Ryuk crew went from a phishing email to domain-wide ransomware in five hours.</li>
+    <li>CISA KEV has about 1,800 entries. Under 2% are crypto-related (my count), and every one of those is misuse, a missing check, a bad key or bad randomness. None is a break of a standard algorithm.</li>
+    <li class="caveat">Passive decryption by an intelligence agency would not show up in any of these datasets. "No known victims" is about what the rest of us can see.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="emergency" data-section="7 · History" data-title="When is it an emergency?">
+  <div class="stage">
+    <p class="kicker">7 · History</p>
+    <h2>When is a crypto flaw an emergency?</h2>
+    <div class="body col" style="gap:20px;padding-bottom:52px">
+      <table class="tb in" style="--d:.3s;max-width:1280px;font-size:29px">
+        <thead><tr><th></th><th style="text-align:center">Zerologon<br>2020</th><th style="text-align:center" data-step="1">BEAST<br>2011</th><th style="text-align:center" data-step="2">Last week's<br>finding</th></tr></thead>
+        <tbody style="text-align:center">
+          <tr><td style="text-align:left">No need to intercept anyone's traffic</td><td class="m" style="font-size:40px">✓</td><td class="p" style="font-size:40px" data-step="1">✗</td><td class="o" style="font-size:40px" data-step="2">?</td></tr>
+          <tr><td style="text-align:left">Cheap, and can be scripted</td><td class="m" style="font-size:40px">✓</td><td class="p" style="font-size:40px" data-step="1">✗</td><td class="o" style="font-size:40px" data-step="2">?</td></tr>
+          <tr><td style="text-align:left">Pays out directly: logins, code, money</td><td class="m" style="font-size:40px">✓</td><td class="p" style="font-size:40px" data-step="1">✗</td><td class="o" style="font-size:40px" data-step="2">?</td></tr>
+          <tr><td style="text-align:left" class="dim">What happened</td><td class="p small">ransomware within weeks</td><td class="m small" data-step="1">no known victims</td><td class="o small" data-step="2">wait for details</td></tr>
+        </tbody>
+      </table>
+      <p class="note-y" data-step="3">Three ticks: drop everything. Otherwise: schedule it.</p>
+    </div>
+    <p class="src">Sources: <a href="https://thedfirreport.com/2020/10/18/ryuk-in-5-hours/">DFIR Report: Ryuk in 5 hours</a> · <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-283a">CISA AA20-283A</a> · <a href="https://www.rfc-editor.org/rfc/rfc8996.html">RFC 8996</a> · <a href="https://raccoon-attack.com/">Raccoon attack authors</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">So here is the rule of thumb to keep, now with history behind it. Three questions about any crypto weakness.</p>
+    <p class="say">The same three questions from the deadlines slide. Can the attacker use it without sitting in the middle of someone's traffic? Is it cheap and scriptable? Does it pay out directly, in logins, code execution or money?</p>
+    <p class="say">Zerologon, 2020. A crypto mistake in Windows. Yes, yes and yes: any machine that could reach the domain controller could run it, with a public script, and it handed over the whole domain. Ransomware crews were using it within weeks. One group went from a phishing email to a fully encrypted company in five hours.</p>
+    <p class="say">BEAST, 2011. No, no and no. No known victims in fifteen years.</p>
+    <p class="say">Last week's finding. Three question marks. We do not know the cost. We do not know what position an attacker needs. Everyone who does know says not immediate. When the details come out, run it through these three questions yourself, and you will know how to react before your feed tells you.</p>
+    <p class="say">Three ticks, drop everything. Anything less, put it on the schedule.</p>
+    <ul><li>These three tests come from sorting the historical breaks in my research table. Every one that ordinary criminals used met all three. None of the famous TLS attacks did.</li>
+    <li>Zerologon: the login protocol used AES with a fixed all-zero starting value, so 1 try in 256 succeeded with an all-zero message. Implementation and design misuse, not a break of AES.</li>
+    <li>The authors of the Raccoon TLS attack said it themselves: "Cryptographic(!) attacks against TLS generally tend to be not used a lot by real-world attackers as far as we know."</li></ul>
+  </aside>
+</section>
+

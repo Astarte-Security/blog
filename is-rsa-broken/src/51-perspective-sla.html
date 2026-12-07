@@ -1,0 +1,84 @@
+<section class="slide" id="days-vs-years" data-section="5 · Perspective" data-title="Days versus years">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>Days versus years</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 560" width="1400" height="560" role="img" aria-label="Software patch deadlines are days or weeks. Cryptography migrations take about a decade.">
+        <g class="ck">
+          <line class="ln draw thin s-d" x1="520" y1="500" x2="1380" y2="500" style="--d:.2s;--t:1s"/>
+          <path class="ln thin s-d in" d="M520 492 V508 M660 492 V508 M800 492 V508 M940 492 V508 M1080 492 V508 M1220 492 V508 M1360 492 V508" style="--d:.5s"/>
+          <rect class="pop" x="520" y="62" width="3" height="34" fill="#f79c9c" style="--d:.7s"/>
+          <rect class="pop" x="520" y="118" width="6" height="34" fill="#f79c9c" style="--d:.9s"/>
+          <rect class="pop" x="520" y="174" width="35" height="34" fill="url(#hatch-p)" style="--d:1.1s"/>
+          <rect class="grow" x="520" y="296" width="840" height="34" fill="url(#hatch-b)" data-step="1" style="--t:2.2s;--d:.1s"/>
+          <rect class="grow" x="520" y="352" width="700" height="34" fill="url(#hatch-b)" data-step="1" style="--t:2s;--d:.5s"/>
+          <rect class="grow" x="520" y="408" width="650" height="34" fill="url(#hatch-y)" data-step="2" style="--t:2.2s;--d:.1s"/>
+        </g>
+        <g>
+          <text x="20" y="34" class="lbl-s f-p in" style="--d:.5s" letter-spacing="2">PATCHING SOFTWARE</text>
+          <g class="in" style="--d:.7s"><text x="500" y="88" class="end">Bug under active attack</text><text x="540" y="88" class="lbl-s f-p">3 days</text></g>
+          <g class="in" style="--d:.9s"><text x="500" y="144" class="end">Critical patch, card payments</text><text x="542" y="144" class="lbl-s f-p">1 month</text></g>
+          <g class="in" style="--d:1.1s"><text x="500" y="200" class="end">Low-severity finding</text><text x="570" y="200" class="lbl-s f-p">180 days</text></g>
+          <text x="20" y="268" class="lbl-s f-b" data-step="1" letter-spacing="2">CHANGING CRYPTOGRAPHY</text>
+          <g data-step="1"><text x="500" y="322" class="end">Retiring SHA-1 certificates</text><text x="1340" y="284" class="end lbl-s f-b">2005 to 2017: 12 years</text></g>
+          <g data-step="1"><text x="500" y="378" class="end">Retiring TLS 1.0</text><text x="1240" y="378" class="lbl-s f-b">2011 to 2021</text></g>
+          <g data-step="2"><text x="500" y="434" class="end f-y">NSA's own post-quantum plan</text><text x="1190" y="434" class="lbl-s f-y">2022 to end of 2031</text></g>
+          <g class="lbl-s f-d in" style="--d:.6s"><text x="520" y="536" class="mid">0</text><text x="660" y="536" class="mid">2</text><text x="800" y="536" class="mid">4</text><text x="940" y="536" class="mid">6</text><text x="1080" y="536" class="mid">8</text><text x="1220" y="536" class="mid">10</text><text x="1360" y="536" class="mid">12 years</text></g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">CISA BOD 26-04</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://www.pcisecuritystandards.org/faq/articles/Frequently_Asked_Question/what-are-the-expectations-for-entities-when-assigning-risk-rankings-to-vulnerabilities-and-resolving-or-addressing-those-vulnerabilities">PCI DSS 6.3.3</a> · <a href="https://www.fedramp.gov/rfcs/0030/">FedRAMP</a> · <a href="https://shattered.io/">SHAttered</a> · <a href="https://www.rfc-editor.org/rfc/rfc8996">RFC 8996</a> · <a href="https://www.whitehouse.gov/presidential-actions/2026/06/securing-the-nation-against-advanced-cryptographic-attacks/">EO 14412</a> · <a href="https://csrc.nist.gov/pubs/ir/8547/final">NIST IR 8547</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is where I think a lot of people misread the advisory. They saw the word "immediately" and reached for the clock they know: the vulnerability SLA.</p>
+    <p class="say">Those top three bars are real patch deadlines. A bug under active attack on a US federal system: three days. That is the most common due date CISA handed out this year. A critical patch if you handle card payments: one month. A low-severity finding under the old FedRAMP rules: a hundred and eighty days. On this scale you can barely see them.</p>
+    <p class="say">Now the crypto clock. Getting SHA-1 out of web certificates took twelve years from the first crack. Retiring TLS 1.0 took ten years after a published attack on it, called BEAST, and it is still not fully gone. And the NSA's own post-quantum plan for national security systems started in 2022 and becomes mandatory at the end of 2031.</p>
+    <p class="say">So when the NSA says "accelerate", the unit is years. The deadlines did get shorter over the last two years. For the US government they went from about thirteen years of runway to about five. They did not go to days.</p>
+    <ul><li>CISA's known-exploited list in 2026: 186 of 330 entries had a 3-day due date. The rule changed in June 2026 (BOD 26-04 replaced BOD 22-01); before that the standard was 21 days.</li>
+    <li>PCI DSS 6.3.3: critical patches within one month. FedRAMP legacy: high 30, moderate 90, low 180 days.</li>
+    <li>NSA dates for national security systems: new purchases from 1 Jan 2027, equipment that cannot be upgraded phased out by 31 Dec 2030, mandatory use by 31 Dec 2031. Whole US government goal: 2035.</li>
+    <li>NIST: previous crypto transitions took "10 to 20 years". NSA, 2016: "Algorithms often require 20 years to be fully deployed on NSS."</li>
+    <li>I took the three national-security dates from published summaries of the NSA policy (CNSSP 15). I could not open the policy document itself.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="sla-why" data-section="5 · Perspective" data-title="A deadline is a bet on exploitability">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>A deadline is a bet on exploitability</h2>
+    <div class="body" style="padding-bottom:56px">
+      <div class="cols" style="gap:70px;align-items:stretch;max-width:1300px">
+        <div class="card p in" style="--d:.3s">
+          <h3>Log4Shell, 2021</h3>
+          <ul class="chalk ok" style="font-size:30px;gap:12px;margin-top:14px">
+            <li>no need to intercept traffic<br><span class="dim small">any request that gets logged</span></li>
+            <li>cheap, and can be scripted<br><span class="dim small">public exploit code within a day</span></li>
+            <li>pays out directly<br><span class="dim small">runs the attacker's code</span></li>
+          </ul>
+          <p class="p" data-step="2" style="font:700 44px/1.1 var(--font-hand);margin-top:22px">Patch in days.</p>
+        </div>
+        <div class="card m" data-step="1">
+          <h3>Last week's finding</h3>
+          <ul class="chalk q" style="font-size:30px;gap:12px;margin-top:14px">
+            <li>needs to intercept traffic?<br><span class="dim small">not published</span></li>
+            <li>cheap? scriptable?<br><span class="dim small">cost not published · no public exploit</span></li>
+            <li>pays out directly?<br><span class="dim small">no known victims</span></li>
+          </ul>
+          <p class="m" data-step="2" style="font:700 44px/1.1 var(--font-hand);margin-top:22px">Plan in months and years.</p>
+        </div>
+      </div>
+      <p class="note-y" data-step="3">Both get called “urgent”. They are not on the same clock.</p>
+    </div>
+    <p class="src">Sources: <a href="https://nvd.nist.gov/vuln/detail/CVE-2021-44228">NVD: CVE-2021-44228 (Log4Shell)</a> · <a href="https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk">CISA BOD 26-04</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement, Dec 2</a> · <a href="https://news.ycombinator.com/item?id=50776842">Ptacek on Hacker News</a> · <a href="https://x.com/IceSolst/status/2129382014235381936">my thread on SLAs</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Why are the two clocks so different? Because a deadline is a bet on how exploitable something is. Three questions decide it. Remember them; they come back at the end.</p>
+    <p class="say">Take Log4Shell, December 2021. One: does the attacker need to sit in the middle of someone's traffic? No. Any request that reached a log line would do. Two: is it cheap, and can it be scripted? Yes. Public exploit code within a day. Three: does it pay out directly? Yes. It ran the attacker's code on your server. Three ticks, so the right answer is: drop everything, patch in days.</p>
+    <p class="say">Now last week's finding. The method is not published. Nobody outside a small group knows what it costs to use, or what position an attacker needs. There is no public exploit. There are no known victims. And every party that has seen it says it is not an immediate threat. Three question marks.</p>
+    <p class="say">A patch SLA quietly assumes the left-hand card. Cryptographic weaknesses almost always turn out closer to three crosses: hard to use, expensive, and usually only useful to someone who is already sitting on your network path. That is why crypto deadlines are long. It is the correct response to low exploitability plus a change that touches everything you run.</p>
+    <p class="say">The NSA knows this. The advisory is a prioritization tool for a migration that takes years. A lot of people read it with the Log4Shell clock in their head.</p>
+    <ul><li>The current US federal rule, CISA BOD 26-04, sets deadlines from inputs of the same kind: is it on the known-exploited list, is the system exposed, can the exploit be automated, and how bad is the impact.</li>
+    <li>If details come out and the cost turns out to be low, this card changes and so does the advice. Today it has three question marks and zero ticks.</li>
+    <li>Ptacek: however bad this is, it is "still not going to be as bad as Log4Shell was".</li></ul>
+  </aside>
+</section>

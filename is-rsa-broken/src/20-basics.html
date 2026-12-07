@@ -1,0 +1,402 @@
+<!-- ===================== 1 · THE BASICS ===================== -->
+<section class="slide" id="basics" data-section="1 · The basics" data-title="Part 1: The basics">
+  <div class="stage center">
+    <p class="kicker in" style="--d:.15s">Part 1</p>
+    <p class="huge in" style="--d:.3s">The basics</p>
+    <p class="sub in" style="--d:.6s">What is actually at stake when people say "RSA".</p>
+  </div>
+  <aside class="notes">
+    <p class="say">Before we look at what the NSA said, five minutes of basics. If you already know what a key exchange is, skip ahead to Part 2.</p>
+    <p>Goal of this part: give viewers just enough vocabulary to read the advisory themselves. Key exchange, signature, symmetric vs public-key, quantum, hybrid.</p>
+  </aside>
+</section>
+
+<section class="slide" id="padlock" data-section="1 · The basics" data-title="What the padlock does">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>What the padlock in your browser does</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 560" width="1400" height="560" role="img" aria-label="A browser and a server. Three jobs: agree on a secret key, prove the server's identity, encrypt the traffic. The first two use public-key crypto, the third uses symmetric crypto.">
+        <g class="ck">
+          <use href="#i-laptop" x="30" y="170" width="210" height="210" class="in" style="--sw:2.4;--d:.3s"/>
+          <use href="#i-server" x="1170" y="180" width="190" height="190" class="in" style="--sw:2.6;--d:.5s"/>
+          <path class="ln draw s-y" d="M290 160 H1110" data-arrow data-step="1"/>
+          <path class="ln draw s-b" d="M1110 294 H290" data-arrow data-step="2"/>
+          <path class="ln draw s-m" d="M290 438 H1110 M290 452 H1110" data-step="3" style="--t:1.1s"/>
+          <rect class="ln draw s-p dash" x="262" y="88" width="876" height="262" rx="18" data-step="4" style="--t:1.2s"/>
+        </g>
+        <g>
+          <text x="135" y="420" class="mid in" style="--d:.3s">browser</text>
+          <text x="1265" y="420" class="mid in" style="--d:.5s">server</text>
+          <g data-step="1"><text x="700" y="136" class="mid lbl-l f-y">1. Agree on a secret key</text><text x="700" y="198" class="mid lbl-s f-d">key exchange  ·  ECDH or RSA</text></g>
+          <g data-step="2"><text x="700" y="270" class="mid lbl-l f-b">2. Prove the server is who it says it is</text><text x="700" y="332" class="mid lbl-s f-d">signature + certificate  ·  ECDSA or RSA</text></g>
+          <g data-step="3"><text x="700" y="414" class="mid lbl-l f-m">3. Encrypt the actual traffic</text><text x="700" y="490" class="mid lbl-s f-d">symmetric cipher  ·  AES or ChaCha20</text></g>
+          <text x="700" y="70" class="mid f-p" data-step="4">public-key crypto: this is what the news is about</text>
+          <text x="700" y="540" class="mid f-m" data-step="4">symmetric crypto: nobody is worried about this part</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Background: <a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446 (TLS 1.3)</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Every HTTPS connection does three jobs. One: your browser and the server agree on a secret key without ever sending that key over the wire. That is the key exchange. Two: the server proves it really is who it claims to be, with a signature and a certificate. Three: everything after that is encrypted with that shared key, using a fast cipher like AES.</p>
+    <p class="say">Jobs one and two use public-key cryptography: RSA and elliptic curves. Job three uses symmetric cryptography. Keep that split in your head. The whole news story is about the first two. Nobody is worried about the third.</p>
+    <ul><li>Step 1 key exchange, step 2 signature, step 3 bulk encryption, step 4 the split.</li>
+    <li>Same three jobs show up in SSH, VPNs, Signal, and so on. TLS is just the one everybody has.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="two-kinds" data-section="1 · The basics" data-title="Two kinds of crypto">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>Two kinds of crypto</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="Symmetric crypto uses one shared key. Public-key crypto uses a public key and a private key.">
+        <g class="ck">
+          <line class="ln draw s-d dash thin" x1="700" y1="20" x2="700" y2="520" style="--d:.2s;--t:.8s"/>
+          <use href="#i-lock" x="270" y="60" width="150" height="150" class="in" style="--sw:3.2;--d:.4s"/>
+          <use href="#i-key" x="275" y="230" width="140" height="140" class="in" style="--sw:3.4;--d:.7s;color:var(--mint)"/>
+          <use href="#i-lock" x="980" y="60" width="150" height="150" class="in" style="--sw:3.2;--d:.5s"/>
+          <use href="#i-key" x="880" y="230" width="140" height="140" class="in" style="--sw:3.4;--d:.9s;color:var(--yellow)"/>
+          <use href="#i-key" x="1090" y="230" width="140" height="140" class="in" style="--sw:3.4;--d:1.1s;color:var(--pink)"/>
+        </g>
+        <g>
+          <text x="345" y="40" class="mid lbl-l in" style="--d:.3s">Symmetric</text>
+          <text x="1055" y="40" class="mid lbl-l in" style="--d:.4s">Public-key</text>
+          <text x="345" y="396" class="mid f-m in" style="--d:.8s">one shared key</text>
+          <text x="950" y="396" class="mid f-y in" style="--d:1s">public key</text>
+          <text x="1160" y="396" class="mid f-p in" style="--d:1.2s">private key</text>
+          <text x="950" y="428" class="mid lbl-s f-d in" style="--d:1s">hand it to anyone</text>
+          <text x="1160" y="428" class="mid lbl-s f-d in" style="--d:1.2s">never leaves you</text>
+          <g data-step="1">
+            <text x="345" y="476" class="mid">Fast. Encrypts the data itself.</text>
+            <text x="345" y="516" class="mid lbl-s f-d">AES  ·  ChaCha20</text>
+            <text x="1055" y="476" class="mid">Slow. Sets up connections and signs things.</text>
+            <text x="1055" y="516" class="mid lbl-s f-d">RSA  ·  elliptic curves (ECDH, ECDSA)</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="say">Symmetric crypto: one key, both sides have it. It is fast, and it does the heavy lifting.</p>
+    <p class="say">Public-key crypto: two keys. A public one you can hand to anyone, and a private one that never leaves you. It is slow, so we only use it for two things: setting up the connection, and signing.</p>
+    <p class="say">RSA and elliptic-curve crypto are the public-key algorithms almost everything uses today. When you read "RSA and ECC" in a headline, this right-hand side is what they mean.</p>
+  </aside>
+</section>
+
+<section class="slide" id="hard-math" data-section="1 · The basics" data-title="A bet on hard math">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>Public-key crypto is a bet on hard math</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="Multiplying two primes is easy. Splitting the product back into the primes is hard.">
+        <g class="ck">
+          <rect class="ln draw" x="120" y="150" width="170" height="110" rx="12" style="--d:.3s"/>
+          <rect class="ln draw" x="120" y="290" width="170" height="110" rx="12" style="--d:.5s"/>
+          <rect class="ln draw thick" x="980" y="190" width="300" height="170" rx="14" data-step="1"/>
+          <path class="ln draw s-m" d="M320 205 C 520 150, 760 150, 950 235" data-arrow data-step="1"/>
+          <path class="ln draw s-p" d="M950 320 C 760 410, 520 410, 320 345" data-arrow data-step="2"/>
+        </g>
+        <g>
+          <text x="205" y="225" class="mid lbl-xl in" style="--d:.4s">61</text>
+          <text x="205" y="365" class="mid lbl-xl in" style="--d:.6s">53</text>
+          <text x="205" y="128" class="mid lbl-s f-d in" style="--d:.4s">two secret primes</text>
+          <text x="1130" y="296" class="mid lbl-xl" data-step="1">3233</text>
+          <text x="1130" y="168" class="mid lbl-s f-d" data-step="1">public number</text>
+          <text x="635" y="150" class="mid lbl-l f-m" data-step="1">multiply: easy</text>
+          <text x="635" y="440" class="mid lbl-l f-p" data-step="2">split it back apart: hard</text>
+          <text x="700" y="512" class="mid" data-step="3">A real RSA-2048 number has <tspan class="f-y" font-weight="700">617 digits</tspan>. The private key is the two primes.</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Background: <a href="https://en.wikipedia.org/wiki/RSA_cryptosystem">RSA cryptosystem</a> · <a href="https://en.wikipedia.org/wiki/Elliptic-curve_cryptography">Elliptic-curve cryptography</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is the whole trick behind RSA. Take two prime numbers and multiply them. Easy. A calculator does it instantly. Now go the other way: I give you 3,233 and ask which two primes made it. You have to search.</p>
+    <p class="say">With small numbers that search is trivial. With a 617-digit number, nobody knows a fast way to do it on a normal computer. That gap between "easy one way, hard the other way" is the lock.</p>
+    <p class="say">Elliptic-curve crypto is the same kind of bet with a different puzzle. So when someone says "a weakness in the underlying math", this is the kind of thing they are pointing at: someone found a shortcut for the hard direction. How big a shortcut is the entire question.</p>
+    <ul><li>61 × 53 = 3233 is the classic textbook example.</li><li>ECC puzzle is the elliptic-curve discrete logarithm. No need to explain it; "same idea, different puzzle" is enough.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="record" data-section="1 · The basics" data-title="How far has anyone got?">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>How far has anyone got?</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="A ruler from 0 to 2048 bits. The largest RSA number factored in public is 896 bits, in September 2026. 1024 bits is estimated at about 30 million dollars of GPU time. RSA-2048 has never been factored.">
+        <g class="ck">
+          <rect class="grow" x="100" y="200" width="525" height="70" fill="url(#hatch-m)" style="--t:1.6s;--d:.5s"/>
+          <path class="ln draw" d="M100 200 H1300 V270 H100 Z" style="--d:.2s;--t:1.2s"/>
+          <path class="ln thin in" d="M400 270 V292 M550 270 V292 M625 180 V292 M1300 180 V292" style="--d:.9s"/>
+          <path class="ln thin s-o" d="M700 200 V292" data-step="1"/>
+          <path class="ln draw s-p dash" d="M716 235 H1285" data-step="2" data-arrow style="--t:1.4s"/>
+        </g>
+        <g>
+          <text x="100" y="324" class="mid lbl-s f-d in" style="--d:.9s">0 bits</text>
+          <g class="in" style="--d:1s"><text x="400" y="324" class="mid lbl-s">512</text><text x="400" y="352" class="mid lbl-s f-d">1999</text></g>
+          <g class="in" style="--d:1.2s"><text x="545" y="324" class="mid lbl-s">768</text><text x="545" y="352" class="mid lbl-s f-d">2009</text></g>
+          <g class="in" style="--d:1.5s"><text x="625" y="130" class="mid lbl-l f-m">896 bits</text><text x="625" y="164" class="mid lbl-s f-m">largest ever factored in public (Sept 2026)</text></g>
+          <g class="in" style="--d:1.8s"><text x="1300" y="130" class="end lbl-l f-y">2048 bits</text><text x="1300" y="164" class="end lbl-s f-y">what your certificate uses</text></g>
+          <g data-step="1"><text x="700" y="324" class="lbl-s f-o">1024 bits</text><text x="700" y="352" class="lbl-s f-o">about $30M of GPU time today (estimate)</text></g>
+          <text x="1000" y="222" class="mid f-p" data-step="2">nobody has shown this</text>
+          <text x="700" y="434" class="mid lbl-l" data-step="3">From 896 to 2048 bits is not 2 times harder.</text>
+          <text x="700" y="484" class="mid lbl-l f-y" data-step="3">It is tens of billions of times harder.</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://saweis.net/posts/rsa-896.html">Weis: factoring RSA-896 (Sept 2026)</a> · <a href="https://cognition.com/blog/factoring-rsa-260">Cognition: factoring RSA-260, with cost estimates</a> · <a href="https://en.wikipedia.org/wiki/Integer_factorization_records">Integer factorization records</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">So how good are we at the hard direction? The public record moved this year. In September 2026 an 896-bit RSA number was factored, a few weeks after an 862-bit one. Both were done by people using AI coding agents to port the existing factoring software to GPUs. Same algorithm as before. Better engineering.</p>
+    <p class="say">One practical consequence. 1024-bit RSA is now estimated at around thirty million dollars of GPU time per key. That is a lot for a criminal and nothing for a government. If you still have 1024-bit RSA keys anywhere, that is a real finding. Go fix it. The usual hiding places are old email-signing records in DNS and old single-sign-on certificates.</p>
+    <p class="say">Your certificates use 2048 bits. And 2048 is not twice as hard as 1024. By the same estimate it is about a billion times harder than 1024, and tens of billions of times harder than the current record.</p>
+    <p class="say">Keep this picture in mind. For RSA-2048 to be "broken" in the sense normal people mean, somebody has to close that gap. A speed-up, a weakness, a new idea: none of those is the same as closing the gap. As of today nobody has shown they closed it.</p>
+    <ul><li>RSA-260 (862 bits): 3 Sept 2026, Eric Lu at Cognition with the Devin agent, about $400k of GPU time, "essentially no algorithmic advancements". RSA-896: 19 Sept 2026, Steve Weis working with Claude, about 30 GPU-years on H100s.</li>
+    <li>Cost estimates are Cognition's: RSA-1024 is about 78 times RSA-260 (about $30M); RSA-2048 is about 91 billion times RSA-260. These are rough models, not measurements.</li>
+    <li>Weis's own words: the work "does not impact the security of deployed RSA-2048 keys".</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="quantum-reality" data-section="1 · The basics" data-title="And the quantum computer?">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>And the quantum computer?</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1310" height="505" role="img" aria-label="Chart on a log scale. The estimated number of qubits needed to break RSA-2048 fell from 20 million in 2019 to under 1 million in 2025 to under 100 thousand in 2026. Machines that exist have roughly 100 to 450 qubits. The largest number factored with Shor's algorithm on real hardware is 21.">
+        <g class="ck">
+          <path class="ln draw s-d" d="M170 40 V470 H900" style="--d:.2s;--t:1.2s"/>
+          <path class="ln thin s-d in" d="M162 110 H170 M162 180 H170 M162 250 H170 M162 320 H170 M162 390 H170 M162 460 H170" style="--d:.6s"/>
+          <circle class="pop" cx="220" cy="89" r="11" fill="var(--orange)" style="--d:1s"/>
+          <path class="ln draw s-o" d="M220 89 L796 180 L877 250" data-step="1" style="--t:1.6s"/>
+          <circle class="pop" cx="796" cy="180" r="11" fill="var(--orange)" data-step="1" style="--d:.9s"/>
+          <circle class="pop" cx="877" cy="250" r="11" fill="var(--orange)" data-step="1" style="--d:1.5s"/>
+          <circle class="pop" cx="755" cy="459" r="10" fill="var(--mint)" data-step="2"/>
+          <circle class="pop" cx="836" cy="461" r="10" fill="var(--mint)" data-step="2" style="--d:.2s"/>
+          <circle class="pop" cx="838" cy="414" r="10" fill="var(--mint)" data-step="2" style="--d:.4s"/>
+          <path class="ln thin s-p dash draw" d="M877 268 V400" data-step="2" data-arrow style="--d:.7s"/>
+          <path class="ln draw s-d" d="M1040 60 V470" data-step="3"/>
+        </g>
+        <g>
+          <g class="lbl-s f-d in" style="--d:.6s">
+            <text x="150" y="117" class="end">10 million</text><text x="150" y="187" class="end">1 million</text><text x="150" y="257" class="end">100,000</text><text x="150" y="327" class="end">10,000</text><text x="150" y="397" class="end">1,000</text><text x="150" y="467" class="end">100</text>
+            <text x="150" y="62" class="end">qubits (log scale)</text>
+            <text x="220" y="504" class="mid">2019</text><text x="490" y="504" class="mid">2022</text><text x="760" y="504" class="mid">2025</text><text x="850" y="504" class="mid">2026</text>
+          </g>
+          <g class="in" style="--d:1.1s"><text x="244" y="66" class="lbl-l f-o">20 million <tspan class="lbl-s" font-weight="400" dx="8">estimated to break RSA-2048 (2019)</tspan></text></g>
+          <g data-step="1"><text x="776" y="226" class="end lbl-s f-o">under 1 million (2025)</text><text x="900" y="236" class="lbl-s f-o">under</text><text x="900" y="262" class="lbl-s f-o">100,000</text><text x="900" y="288" class="lbl-s f-o">(2026)</text></g>
+          <g data-step="2"><text x="725" y="408" class="end lbl-l f-m">machines that exist</text><text x="725" y="440" class="end lbl-s f-m">about 100 to 450 qubits</text><text x="895" y="342" class="lbl-s f-p">hundreds of</text><text x="895" y="368" class="lbl-s f-p">times short</text></g>
+          <g data-step="3">
+            <text x="1220" y="210" class="mid disp f-y" style="font-size:170px">21</text>
+            <text x="1220" y="270" class="mid">= 3 × 7</text>
+            <text x="1220" y="330" class="mid lbl-s">largest number a quantum computer</text>
+            <text x="1220" y="358" class="mid lbl-s">has factored with Shor's algorithm</text>
+            <text x="1220" y="398" class="mid lbl-s f-d">RSA-2048 has 617 digits</text>
+          </g>
+        </g>
+      </svg>
+      <p class="note-y" data-step="4" style="font-size:30px;bottom:-4px">Not close today. But the target keeps dropping, and that is why there is a schedule at all.</p>
+    </div>
+    <p class="src">Sources: <a href="https://arxiv.org/abs/1905.09749">Gidney &amp; Ekerå 2019</a> · <a href="https://arxiv.org/abs/2505.15917">Gidney 2025</a> · <a href="https://arxiv.org/abs/2602.11457">Pinnacle (2026 preprint)</a> · <a href="https://blog.google/technology/research/google-willow-quantum-chip/">Google Willow</a> · <a href="https://www.quantinuum.com/blog/introducing-helios-the-most-accurate-quantum-computer-in-the-world">Quantinuum Helios</a> · <a href="https://www.nature.com/articles/s41586-025-09848-5">Harvard/MIT/QuEra</a> · <a href="https://algassert.com/post/2500">Gidney: factoring 21</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">That was ordinary computers. The other way to do the hard direction is a quantum computer. There is a quantum algorithm, Shor's algorithm from 1994, that would factor an RSA key quickly if you had a big enough machine. This is the "quantum" in "post-quantum".</p>
+    <p class="say">How big is big enough? In 2019 the best estimate for RSA-2048 was twenty million qubits. In 2025 it dropped to under one million. A 2026 preprint says under a hundred thousand. Notice that no hardware changed. People got better at designing the attack on paper.</p>
+    <p class="say">Now the machines that exist. About a hundred qubits for the best-known chips, a few hundred atoms in one lab setup. So we are still hundreds of times short on size alone, and that is before you ask them to run for days without errors.</p>
+    <p class="say">And here is my favorite number in this whole story. The largest number a quantum computer has reliably factored with Shor's algorithm is twenty-one. Three times seven. That was in 2012. And a Google researcher has pointed out that even those runs took shortcuts that only work if you already know the answer.</p>
+    <p class="say">So: nobody can do this today, and nobody has claimed they can. But the orange line keeps falling, nobody knows when the two meet, and replacing crypto takes ten years or more. That is the entire reason governments set dates. Planning for a risk is not the same as the risk being here.</p>
+    <ul><li>Estimates assume error rates of about 1 in 1,000 per operation and are for "physical" qubits: the raw, error-prone kind. Many of them are needed to make one reliable qubit. They are paper designs, not built machines.</li>
+    <li>Green dots: Google Willow, 105 qubits (Dec 2024). Quantinuum Helios, 98 qubits (Nov 2025). Harvard, MIT and QuEra, up to 448 atoms (Nov 2025).</li>
+    <li>Elliptic curves are an easier quantum target than RSA: a March 2026 Google paper estimates under half a million physical qubits for a 256-bit curve.</li>
+    <li>Important for later: last week's news is not about quantum computers. Nothing public says anyone built one of these.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="harvest" data-section="1 · The basics" data-title="Harvest now, decrypt later">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>"Harvest now, decrypt later"</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="An eavesdropper records encrypted traffic today, stores it, and decrypts it years later once the key exchange can be broken.">
+        <g class="ck">
+          <line class="ln draw" x1="80" y1="430" x2="1330" y2="430" data-arrow style="--d:.2s;--t:1.2s"/>
+          <use href="#i-laptop" x="90" y="70" width="120" height="120" class="in" style="--sw:3.6;--d:.4s"/>
+          <use href="#i-server" x="430" y="74" width="112" height="112" class="in" style="--sw:3.8;--d:.5s"/>
+          <path class="ln draw s-m" d="M225 124 H415 M225 138 H415" style="--d:.7s;--t:.6s"/>
+          <path class="ln draw s-p dash" d="M320 150 V250" data-arrow data-step="1"/>
+          <use href="#i-eye" x="262" y="262" width="116" height="116" data-step="1" style="--sw:3.8;color:var(--pink)"/>
+          <path class="ln draw s-p dash" d="M395 320 C 600 320, 700 320, 880 320" data-arrow data-step="2" style="--t:1.4s"/>
+          <use href="#i-db" x="590" y="216" width="84" height="84" data-step="2" style="--sw:4.6;color:var(--pink)"/>
+          <use href="#i-unlock" x="900" y="250" width="130" height="130" data-step="3" style="--sw:3.6;color:var(--pink)"/>
+          <use href="#i-atom" x="1060" y="262" width="110" height="110" data-step="3" style="--sw:3.6;color:var(--pink)"/>
+        </g>
+        <g>
+          <text x="80" y="476" class="lbl-l in" style="--d:.5s">today</text>
+          <text x="1330" y="476" class="end lbl-l" data-step="3">10, 15, 20 years from now?</text>
+          <text x="320" y="56" class="mid lbl-s f-m in" style="--d:.8s">encrypted traffic</text>
+          <text x="320" y="408" class="mid lbl-s f-p" data-step="1">1. record it</text>
+          <text x="632" y="200" class="mid lbl-s f-p" data-step="2">2. store it</text>
+          <text x="1035" y="232" class="mid lbl-s f-p" data-step="3">3. break the old key exchange</text>
+          <text x="700" y="528" class="mid f-y" data-step="4">Only a problem if the data is still worth something by then.</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://www.cisa.gov/topics/risk-management/quantum">CISA: Post-Quantum Cryptography Initiative</a> · <a href="https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF">NSA CNSA 2.0 FAQ</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">This is the one scenario that makes people want to move before a quantum computer exists. Someone records your encrypted traffic today. They cannot read it. They store it. Years later, if the key exchange can be broken, they go back and decrypt the recording.</p>
+    <p class="say">Notice what that attacker needs: a position on the network where they can record your traffic, the budget to store it for a decade, and then they have to decide your traffic is worth spending brand-new, very expensive compute on. That is an intelligence agency. And it only pays off if the data still matters by then.</p>
+    <p class="say">Session cookies from 2026 are worthless in 2040. Diplomatic cables are not. That is why the NSA cares about this far more than your SaaS app does.</p>
+    <p class="caveat">Honesty note: this is an assumed threat. It is widely believed that intelligence agencies collect encrypted traffic in bulk, but there is no public evidence of anyone decrypting harvested traffic with a quantum computer, because no such computer exists.</p>
+  </aside>
+</section>
+
+<section class="slide" id="two-clocks" data-section="1 · The basics" data-title="Two halves, two clocks">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>Two halves, two very different clocks</h2>
+    <div class="body">
+      <div class="cols" style="--n:2;gap:70px;align-items:stretch">
+        <div class="card y in" style="--d:.3s">
+          <h3>Key exchange</h3>
+          <p>Can be recorded today and broken later.</p>
+          <p style="margin-top:14px" data-step="1"><span class="y">So: upgrade early.</span><br>This is the easy half. It is a server and browser setting, and most of the internet already did it.</p>
+        </div>
+        <div class="card b in" style="--d:.5s">
+          <h3>Signatures</h3>
+          <p>Cannot be forged backwards in time. An attacker needs the code-breaking machine <em>while</em> your certificate is still valid.</p>
+          <p style="margin-top:14px" data-step="2"><span class="b">So: no rush for most.</span><br>This is the slow half. New certificates, new hardware, years of work, led by vendors.</p>
+        </div>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://blog.cloudflare.com/pq-2024/">Cloudflare: The state of the post-quantum Internet</a> · <a href="https://security.googleblog.com/2024/08/post-quantum-cryptography-standards.html">Google Security Blog</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">This is the most useful idea in the whole video, so let me slow down. The migration has two halves, and they are on completely different clocks.</p>
+    <p class="say">Key exchange has the record-now-decrypt-later problem. So you want that upgraded early. Good news: it is the easy half. It is a configuration setting, and browsers and the big CDNs turned it on years ago.</p>
+    <p class="say">Signatures are different. You cannot go back in time and forge a signature on a connection that already happened. To abuse a broken signature, the attacker needs the capability right now, live. So signatures can wait until the threat is real. That is lucky, because signatures are the hard half: certificate authorities, the tamper-proof hardware boxes that hold signing keys, firmware, all of it has to change. One dated exception appeared last week, for certificate authorities. We get to it in section six.</p>
+    <p class="say">When someone tells you "everything must move immediately", ask them which half they mean.</p>
+  </aside>
+</section>
+
+<section class="slide" id="still-fine" data-section="1 · The basics" data-title="What nobody is worried about">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>What nobody is worried about</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="AES-256, SHA-2, HMAC and password hashing are not considered at risk.">
+        <g class="ck" data-stagger=".18" data-delay=".3">
+          <use href="#i-shield" x="70" y="60" width="230" height="230" class="pop" style="--sw:2.2;color:var(--mint)"/>
+          <use href="#i-shield" x="410" y="60" width="230" height="230" class="pop" style="--sw:2.2;color:var(--mint)"/>
+          <use href="#i-shield" x="750" y="60" width="230" height="230" class="pop" style="--sw:2.2;color:var(--mint)"/>
+          <use href="#i-shield" x="1090" y="60" width="230" height="230" class="pop" style="--sw:2.2;color:var(--mint)"/>
+        </g>
+        <g data-stagger=".18" data-delay=".45">
+          <g class="in"><text x="185" y="170" class="mid lbl-l">AES-256</text><text x="185" y="208" class="mid lbl-s f-d">encryption</text><text x="185" y="340" class="mid lbl-s">disks, databases,</text><text x="185" y="370" class="mid lbl-s">S3, TLS traffic</text></g>
+          <g class="in"><text x="525" y="170" class="mid lbl-l">SHA-2</text><text x="525" y="208" class="mid lbl-s f-d">hashing</text><text x="525" y="340" class="mid lbl-s">SHA-256, SHA-384,</text><text x="525" y="370" class="mid lbl-s">checksums, Git</text></g>
+          <g class="in"><text x="865" y="170" class="mid lbl-l">HMAC</text><text x="865" y="208" class="mid lbl-s f-d">integrity</text><text x="865" y="340" class="mid lbl-s">webhook signatures,</text><text x="865" y="370" class="mid lbl-s">HS256 JWTs</text></g>
+          <g class="in"><text x="1205" y="162" class="mid lbl-l">bcrypt</text><text x="1205" y="198" class="mid lbl-l">Argon2</text><text x="1205" y="340" class="mid lbl-s">password</text><text x="1205" y="370" class="mid lbl-s">hashing</text></g>
+        </g>
+        <text x="700" y="470" class="mid" data-step="1">A quantum computer only gives a modest speed-up against these.</text>
+        <text x="700" y="510" class="mid lbl-s f-d" data-step="1">The NSA's own suite keeps AES-256 and SHA-384 as they are.</text>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF">NSA: CNSA 2.0 algorithms</a> · <a href="https://csrc.nist.gov/projects/post-quantum-cryptography/faqs">NIST PQC FAQ</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Quick sanity check before we go on. Most of the crypto in your app is not part of this story at all. AES, SHA-256, HMAC, your password hashing. Encryption at rest on your disks and in S3. Nothing published last week puts any of that in question.</p>
+    <p class="say">A quantum computer gives a much smaller speed-up against symmetric crypto. The NSA's own post-quantum suite still uses AES-256 and SHA-384. So if a tool flags "AES" as a quantum risk, the tool is wrong.</p>
+    <ul><li>The speed-up is Grover's algorithm: roughly square-root. AES-256 keeps about 128 bits of strength, which is out of reach.</li>
+    <li>NIST's FAQ says even AES-128 is expected to stay secure in practice, because Grover parallelizes badly.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="pqc" data-section="1 · The basics" data-title="The fix: new math">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>The fix: swap the math</h2>
+    <div class="body">
+      <table class="tb" style="max-width:1280px">
+        <thead><tr><th>Job</th><th>Today</th><th></th><th>Post-quantum replacement</th></tr></thead>
+        <tbody>
+          <tr class="in" style="--d:.3s"><td class="y">Key exchange</td><td>ECDH (X25519, P-256), RSA</td><td class="dim">&#8594;</td><td><strong class="y"><span class="term" data-term="ml-kem">ML-KEM</span></strong> <span class="dim small">a.k.a. Kyber · FIPS 203</span></td></tr>
+          <tr class="in" style="--d:.5s"><td class="b">Signatures</td><td>ECDSA, Ed25519, RSA</td><td class="dim">&#8594;</td><td><strong class="b"><span class="term" data-term="ml-dsa">ML-DSA</span></strong> <span class="dim small">a.k.a. Dilithium · FIPS 204</span></td></tr>
+          <tr class="in" style="--d:.7s"><td class="b">Firmware signing</td><td>RSA, ECDSA</td><td class="dim">&#8594;</td><td><strong class="b"><span class="term" data-term="lms">LMS / XMSS</span></strong> <span class="dim small">hash-based · or ML-DSA</span></td></tr>
+          <tr class="in" style="--d:.9s"><td class="m">Data encryption</td><td>AES-256</td><td class="dim">=</td><td><strong class="m">AES-256</strong> <span class="dim small">no change</span></td></tr>
+        </tbody>
+      </table>
+      <p class="y" style="position:absolute;bottom:6px;left:0;right:0;text-align:center;margin:0" data-step="1">Finished NIST standards since August 2024. They run on the computers we already have.</p>
+    </div>
+    <p class="src">Sources: <a href="https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards">NIST: first 3 finalized PQC standards (Aug 2024)</a> · <a href="https://csrc.nist.gov/pubs/fips/203/final">FIPS 203</a> · <a href="https://csrc.nist.gov/pubs/fips/204/final">FIPS 204</a> · <a href="https://csrc.nist.gov/pubs/fips/205/final">FIPS 205</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">The fix is not exotic. You swap the math problem underneath for a different one that we believe is hard for both normal computers and quantum computers. Same jobs, new algorithms.</p>
+    <p class="say">For key exchange, the replacement is called ML-KEM. You may know it as Kyber. For signatures it is ML-DSA, formerly Dilithium. For firmware there are hash-based signatures called LMS and XMSS. And AES stays AES.</p>
+    <p class="say">These are finished standards. NIST published them in August 2024 after an eight-year public competition. They are already in OpenSSL, Go, browsers, and the big clouds.</p>
+    <ul><li>FIPS 203 = ML-KEM, FIPS 204 = ML-DSA, FIPS 205 = SLH-DSA (a second, hash-based signature scheme).</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="bad-name" data-section="1 · The basics" data-title="Post-quantum is a bad name">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>"Post-quantum" is a bad name</h2>
+    <div class="body col" style="gap:40px">
+      <svg class="dg" viewBox="0 0 1400 210" width="1400" height="210" role="img" aria-label="Post-quantum crossed out, replaced with quantum-resistant, runs today.">
+        <text x="700" y="90" class="mid disp in" style="font-size:96px;--d:.3s" fill-opacity=".75">post-quantum</text>
+        <g class="ck"><path class="ln draw s-p thick" d="M330 78 C 520 50, 860 96, 1075 58" style="--d:.9s;--t:.5s"/></g>
+        <text x="700" y="186" class="mid lbl-xl f-y" data-step="1">It does not need a quantum computer. It runs today.</text>
+      </svg>
+      <div class="cols" style="--n:2;gap:60px;max-width:1240px" data-step="2">
+        <div class="card m"><h3>Useful right now</h3><p>Shuts down "record now, decrypt later".</p></div>
+        <div class="card m"><h3>A second lock</h3><p>Different math from RSA and ECC. If one family falls, to quantum or to anything else, the other still stands.</p></div>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://csrc.nist.gov/projects/post-quantum-cryptography">NIST PQC project</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">I think the name does a lot of damage. "Post-quantum" sounds like something you do after quantum computers arrive. It is the opposite. It is ordinary software that runs on today's hardware. "Quantum-resistant" would have been a better label.</p>
+    <p class="say">And it has value in the current ecosystem, quantum or no quantum. First, it shuts down record-now-decrypt-later. Second, it diversifies. Right now almost all public-key crypto on the internet rests on two closely related math problems. Adding a third, unrelated one means a surprise against RSA and ECC, from any direction, is not game over.</p>
+    <p class="say">That second point is why this week's news and post-quantum crypto ended up in the same sentence, even though the news is about AI and not about quantum computers.</p>
+  </aside>
+</section>
+
+<section class="slide" id="hybrid" data-section="1 · The basics" data-title="Hybrid: two locks">
+  <div class="stage">
+    <p class="kicker">1 · The basics</p>
+    <h2>Hybrid: two locks on one door</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="Hybrid key exchange combines X25519 and ML-KEM-768. An attacker has to break both.">
+        <g class="ck">
+          <use href="#i-lock" x="150" y="70" width="190" height="190" class="in" style="--sw:2.6;--d:.3s;color:var(--blue)"/>
+          <use href="#i-lock" x="150" y="290" width="190" height="190" class="in" style="--sw:2.6;--d:.5s;color:var(--yellow)"/>
+          <path class="ln draw s-b" d="M360 170 C 520 170, 560 270, 700 270" data-step="1"/>
+          <path class="ln draw s-y" d="M360 390 C 520 390, 560 280, 700 280" data-step="1"/>
+          <path class="ln draw" d="M700 275 H870" data-arrow data-step="1" style="--d:.5s"/>
+          <use href="#i-key" x="900" y="190" width="170" height="170" data-step="1" style="--sw:3;color:var(--mint)"/>
+        </g>
+        <g>
+          <text x="245" y="52" class="mid lbl-l f-b in" style="--d:.3s">X25519</text>
+          <text x="60" y="176" class="mid lbl-s f-d in" style="--d:.3s" transform="rotate(-90 60 176)">old, proven</text>
+          <text x="245" y="518" class="mid lbl-l f-y in" style="--d:.5s">ML-KEM-768</text>
+          <text x="60" y="396" class="mid lbl-s f-d in" style="--d:.5s" transform="rotate(-90 60 396)">new, quantum-safe</text>
+          <text x="985" y="400" class="mid lbl-l f-m" data-step="1">one session key</text>
+          <text x="985" y="436" class="mid lbl-s f-d" data-step="1">made from both</text>
+          <text x="1100" y="250" class="lbl-l f-p" data-step="2">To read your</text>
+          <text x="1100" y="292" class="lbl-l f-p" data-step="2">traffic: break both.</text>
+          <text x="700" y="100" class="mid monot f-y" data-step="3" style="font-size:30px">X25519MLKEM768</text>
+          <text x="700" y="136" class="mid lbl-s f-d" data-step="3">the name you will see in configs</text>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://www.rfc-editor.org/info/rfc10024/">RFC 10024: hybrid ECDHE-MLKEM for TLS 1.3</a> · <a href="https://blog.cloudflare.com/post-quantum-for-all/">Cloudflare: post-quantum for all</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">In practice nobody rips out the old lock. You add the new one next to it. This is called hybrid key exchange. The connection does a classic X25519 exchange and an ML-KEM exchange, and mixes both results into one session key.</p>
+    <p class="say">To read your traffic an attacker has to break both. If the new math turns out to have a flaw, you are no worse off than before. If the old math falls, the new one holds.</p>
+    <p class="say">In config files this shows up as one long ugly name: X25519MLKEM768. Remember it. That string is most of your homework.</p>
+    <ul><li>Cost: roughly 1 KB extra in each direction of the TLS handshake, and negligible CPU.</li>
+    <li>Hybrid is the default in Chrome, Firefox, Go, OpenSSL 3.5 and the big CDNs. The NSA's own long-term preference for national-security systems is pure ML-KEM-1024, not hybrid, which is a real point of debate among cryptographers.</li></ul>
+  </aside>
+</section>

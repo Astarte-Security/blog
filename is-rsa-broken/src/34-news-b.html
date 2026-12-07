@@ -1,0 +1,242 @@
+<section class="slide" id="industry" data-section="3 · Last week" data-title="Big Tech signs on">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2, 10:18 pm Eastern</p>
+    <h2>That night: Big Tech signs on</h2>
+    <div class="body col" style="gap:34px">
+      <figure class="paper in" style="--d:.3s;max-width:1200px;font-size:30px">
+        <blockquote>“We strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the NIST Post-Quantum Cryptography standards and to <mark>accelerate the migration as soon as possible</mark>. We are working to support organizations and governments in implementing this change across the internet.”</blockquote>
+        <figcaption>Joint industry statement, complete text (agency names shortened), December 2, 2026</figcaption>
+      </figure>
+      <div class="chips" data-step="1" data-stagger=".06">
+        <span class="chip">Amazon</span><span class="chip">Anthropic</span><span class="chip">Apple</span><span class="chip">Cloudflare</span><span class="chip">Google</span><span class="chip">Microsoft</span><span class="chip">OpenAI</span><span class="chip">Oracle</span><span class="chip dim">+ Meta, added later</span>
+      </div>
+      <p class="y" style="margin:0" data-step="2">Two sentences. What was found: not mentioned.</p>
+    </div>
+    <p class="src">Sources: <a href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Statement (Anthropic copy)</a> · <a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">OpenAI copy</a> · <a href="https://x.com/AnthropicAI/status/2128328091781226844">First post on X</a> · <a href="https://aws.amazon.com/blogs/security/accelerating-the-adoption-of-post-quantum-cryptography/">AWS response</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Same day, 10:18 at night US Eastern time. Eight of the largest tech companies publish a joint statement. This is the whole thing. Two sentences.</p>
+    <p class="say">We support the government's guidance. Move to the NIST post-quantum algorithms. Do it as soon as possible. We will help.</p>
+    <p class="say">Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle. Meta was added to the list afterwards.</p>
+    <p class="say">Two things to notice. One: when Apple, Google and Microsoft sign the same two sentences on the same night, something real is going on. That is not marketing. Two: the statement tells you nothing about what was found, how bad it is, or what exactly to change. It asks every organization to hurry and gives them no way to judge how much.</p>
+    <p class="say">A vacuum like that gets filled. Seven minutes later, it did.</p>
+    <ul><li>The published statement says "National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards". The slide shortens that to fit.</li>
+    <li>Cloudflare's and Google's first posts also listed SpaceX, which was then dropped. Musk said SpaceX missed the request to sign.</li>
+    <li>The timing is why outlets disagree on the date: it was December 2 in the US and already December 3 in Europe and Asia.</li>
+    <li>A Google cryptographer who helped draft it, Sophie Schmieg, said publicly that she fully endorses it. The day before, she had called the disclosure "phenomenally bungled", and put at least half of the blame on non-cryptographers who "talked themselves into a hissy over some vague posting".</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="prince" data-section="3 · Last week" data-title="Seven minutes later">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2, 10:25 pm Eastern</p>
+    <h2>Seven minutes later</h2>
+    <div class="body" style="gap:50px">
+      <x-tweet id="2128329678633287903" class="in" style="--d:.3s;max-width:880px">
+        <p><mark class="pk">Do not ignore this. Do not underestimate it.</mark> Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.</p>
+        <x-quote id="2128329287031800088">Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle, and SpaceX on transition to post-quantum cryptography: <span class="cut">[…]</span></x-quote>
+      </x-tweet>
+      <div style="display:grid;gap:26px;flex:none;width:390px">
+        <p class="big y" data-step="1" style="font-size:76px">16.6M<br><span style="font-size:32px;font-weight:400;color:var(--chalk)">views</span></p>
+        <p data-step="2" class="lead" style="font-size:31px">“Big deal.” “Urgent.”<br>“Can't give details.”</p>
+        <p data-step="2" class="dim small" style="margin:0">That is the recipe for a panic.</p>
+      </div>
+    </div>
+    <p class="src">Source: <a href="https://x.com/eastdakota/status/2128329678633287903">@eastdakota on X</a> · Context: <a href="https://fortune.com/2026/12/03/cloudflare-ceo-matthew-prince-ai-encryption-threat/">Fortune interview with Prince, Dec 3</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Seven minutes after the industry statement, the CEO of Cloudflare posts this.</p>
+    <p class="say">Read it out loud. Do not ignore this. Do not underestimate it. We were briefed on something. It is a big deal. We cannot give you the details. But it is urgent.</p>
+    <p class="say">More than sixteen million views.</p>
+    <p class="say">I want to be fair here. The direction of his advice is fine. Move to post-quantum. Everyone agrees. And he was briefed on something real, as we found out three days later. But look at the shape of the message. It is a big deal, it is urgent, and I cannot tell you why. If you wanted to design a message to cause maximum anxiety with minimum information, you would write this.</p>
+    <p class="say">Engineers do not act on "trust me, it is big". They act on: what is affected, how badly, by when. None of that is here.</p>
+    <ul><li>Bruce Schneier linked this exact post under the word "panicked": "I don't think the panicked statements are warranted, but this seems real and important."</li>
+    <li>Prince's bio line reads "Co-founder &amp; CEO of Cloudflare (NYSE: NET)". Cloudflare published its accelerated roadmap about nine hours after this post. We will look at incentives in section five, carefully.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="prince-replies" data-section="3 · Last week" data-title="Then the replies">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2, 10:41 pm Eastern</p>
+    <h2>Then the replies</h2>
+    <div class="body col" style="gap:30px">
+      <div class="split" style="align-items:start;gap:50px">
+        <x-tweet id="2128333858798186982" class="sm in" style="--d:.3s">
+          <x-parent id="2128331038417961202"><span class="cut">[…]</span> We also have systems to maintain, would be appreciated if we were told <mark>what is or isn't affected.</mark></x-parent>
+          <p><mark class="pk">Assume anything that uses RSA or Elliptic Curve cryptography.</mark></p>
+          <x-note>U.S. cyber agencies say AI companies disclosed discoveries that affect some encryption in use, but these do not present an immediate and widespread threat. They still urge a faster upgrade, including for RSA and most elliptic-curve systems.</x-note>
+        </x-tweet>
+        <figure class="shot r stamped" data-step="1" style="width:560px;justify-self:center">
+          <img data-asset="prince-deleted.jpg" alt="Screenshot of a post on X. Leo Mata asks: so y'all did crack RSA 2048? Matthew Prince replies: There are things worse than that. About 360,000 views at the time of the screenshot.">
+          <figcaption style="text-align:left">Screenshot: Nadim Kobeissi. His phone is set to Polish.</figcaption>
+          <span class="stamp bad sm abs tr" data-step="2" style="top:-52px;right:-18px">deleted within hours</span>
+        </figure>
+      </div>
+      <p data-step="3" style="margin:14px 0 0;text-align:center;font-size:29px">Three hours later, same account: <span class="m">“We're not doomed … we have time … but this is no longer a drill.”</span></p>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/eastdakota/status/2128333858798186982">Reply 1</a> · <a href="https://x.com/kaepora/status/2128384147601436950">Kobeissi: screenshot of the deleted reply</a> · <a href="https://x.com/IceSolst/status/2128386034526457932">@IceSolst: screenshot</a> · <a href="https://x.com/eastdakota/status/2128381823898337691">“We're not doomed”</a> · <a href="https://x.com/eastdakota/status/2128344665791598969">“Two completely separate things”</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Then come the replies, and this is where it goes off the rails.</p>
+    <p class="say">A sysadmin asks the obvious question: we have systems to maintain, can you tell us what is or is not affected? The answer: "Assume anything that uses RSA or Elliptic Curve cryptography." That is essentially every HTTPS connection, every SSH key, every signed software update on earth. Seven million views. X attached a Community Note quoting the government's "not an immediate and widespread threat". To be fair to him, the same note adds that the agencies "still urge a faster upgrade, including for RSA and most elliptic-curve systems".</p>
+    <p class="say">Someone else asks: so did you crack RSA-2048? The answer: "There are things worse than that."</p>
+    <p class="say">That reply was deleted within about three hours; the exact time is not known. By then it had been screenshotted and quoted everywhere. Bitcoin started falling within the hour.</p>
+    <p class="say">A few hours later the tone changes completely. "We're not doomed. The researchers have been responsible and we have time before any potential techniques are released. But this is no longer a drill." If that had been the first post, last week would have looked very different.</p>
+    <ul><li>As a planning assumption, "everything classical has to go eventually" is true and was already the plan. As an answer to "what was found", it overstated. Nothing public says RSA is affected. The NSA advisory keeps RSA-3072 as an approved fallback.</li>
+    <li>Thomas Ptacek to Prince that night: "Several cryptographers in a chat room scratching their heads at 'RSA' in this. I think this random reply of yours might be more impactful than you expected it to be."</li>
+    <li>Prince also confirmed the briefing had nothing to do with the lattice papers: "Two completely separate things. … I agree the timing is… unfortunate."</li>
+    <li>Asked what it means for "a normal professional sending emails and using an iPhone", he answered: "Hopefully nothing."</li>
+    <li class="caveat">The deleted text is known from screenshots and same-night quotes, not from the live post. I found no public explanation for the deletion.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="net-chart" data-section="3 · Last week" data-title="Next morning: one chart">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 3</p>
+    <h2>Next morning</h2>
+    <div class="body" style="gap:60px;padding-bottom:36px">
+      <figure class="shot in" style="--d:.3s;width:940px;flex:none">
+        <img data-asset="cloudflare-5d.webp" alt="Five-day chart of Cloudflare's share price up to 3 December 2026. Flat around 330 dollars, then a jump at the open on 3 December and a close at 373.65 dollars. A white arrow links the jump to Matthew Prince's post: Do not ignore this. Do not underestimate it.">
+        <figcaption>My chart from that day (@IceSolst). Cloudflare, five days, with the post pinned to the jump.</figcaption>
+      </figure>
+      <div style="flex:1;display:grid;gap:26px">
+        <p class="big y" data-step="1" style="font-size:88px">+13.2%<br><span style="font-size:32px;font-weight:400;color:var(--chalk)">in one day · a record close</span></p>
+        <p class="lead" data-step="2" style="font-size:31px">This is the chart everyone posted.<br><span class="dim">Me too.</span></p>
+        <p class="lead o" data-step="3" style="font-size:31px">One line on a chart proves very little. Look at the others.</p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/eastdakota/status/2128329678633287903">Prince's post</a> · Chart: Google Finance, five-day view, with my arrow · <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html">CNBC, Dec 3</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Thursday morning, the stock market opens. This is my own chart from that day. Cloudflare over five days, with the CEO's post pinned to the jump.</p>
+    <p class="say">Flat around 330 dollars all week. Then it opens ten percent higher and closes at 373 dollars and 65 cents. Up 13.2 percent in one day. A record close.</p>
+    <p class="say">This is the picture everybody posted to say the CEO pumped his own stock. I posted it too. It is a great picture.</p>
+    <p class="say">But look at what is doing the work here: the arrow. I drew that. One line on a chart, with an arrow, proves very little. So before we decide what it means, let us put the other lines next to it.</p>
+    <ul><li>The big green number in the screenshot, +19.64%, is the five-day change. The one-day change on December 3 is +13.2%.</li>
+    <li>The post is labelled Dec 3 because X shows dates in the viewer's time zone. In New York it went out at 10:25 pm on December 2, after the market had closed. The jump is the next morning's open.</li>
+    <li>Cloudflare: pre-market +9.7%, intraday high +17.9%, close +13.2%. That is why you saw figures from 9% to 15%.</li>
+    <li>The smaller $366.00 on the right of the screenshot is the pre-market quote from the following morning.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="markets" data-section="3 · Last week" data-title="The market reaction">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 3</p>
+    <h2>Now the other lines</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="Bar chart of one-day price changes on December 3, 2026. IonQ plus 20.3 percent, Zscaler plus 14.3, Palo Alto plus 14.2, CrowdStrike plus 13.5, Cloudflare plus 13.2, Microsoft minus 2.0, Amazon minus 1.4, Apple minus 1.2, Bitcoin minus 10.4.">
+        <g class="ck">
+          <line class="ln thin s-d in" x1="560" y1="24" x2="560" y2="478" style="--d:.2s"/>
+          <rect class="grow" x="560" y="34"  width="447" height="32" fill="url(#hatch-d)" style="--d:.4s"/>
+          <rect class="grow" x="560" y="84"  width="315" height="32" fill="url(#hatch-d)" style="--d:.5s"/>
+          <rect class="grow" x="560" y="134" width="312" height="32" fill="url(#hatch-d)" style="--d:.6s"/>
+          <rect class="grow" x="560" y="184" width="297" height="32" fill="url(#hatch-d)" style="--d:.7s"/>
+          <rect class="grow" x="560" y="234" width="290" height="32" fill="url(#hatch-y)" style="--d:.8s"/>
+          <rect class="grow" x="516" y="284" width="44" height="32" fill="url(#hatch-d)" style="--d:.9s;transform-origin:right center"/>
+          <rect class="grow" x="529" y="334" width="31" height="32" fill="url(#hatch-d)" style="--d:1s;transform-origin:right center"/>
+          <rect class="grow" x="534" y="384" width="26" height="32" fill="url(#hatch-d)" style="--d:1.1s;transform-origin:right center"/>
+          <rect class="grow" x="331" y="434" width="229" height="32" fill="url(#hatch-p)" style="--d:1.2s;transform-origin:right center"/>
+          <path class="ln thin s-b" d="M978 90 h14 v124 h-14" data-step="1"/>
+          <path class="ln thin s-b" d="M600 290 h14 v124 h-14" data-step="2"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.5s">
+            <text x="300" y="59" class="end">IonQ</text><text x="300" y="109" class="end">Zscaler</text><text x="300" y="159" class="end">Palo Alto</text><text x="300" y="209" class="end">CrowdStrike</text>
+            <text x="300" y="259" class="end f-y" font-weight="700">Cloudflare</text>
+            <text x="300" y="309" class="end">Microsoft</text><text x="300" y="359" class="end">Amazon</text><text x="300" y="409" class="end">Apple</text>
+            <text x="300" y="459" class="end f-p" font-weight="700">Bitcoin</text>
+          </g>
+          <g class="in" style="--d:1.3s">
+            <text x="1019" y="59" class="lbl-s">+20.3%</text><text x="887" y="109" class="lbl-s">+14.3%</text><text x="884" y="159" class="lbl-s">+14.2%</text><text x="869" y="209" class="lbl-s">+13.5%</text>
+            <text x="862" y="259" class="lbl-s f-y">+13.2%</text>
+            <text x="504" y="309" class="end lbl-s">−2.0%</text><text x="517" y="359" class="end lbl-s">−1.4%</text><text x="522" y="409" class="end lbl-s">−1.2%</text>
+            <text x="570" y="459" class="lbl-s f-p">−10.4%</text>
+          </g>
+          <text x="560" y="514" class="mid lbl-s f-d in" style="--d:.3s">one-day change, Dec 3 close</text>
+          <g data-step="1"><text x="1008" y="146" class="lbl-s f-b">security vendors that</text><text x="1008" y="172" class="lbl-s f-b">said nothing at all</text></g>
+          <g data-step="2"><text x="630" y="346" class="lbl-s f-b">signed the statement,</text><text x="630" y="372" class="lbl-s f-b">went down</text></g>
+          <g data-step="3"><text x="1110" y="50" class="lbl-s f-o">a quantum-computer maker.</text><text x="1110" y="76" class="lbl-s f-o">It lost 10.5% the next day.</text></g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Data: Yahoo Finance daily closes, Dec 2 to Dec 3 2026 (Bitcoin: UTC day). Coverage: <a href="https://www.cnbc.com/2026/12/03/tech-microsoft-anthropic-quantum-crypto-nsa-warning.html">CNBC</a> · <a href="https://www.cnbc.com/2026/12/03/bitcoin-btc-crypto-quantum-security-risks.html">CNBC on Bitcoin</a> · <a href="https://gizmodo.com/cloudflare-ceo-sparks-massive-crypto-sell-off-with-encryption-warning-2000848670">Gizmodo</a> · <a href="https://www.cnbc.com/investingclub/2026/12/03/cyber-stocks-soar-on-new-ai-fears-how-we-view-crowdstrike-palo-alto.html">CNBC: cyber stocks soar</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Same day, more companies. This is the one-day move for each. Cloudflare is the yellow bar, up 13.2 percent.</p>
+        <p class="say">Now look at the rest of the chart. CrowdStrike, Palo Alto and Zscaler went up by about the same amount, and they said nothing. The whole security sector rose together. Microsoft, Amazon, Apple and Meta signed the statement and went down. So the numbers alone do not show that anyone talked their own stock up. We will grade that claim properly in section five.</p>
+    <p class="say">The funniest row is the top one. Quantum computer makers jumped up to twenty percent on news that was about AI and math and not about quantum computers at all. They gave most of it back the next day.</p>
+    <p class="say">And Bitcoin. Down ten percent on the day, about fourteen percent peak to trough, and it kept falling to roughly a quarter below where it started. Bitcoin relies on a 256-bit elliptic curve, so it is the asset most directly exposed to this kind of rumour. No public evidence says that curve is broken.</p>
+    <ul><li>Cloudflare did not move when the government statements came out during trading hours on Dec 2 (it closed down 0.8%). The move came after the industry statement and the posts.</li>
+    <li>Anthropic (listed since Nov 19) rose 8.3%, but that is tangled up with a two-week-old IPO and index inclusion news.</li>
+    <li>The only Cloudflare insider sale on file for that day was a director's 5,000 shares under a plan set up in February. Filings for those two days were not all due yet when I checked, so this shows nothing either way.</li>
+    <li>One Cloudflare customer, the crypto exchange Gemini, said it started looking at moving away from Cloudflare over the posts. So it cost them something too.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="dec5" data-section="3 · Last week" data-title="The labs finally speak">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 5</p>
+    <h2>Saturday: the labs finally speak</h2>
+    <div class="body col" style="gap:26px">
+      <figure class="paper in" style="--d:.3s;max-width:1250px;font-size:30px">
+        <blockquote>“In recent months, while testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are <mark class="pk">in the underlying mathematics and have always existed</mark>. These findings <mark data-step="1">do not affect NIST's post-quantum standards</mark> and they <mark data-step="1">aren't an immediate threat to the public</mark>.”</blockquote>
+        <figcaption>Joint statement from Anthropic and OpenAI, December 5, 2026</figcaption>
+      </figure>
+      <p data-step="2" style="margin:0;text-align:center">Also in the statement: <span class="o">“…are not publishing our methods or exact discovery timelines.”</span></p>
+    </div>
+    <p class="src">Sources: <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic</a> · <a href="https://openai.com/index/joint-statement-recent-advances-cryptography/">OpenAI</a> · <a href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/">TechCrunch summary</a> · <a href="https://gizmodo.com/openai-and-anthropic-are-vagueposting-about-cryptography-again-2000849464">Gizmodo: “vagueposting … again”</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Saturday, December 5. Three days after the government statement, the two labs that made the discoveries finally say so themselves.</p>
+    <p class="say">While testing unreleased models, researchers at Anthropic and OpenAI separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed.</p>
+    <p class="say">That phrase matters. "In the underlying mathematics" means this is not a software bug you can patch. And "have always existed" means the AI did not create a weakness. It found one that was always there. Which also means someone else could find it.</p>
+    <p class="say">Then the two reassurances. It does not affect the NIST post-quantum standards. And it is not an immediate threat to the public.</p>
+    <p class="say">And then the part that keeps everyone guessing: they are not publishing the methods or the timeline. No algorithm is named. No number is given.</p>
+    <ul><li>They also say the findings are "unrelated to Anthropic's recent papers on lattice cryptography". So story one and story two really are separate.</li>
+    <li>Both labs say they are moving their own migration "from several years out to the first half of 2027". That is the clearest signal of how seriously they take it: they changed their own plans by years, not by days.</li>
+    <li>The statement says the new standards "rely on different math principles that do not share the same weaknesses". That hints the weakness is in today's public-key math, but the statement never names RSA, elliptic curves, factoring or discrete logs. Anything more specific is inference.</li>
+    <li>Press reports, not confirmed by the parties: the Financial Times says the findings "did not compromise" RSA-2048; the New York Times says the NSA asked the labs to restrict further cryptography research.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="known-unknown" data-section="3 · Last week" data-title="What we know, what we don't">
+  <div class="stage">
+    <p class="kicker">3 · Last week · where it stands, Dec 6</p>
+    <h2>What we know. What we don't.</h2>
+    <div class="body">
+      <div class="kv">
+        <div>
+          <h3 class="m in" style="--d:.3s">Known</h3>
+          <ul class="chalk ok" data-stagger=".18" data-delay=".5">
+            <li class="in">Two labs found real weaknesses in some widely used cryptography</li>
+            <li class="in">Two governments and the labs say: not an immediate threat</li>
+            <li class="in">The new NIST algorithms are not what was hit</li>
+            <li class="in">No attack, paper or demo has been published</li>
+          </ul>
+        </div>
+        <div data-step="1">
+          <h3 class="o">Not known</h3>
+          <ul class="chalk q">
+            <li>Which algorithm</li>
+            <li>How much weaker it is</li>
+            <li>What an attack would cost</li>
+            <li>Whether it is ever practical</li>
+            <li>When the details come out</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note-y" data-step="2">Anyone telling you the right-hand column with confidence is guessing.</p>
+    </div>
+    <p class="src">Sources: <a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic/OpenAI statement</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">US joint statement</a> · <a href="https://www.theregister.com/security/2026/12/03/cto-at-uk-cyber-agency-there-is-an-undisclosed-issue-with-current-cryptography-but-no-immediate-threat/5314346">UK NCSC CTO via The Register</a> · <a href="https://x.com/secparam/status/2129306205688668582">Ian Miers: what changed, what didn't</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">So where does that leave us on December 6? Two columns.</p>
+    <p class="say">Known. Two AI labs found real weaknesses in some widely used cryptography. The US government confirms it. The UK's cyber agency confirms it: their CTO said "there has been a discovery, and that discovery is new, and that discovery is valid". Everyone who has seen it says it is not an immediate threat. The new NIST algorithms are not affected. And nothing has been published. No attack, no paper, no demo.</p>
+    <p class="say">Not known. Which algorithm. How much weaker. What an attack would cost. Whether it will ever be practical. When we will be told.</p>
+    <p class="say">Every one of those unknowns is the thing an engineer needs in order to set a priority. That is the real failure of last week. Not that something was found. That the people who know asked everyone to hurry and withheld the one input that tells you how fast.</p>
+    <p class="say">So when someone on your feed tells you confidently what was broken and how badly, they are guessing. Some of those guesses are very educated. We will grade them next.</p>
+    <ul><li>Cryptographer Ian Miers, Dec 5: "What didn't change: we still don't know which algorithms are affected or by how much."</li>
+    <li>Taylor Hornby: "Practitioners need to at least know what's vulnerable or the current best cost of attacks to prioritize."</li></ul>
+  </aside>
+</section>
+

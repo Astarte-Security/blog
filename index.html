@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Astarte · Blog</title>
+<meta name="description" content="Slides, talks and write-ups from Astarte Security.">
+<meta name="theme-color" content="#52448d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#52448d; --gold:#ffbc00; --text:#fff; --soft:#ddd6f3;
+    --card:rgba(255,255,255,.06); --card-hover:rgba(255,188,0,.1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; min-height:100vh; background:var(--bg); color:var(--soft);
+    font:300 16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding:clamp(48px,11vh,120px) 24px 72px;
+  }
+  header{text-align:center; margin-bottom:clamp(40px,7vh,64px)}
+  .mark{display:inline-flex; flex-direction:column; align-items:center; gap:10px; color:var(--gold); text-decoration:none; border-radius:8px}
+  .mark svg{width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:1; opacity:.6}
+  .mark span{font-weight:100; font-size:clamp(44px,9vw,64px); line-height:1.1; letter-spacing:.04em}
+  h1{margin:18px 0 0; color:var(--text); font-size:13px; font-weight:400; letter-spacing:.32em; text-indent:.32em; text-transform:uppercase}
+
+  .cards{list-style:none; margin:0 auto; padding:0; max-width:1040px; display:flex; flex-wrap:wrap; justify-content:center; gap:24px}
+  .cards li{flex:0 1 328px; display:flex}
+  .card{
+    flex:1; display:flex; flex-direction:column; gap:10px; padding:24px 26px 26px;
+    border:1px solid var(--gold); border-radius:10px; background:var(--card);
+    color:inherit; text-decoration:none; transition:background-color .2s ease;
+  }
+  .card:hover{background:var(--card-hover)}
+  .card:focus-visible,.mark:focus-visible{outline:2px solid var(--text); outline-offset:4px}
+  .kind{margin:0; color:var(--text); font-size:11.5px; font-weight:400; letter-spacing:.2em; text-transform:uppercase}
+  .card h2{margin:0; color:var(--gold); font-size:23px; font-weight:300; line-height:1.25; letter-spacing:.01em; text-wrap:balance}
+  .desc{margin:0; font-size:15px; text-wrap:pretty}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="mark" href="https://astarte.security/" aria-label="Astarte home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.6 4.9 9.6 10.5 10.5-5.6.9-9.6 4.9-10.5 10.5C11.1 16.9 7.1 12.9 1.5 12 7.1 11.1 11.1 7.1 12 1.5z"/></svg>
+    <span lang="el">Αστάρτη</span>
+  </a>
+  <h1>Blog</h1>
+</header>
+
+<main>
+  <ul class="cards">
+
+    <!-- Newest first. To add a post, copy one <li> block and change the link, label, title and text. -->
+
+    <li>
+      <a class="card" href="is-rsa-broken/">
+        <p class="kind">Slides · Dec 2026</p>
+        <h2>Is RSA Broken? Should I Panic?</h2>
+        <p class="desc">The NSA’s post-quantum advisory, the panic that followed, and what a normal web team should actually change.</p>
+      </a>
+    </li>
+
+  </ul>
+</main>
+
+</body>
+</html>

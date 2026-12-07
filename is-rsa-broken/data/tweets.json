@@ -1,0 +1,830 @@
+{
+ "fetched": "2026-12-07",
+ "users": {
+  "Polymarket": {
+   "name": "Polymarket",
+   "badge": "gold",
+   "shape": "sq",
+   "label": "",
+   "av": "av/Polymarket.jpg"
+  },
+  "AnthropicAI": {
+   "name": "Anthropic",
+   "badge": "gold",
+   "shape": "sq",
+   "label": "",
+   "av": "av/AnthropicAI.jpg"
+  },
+  "NSACyber": {
+   "name": "NSA Cyber",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/NSACyber.jpg"
+  },
+  "eastdakota": {
+   "name": "Matthew Prince 🌥",
+   "badge": "blue",
+   "shape": "",
+   "label": "Cloudflare",
+   "av": "av/eastdakota.jpg",
+   "label_img": "av/lb_eastdakota.jpg"
+  },
+  "Cloudflare": {
+   "name": "Cloudflare",
+   "badge": "gold",
+   "shape": "sq",
+   "label": "",
+   "av": "av/Cloudflare.jpg"
+  },
+  "DefuseSec": {
+   "name": "Taylor Hornby 🛡❤️",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/DefuseSec.jpg"
+  },
+  "tqbf": {
+   "name": "Thomas H. Ptacek",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/tqbf.jpg"
+  },
+  "dwjorgeb": {
+   "name": "@dwjorgeb",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/dwjorgeb.jpg"
+  },
+  "TimHaines": {
+   "name": "Tim Haines 🇺🇦",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/TimHaines.jpg"
+  },
+  "elonmusk": {
+   "name": "Elon Musk",
+   "badge": "blue",
+   "shape": "",
+   "label": "X",
+   "av": "av/elonmusk.jpg",
+   "label_img": "av/lb_elonmusk.jpg"
+  },
+  "kaepora": {
+   "name": "Nadim Kobeissi",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/kaepora.jpg"
+  },
+  "IceSolst": {
+   "name": "4 of mallace",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/IceSolst.jpg"
+  },
+  "RGB_Lights": {
+   "name": "Rob Joyce",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/RGB_Lights.jpg"
+  },
+  "secparam": {
+   "name": "Ian Miers",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/secparam.jpg"
+  },
+  "cperciva": {
+   "name": "Colin Percival",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/cperciva.jpg"
+  },
+  "10x_er": {
+   "name": "10x",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/10x_er.jpg"
+  },
+  "0x4D31": {
+   "name": "Adel Ka",
+   "badge": "blue",
+   "shape": "",
+   "label": "Perplexity",
+   "av": "av/0x4D31.jpg",
+   "label_img": "av/lb_0x4D31.jpg"
+  },
+  "rekdt": {
+   "name": "rekdt",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/rekdt.jpg"
+  },
+  "rmhrisk": {
+   "name": "Ryan Hurst",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/rmhrisk.jpg"
+  },
+  "grittygrease": {
+   "name": "Nick Sullivan",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/grittygrease.jpg"
+  },
+  "C_C_Krebs": {
+   "name": "Chris Krebs",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/C_C_Krebs.jpg"
+  },
+  "MartinShkreli": {
+   "name": "Martin Shkreli",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/MartinShkreli.jpg"
+  },
+  "danintheory": {
+   "name": "Dan Roberts",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/danintheory.jpg"
+  },
+  "willdepue": {
+   "name": "will depue",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/willdepue.jpg"
+  },
+  "franzbruckhoff": {
+   "name": "Franz Bruckhoff",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/franzbruckhoff.jpg"
+  },
+  "dinodaizovi": {
+   "name": "Dino A. Dai Zovi",
+   "badge": "blue",
+   "shape": "",
+   "label": "",
+   "av": "av/dinodaizovi.jpg"
+  },
+  "neha": {
+   "name": "Neha Narula",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/neha.jpg"
+  },
+  "BRIAN_____": {
+   "name": "Brian Smith",
+   "badge": "",
+   "shape": "",
+   "label": "",
+   "av": "av/BRIAN_____.jpg"
+  }
+ },
+ "tweets": {
+  "2127150356685586850": {
+   "id": "2127150356685586850",
+   "handle": "Polymarket",
+   "created": "2026-11-29T21:19:00.000Z",
+   "likes": 16991,
+   "replies": 766,
+   "reply_to": "",
+   "text": "BREAKING: Elon Musk reveals he’s heard from multiple people that a frontier AI lab may have cracked 2048-bit RSA encryption.",
+   "views": 4788707,
+   "reposts": 1835,
+   "note": ""
+  },
+  "2127538548119339339": {
+   "id": "2127538548119339339",
+   "handle": "AnthropicAI",
+   "created": "2026-11-30T23:01:32.000Z",
+   "likes": 45008,
+   "replies": 2937,
+   "reply_to": "",
+   "text": "Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers. This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.\n\nThe results do not have practical, real-world consequences for today’s security systems. The main result from one paper is an algorithm that, in theory, solves some of the math problems behind two “post-quantum” standards (ML-KEM and ML-DSA) on quantum computers asymptotically faster than previously-known methods. But it does so only for very large key sizes (much larger than are used in reality; key size is the length of the data string used when protecting or verifying information).\n\nFor real-world key sizes, the method is still dramatically slower than the methods that already exist. We tested whether it could be extended to pose a practical threat to widely-deployed security schemes—it could not. We still believe that ML-KEM and ML-DSA are two of the strongest public key algorithms available. These results do, however, lower our long-term confidence in structured lattices, on which both schemes rely; we see the results as a limited signal that weaknesses in structured lattices could be found in the future. Notably, though, the other three papers we’re releasing today raise our overall confidence in unstructured lattices.\n\nWe shared these results, which were found using unreleased Claude models, in draft form with a group of outside cryptographers and the US government. The group’s statement is available at the link below. We are now publishing the most impactful full papers and proofs so that others can test the work, find its limits, and use it to guide stronger standards. We recommend continuing the transition to post-quantum cryptography, using hybrid setups and agile systems that can be switched quickly if flaws are found in any given method.\n\nThe statement can be found here: https://cirg.org/statements/1/\n\nAll four papers are available here: https://github.com/anthropics/formal-math/tree/main/lattices",
+   "views": 10626882,
+   "reposts": 7189,
+   "note": ""
+  },
+  "2128214519084163363": {
+   "id": "2128214519084163363",
+   "handle": "NSACyber",
+   "created": "2026-12-02T19:47:36.000Z",
+   "likes": 6488,
+   "replies": 344,
+   "reply_to": "",
+   "text": "All partners & vendors should implement PQC mitigations now. Understanding cryptographic dependencies and risk of vulnerabilities in their supply chain will make the coming transition seamless. Ask questions, verify PQC readiness, update crypto mechanisms, and follow standards. Read more: https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "views": 1453290,
+   "reposts": 1640,
+   "note": ""
+  },
+  "2128328091781226844": {
+   "id": "2128328091781226844",
+   "handle": "AnthropicAI",
+   "created": "2026-12-03T03:18:54.000Z",
+   "likes": 88518,
+   "replies": 5586,
+   "reply_to": "",
+   "text": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography:\n\nWe strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National Institute of Standards and Technology (NIST) Post-Quantum Cryptography (PQC) standards and to accelerate the migration as soon as possible. We are working to support organizations and governments in implementing this change across the internet.\n\nhttps://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+   "views": 50644538,
+   "reposts": 16783,
+   "note": ""
+  },
+  "2128329678633287903": {
+   "id": "2128329678633287903",
+   "handle": "eastdakota",
+   "created": "2026-12-03T03:25:12.000Z",
+   "likes": 41863,
+   "replies": 3960,
+   "reply_to": "",
+   "text": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards.",
+   "views": 16638738,
+   "reposts": 6748,
+   "note": ""
+  },
+  "2128329287031800088": {
+   "id": "2128329287031800088",
+   "handle": "Cloudflare",
+   "created": "2026-12-03T03:23:39.000Z",
+   "likes": 52,
+   "replies": null,
+   "reply_to": "",
+   "text": "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle, and SpaceX on transition to post-quantum cryptography:\n \nWe strongly support the guidance issued by the U.S. government urging organizations to move to the algorithms in the National https://t.co/gB1KpnbQW1"
+  },
+  "2128331748945887261": {
+   "id": "2128331748945887261",
+   "handle": "DefuseSec",
+   "created": "2026-12-03T03:33:26.000Z",
+   "likes": 106,
+   "replies": 2,
+   "reply_to": "eastdakota",
+   "text": "Someone needs to be arguing to whoever is coordinating the embargo that secrecy needs to be balanced against the risk of unnecessarily rushed, botched upgrades. Practitioners need to at least know what’s vulnerable or the current best cost of attacks to prioritize. If sharing even that information is too much of a risk, the embargo has arguably already failed and full disclosure is the ethical route.",
+   "views": 14865,
+   "reposts": 18,
+   "note": ""
+  },
+  "2128333682893259207": {
+   "id": "2128333682893259207",
+   "handle": "tqbf",
+   "created": "2026-12-03T03:41:07.000Z",
+   "likes": 862,
+   "replies": 28,
+   "reply_to": "",
+   "text": "Unlike the galactic lattice announcement from the other day, all the cryptographers I talk to are taking this one deadly seriously; not in a \"OH SHIT OH SHIT OH SHIT\" sense, but in a \"the transition timelines have very definitely and abruptly changed\" sense.",
+   "views": 128196,
+   "reposts": 98,
+   "note": ""
+  },
+  "2128333858798186982": {
+   "id": "2128333858798186982",
+   "handle": "eastdakota",
+   "created": "2026-12-03T03:41:49.000Z",
+   "likes": 14517,
+   "replies": 1247,
+   "reply_to": "dwjorgeb",
+   "text": "@dwjorgeb Assume anything that uses RSA or Elliptic Curve cryptography.",
+   "views": 7418864,
+   "reposts": 1628,
+   "note": "U.S. cyber agencies say AI companies disclosed discoveries that affect some encryption in use, but these do not present an immediate and widespread threat. They still urge a faster upgrade, including for RSA and most elliptic-curve systems.\n\nnsa.gov/Press-Room/Pre…\nmedia.defense.gov/2026/Dec/01/20…"
+  },
+  "2128331038417961202": {
+   "id": "2128331038417961202",
+   "handle": "dwjorgeb",
+   "created": "2026-12-03T03:30:36.000Z",
+   "likes": 7785,
+   "replies": 67,
+   "reply_to": "eastdakota",
+   "text": "@eastdakota When will the rest of the mortals be briefed in what is happening? We also have systems to maintain, would be appreciated if we were told what is or isn't affected.",
+   "views": 1617276,
+   "reposts": 113,
+   "note": ""
+  },
+  "2128344665791598969": {
+   "id": "2128344665791598969",
+   "handle": "eastdakota",
+   "created": "2026-12-03T04:24:45.000Z",
+   "likes": 901,
+   "replies": 22,
+   "reply_to": "TimHaines",
+   "text": "@TimHaines Two completely separate things. What we were briefed on today was siloed from what was announced yesterday. I agree the timing is… unfortunate.",
+   "views": 101833,
+   "reposts": 66,
+   "note": ""
+  },
+  "2128337871081971979": {
+   "id": "2128337871081971979",
+   "handle": "TimHaines",
+   "created": "2026-12-03T03:57:45.000Z",
+   "likes": 144,
+   "replies": null,
+   "reply_to": "",
+   "text": "So the cryptographers incident review group got this wrong, or weren't given the full info, or what?  Hyped last weekend, then dismissed, and now what?\n\nhttps://t.co/XsLMAH7gWS"
+  },
+  "2128358091607642482": {
+   "id": "2128358091607642482",
+   "handle": "elonmusk",
+   "created": "2026-12-03T05:18:06.000Z",
+   "likes": 66395,
+   "replies": 3719,
+   "reply_to": "",
+   "text": "Very important to upgrade your cryptography. Older protocols are no longer secure.\nhttps://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
+   "views": 16840672,
+   "reposts": 10464,
+   "note": ""
+  },
+  "2128367657065828561": {
+   "id": "2128367657065828561",
+   "handle": "kaepora",
+   "created": "2026-12-03T05:56:07.000Z",
+   "likes": 350,
+   "replies": 19,
+   "reply_to": "",
+   "text": "These warnings seem serious, but any claim or rumor-mongering that 256-bit curves are broken remains a hypothesis that absolutely nothing in the public record so far either directly contributes to or lets us independently assess.",
+   "views": 39454,
+   "reposts": 38,
+   "note": ""
+  },
+  "2128381823898337691": {
+   "id": "2128381823898337691",
+   "handle": "eastdakota",
+   "created": "2026-12-03T06:52:24.000Z",
+   "likes": 18679,
+   "replies": 2558,
+   "reply_to": "",
+   "text": "The best advice right now is to follow the NSA guidelines and move to post-quantum cryptographic algorithms. We're not doomed, the researchers have been responsible and we have time before any potential techniques are released, but this is no longer a drill.",
+   "views": 3375461,
+   "reposts": 2088,
+   "note": ""
+  },
+  "2128384147601436950": {
+   "id": "2128384147601436950",
+   "handle": "kaepora",
+   "created": "2026-12-03T07:01:38.000Z",
+   "likes": 2117,
+   "replies": 74,
+   "reply_to": "",
+   "text": "PSA: this tweet by Cloudflare CEO Matthew Price was just deleted.\n\nI’m pointing this out since it’s getting referenced a lot.",
+   "views": 411090,
+   "reposts": 226,
+   "note": ""
+  },
+  "2128386034526457932": {
+   "id": "2128386034526457932",
+   "handle": "IceSolst",
+   "created": "2026-12-03T07:09:08.000Z",
+   "likes": 58,
+   "replies": 7,
+   "reply_to": "IceSolst",
+   "text": "This is the QT’d post, now deleted",
+   "views": 11402,
+   "reposts": 0,
+   "note": ""
+  },
+  "2128379098334728385": {
+   "id": "2128379098334728385",
+   "handle": "IceSolst",
+   "created": "2026-12-03T06:41:35.000Z",
+   "likes": 62,
+   "replies": null,
+   "reply_to": "IceSolst",
+   "text": "I’m losing it man https://t.co/1Tnegc4HTE"
+  },
+  "2128472368183922892": {
+   "id": "2128472368183922892",
+   "handle": "IceSolst",
+   "created": "2026-12-03T12:52:12.000Z",
+   "likes": 3173,
+   "replies": 45,
+   "reply_to": "",
+   "text": "1. Spread fear\n2. “Buy my product” \n\nEvery. Single. Time.",
+   "views": 142342,
+   "reposts": 403,
+   "note": ""
+  },
+  "2128465067951665343": {
+   "id": "2128465067951665343",
+   "handle": "Cloudflare",
+   "created": "2026-12-03T12:23:11.000Z",
+   "likes": 6505,
+   "replies": 1578,
+   "reply_to": "",
+   "text": "Cloudflare spent almost a decade helping push the industry to post-quantum cryptography. Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027. https://cfl.re/4lsp4Qs",
+   "views": 3117114,
+   "reposts": 920,
+   "note": ""
+  },
+  "2128473976087216169": {
+   "id": "2128473976087216169",
+   "handle": "IceSolst",
+   "created": "2026-12-03T12:58:35.000Z",
+   "likes": 594,
+   "replies": 26,
+   "reply_to": "",
+   "text": "People forget that cybersecurity is a subset of risk management.\n\nThere is always risk everywhere, and it’s our job to responsibly put it in perspective and assess the conditions in which the risk emerges, and its likelihood. \n\nMany are failing at this, even professionals.",
+   "views": 14925,
+   "reposts": 75,
+   "note": ""
+  },
+  "2128484066400047581": {
+   "id": "2128484066400047581",
+   "handle": "RGB_Lights",
+   "created": "2026-12-03T13:38:41.000Z",
+   "likes": 934,
+   "replies": 49,
+   "reply_to": "",
+   "text": "People are reading too much into the gov advisories and listening to conjecture. This is a strategic call to arms.  It is not a tactical emergency.  Heed the warning.  Get moving toward quantum resistance.  Don't cancel your evening and weekend plans. \n\nhttps://lnkd.in/p/e9YN3p-D",
+   "views": 147405,
+   "reposts": 266,
+   "note": ""
+  },
+  "2128484878312198170": {
+   "id": "2128484878312198170",
+   "handle": "IceSolst",
+   "created": "2026-12-03T13:41:54.000Z",
+   "likes": 435,
+   "replies": 34,
+   "reply_to": "",
+   "text": "“Is rsa broken, should I panic”\n\n1. I'd rather listen to CISA which says no immediate impact. Most crypto vulns are theoretical eg you need a quantum computer and a thousand years to brute force anything. But we have no more details. \n\n2. It also depends on what your threat model is. Eg if you're the NSA, or just a b2b marketing saas platform. How much are attackers willing to invest in you as a target. Those broad claims say nothing of this. \n\n3. Most of the mitigation around this is just a simple cipher switch at edge infrastructure, which is routine every few years. Most of it is handled by external vendors without you doing anything. There may be some changes to make at the app level but not urgent. \n\n4. The target audience for these comms may be old large companies, esp shipping hardware, that take decades to implement any change. \n\n5. The large companies making these claims are significantly benefiting financially. Their stocks skyrocket after such claims.",
+   "views": 16241,
+   "reposts": 67,
+   "note": ""
+  },
+  "2128520764756218116": {
+   "id": "2128520764756218116",
+   "handle": "secparam",
+   "created": "2026-12-03T16:04:30.000Z",
+   "likes": 31,
+   "replies": 4,
+   "reply_to": "secparam",
+   "text": "The remaining ambiguity for ai-crypto-gate is simply timelines. How urgent is it to migrate?\n\nThe CISA joint statement says recent AI advances \"do not present an immediate and widespread threat.\"\nOthers appear much less sure.\nThis is a question for security professionals and cryptographers. It's hard to estimate without some more details. We don't need to release the actual algorithmic advance, but a cost estimate would be useful.\nI will note, a number of folks, myself included, read NSA's guidance as urgent if you have a classified system (again, commercial might be less urgent and CISA seems to think so).\nHowever, @rmhrisk (who has considerable experience at Microsoft and Google dealing with federal requirements) reads the NSA's post differently for non-classified systems. And in fact suggests their tone is far closer to: keep calm, carry on with your already mandated transition to PQ crypto as scheduled.\nI'm mentioning it because it surprises me, but also seems like a plausible take based on the minutiae of changes in federal guidance that I, ordinarily, try never to read.",
+   "views": 1947,
+   "reposts": 4,
+   "note": ""
+  },
+  "2128507507379171402": {
+   "id": "2128507507379171402",
+   "handle": "secparam",
+   "created": "2026-12-03T15:11:50.000Z",
+   "likes": 47,
+   "replies": null,
+   "reply_to": "secparam",
+   "text": "Cryptography is like a lock on a door: you're building it to be secure against someone kicking it in. Cryptographers use math to estimate how secure the door is. Those estimates can change, which means you either reinforce the locks (move to bigger elliptic curves) or change the"
+  },
+  "2128535424557797828": {
+   "id": "2128535424557797828",
+   "handle": "cperciva",
+   "created": "2026-12-03T17:02:46.000Z",
+   "likes": 17,
+   "replies": 0,
+   "reply_to": "",
+   "text": "The cynic in me says that the NSA absolutely loves it when civilians have botched upgrades.",
+   "views": 1408,
+   "reposts": 1,
+   "note": ""
+  },
+  "2128545423543710093": {
+   "id": "2128545423543710093",
+   "handle": "IceSolst",
+   "created": "2026-12-03T17:42:30.000Z",
+   "likes": 635,
+   "replies": 26,
+   "reply_to": "",
+   "text": "107 year old head of IT at a mid-sized bank with a budget of $317 and half an intern:\n\n“So you’re saying we need to migrate off of Windows XP now?”",
+   "views": 12238,
+   "reposts": 53,
+   "note": ""
+  },
+  "2128566343259828613": {
+   "id": "2128566343259828613",
+   "handle": "10x_er",
+   "created": "2026-12-03T19:05:37.000Z",
+   "likes": 44159,
+   "replies": 222,
+   "reply_to": "",
+   "text": "half my company still hasnt rotated the api key someone pasted in slack in 2023 and now were supposed to be post quantum by friday",
+   "views": 1099697,
+   "reposts": 2741,
+   "note": ""
+  },
+  "2128573823142506644": {
+   "id": "2128573823142506644",
+   "handle": "IceSolst",
+   "created": "2026-12-03T19:35:21.000Z",
+   "likes": 739,
+   "replies": 21,
+   "reply_to": "",
+   "text": "TLS 1.0 has been broken since 2011. We still see it in the wild. Attacks are unlikely to work. No compromise attributed to a tls 1.0 attack. \n\nAnd cloudlfare still supports it today. To give you an idea on how slow this moves.",
+   "views": 16512,
+   "reposts": 58,
+   "note": ""
+  },
+  "2128576670479376705": {
+   "id": "2128576670479376705",
+   "handle": "kaepora",
+   "created": "2026-12-03T19:46:39.000Z",
+   "likes": 346,
+   "replies": 23,
+   "reply_to": "",
+   "text": "The NSA needs to publish the complexity of their attack on ECDLP, please. We need to know how many bits of security are being shaved off of 128-bit security curves. There’s an enormous difference between 10, 20 and 30 bits, and this sort of thing can really determine timelines.",
+   "views": 20298,
+   "reposts": 26,
+   "note": ""
+  },
+  "2128640172048716185": {
+   "id": "2128640172048716185",
+   "handle": "0x4D31",
+   "created": "2026-12-03T23:58:59.000Z",
+   "likes": 2282,
+   "replies": 18,
+   "reply_to": "",
+   "text": "proud to announce i migrated to PQC",
+   "views": 66440,
+   "reposts": 330,
+   "note": ""
+  },
+  "2128648996571033903": {
+   "id": "2128648996571033903",
+   "handle": "rekdt",
+   "created": "2026-12-04T00:34:03.000Z",
+   "likes": 3385,
+   "replies": 19,
+   "reply_to": "",
+   "text": "when my developers have public s3 buckets to remediate and they’re asking what we’re doing about quantum-resistant encryption",
+   "views": 88272,
+   "reposts": 210,
+   "note": ""
+  },
+  "2128746381246697532": {
+   "id": "2128746381246697532",
+   "handle": "rmhrisk",
+   "created": "2026-12-04T07:01:02.000Z",
+   "likes": 43,
+   "replies": 1,
+   "reply_to": "",
+   "text": "Yesterday I wrote about the NSA urging faster PQC migration. It made me wonder what's changed for regulated systems since the last time I checked the FIPS 140-3 records in July.\n\nOut of 854 modules, 14 now cover ML-DSA, and only 6 are HSMs.👇",
+   "views": 4909,
+   "reposts": 10,
+   "note": ""
+  },
+  "2128769567778312276": {
+   "id": "2128769567778312276",
+   "handle": "kaepora",
+   "created": "2026-12-04T08:33:10.000Z",
+   "likes": 503,
+   "replies": 39,
+   "reply_to": "",
+   "text": "As of right now, everything points to 128-bit security elliptic curves being partially weakened without being broken outright.\n\nThere is absolutely no reason to think that these curves are practically broken today.\n\nHowever, all signs point to a significant reduction in the security margin such that migration within the next two to three years is necessary.\n\nCalling them broken today is irresponsible. Delaying a migration beyond two-three years is equally irresponsible.",
+   "views": 49331,
+   "reposts": 56,
+   "note": ""
+  },
+  "2128852330036555873": {
+   "id": "2128852330036555873",
+   "handle": "IceSolst",
+   "created": "2026-12-04T14:02:02.000Z",
+   "likes": 294,
+   "replies": 11,
+   "reply_to": "",
+   "text": "NSA has shared advice on PQC since 2015, here’s what changed:",
+   "views": 18541,
+   "reposts": 42,
+   "note": ""
+  },
+  "2128913521010508002": {
+   "id": "2128913521010508002",
+   "handle": "grittygrease",
+   "created": "2026-12-04T18:05:11.000Z",
+   "likes": 6,
+   "replies": 0,
+   "reply_to": "grittygrease",
+   "text": "In conclusion: it’s hard to know what the downstream consequences of our cryptographic choices are. We can only do our best given the constraints at any given time, but big mistakes are likely to happen when you rush.\n\nWe have a forum in the CFRG, and I invite you to use it.",
+   "views": 608,
+   "reposts": 0,
+   "note": ""
+  },
+  "2128913518892310623": {
+   "id": "2128913518892310623",
+   "handle": "grittygrease",
+   "created": "2026-12-04T18:05:10.000Z",
+   "likes": 6,
+   "replies": null,
+   "reply_to": "grittygrease",
+   "text": "To be clear, these RFCs have had a positive impact, too. A diversity of options is good to have. Curve25519 and ChaCha20/Poly1305 are efficient and well-designed primitives. Having them specified alongside the NIST standards has improved protocol agility and resilience to bugs."
+  },
+  "2128939252725461323": {
+   "id": "2128939252725461323",
+   "handle": "C_C_Krebs",
+   "created": "2026-12-04T19:47:26.000Z",
+   "likes": 149,
+   "replies": 4,
+   "reply_to": "",
+   "text": "Revisiting this post because I really dislike how I phrased one line: that I didn't read NSA's advisory as saying our encryption is broken. That was poor word choice, particularly as I immediately followed it by acknowledging the labs had disclosed real discoveries affecting some of the cryptography we use today.\n\nA weakness in cryptography doesn't necessarily translate into a practical attack against deployed systems. We haven't seen the latter demonstrated publicly. But given how long these migrations take, it would be galactically stupid to wait for one.\n\nThe rest of the post stands. If anything, the developments since Wednesday reinforce the message.\n\nKeep Calm and Migrate On. Just faster.",
+   "views": 12773,
+   "reposts": 37,
+   "note": ""
+  },
+  "2128262749243204093": {
+   "id": "2128262749243204093",
+   "handle": "C_C_Krebs",
+   "created": "2026-12-02T22:59:15.000Z",
+   "likes": 285,
+   "replies": null,
+   "reply_to": "",
+   "text": "Another newsy few days in AI cyber land. Here's my take:\n\nMonday's lattice papers from @Anthropic were theoretical and galactically impractical. The new quantum-safe standards stand, and the experts who reviewed the work said keep migrating.\n\nAlong those lines, I don't read"
+  },
+  "2128941103760220336": {
+   "id": "2128941103760220336",
+   "handle": "MartinShkreli",
+   "created": "2026-12-04T19:54:47.000Z",
+   "likes": 8215,
+   "replies": 1358,
+   "reply_to": "",
+   "text": "posted on Godel Terminal 5 min ago:\n\n**OPENAI DISCLOSES P=BQP TO INTELLIGENCE COMMUNITY, SOURCES\n\n**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES\n\n**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT “WEATHER THE STORM”, SOURCES",
+   "views": 5172901,
+   "reposts": 736,
+   "note": "This claim is unverified. Neither OpenAI nor U.S. intelligence agencies have confirmed a P=BQP proof. Notably, Shkreli co-founded Godel Terminal, making this a self-sourced rumor.\n\nSource: officechai.com/ai/martin-shkr…"
+  },
+  "2128960840837779815": {
+   "id": "2128960840837779815",
+   "handle": "IceSolst",
+   "created": "2026-12-04T21:13:13.000Z",
+   "likes": 8,
+   "replies": 1,
+   "reply_to": "IceSolst",
+   "text": "2015-2025: phishing, stolen creds\n2026: exploits \nNever: weak crypto",
+   "views": 635,
+   "reposts": 0,
+   "note": ""
+  },
+  "2128960219254517850": {
+   "id": "2128960219254517850",
+   "handle": "IceSolst",
+   "created": "2026-12-04T21:10:45.000Z",
+   "likes": 52,
+   "replies": null,
+   "reply_to": "",
+   "text": "Stats on top compromise reason: 2026 is the first year where it is vuln exploitation. \n\nOver the last two years:\n- Kev vulns remediated fell from 38% to 26% in 2025\n- Median time to patch grew from 32 days to 43 days in 2025\n- +33% KEV entries added in a year for 2 years https://t.co/z5s0tq99Ob"
+  },
+  "2128996152158904401": {
+   "id": "2128996152158904401",
+   "handle": "danintheory",
+   "created": "2026-12-04T23:33:32.000Z",
+   "likes": 10544,
+   "replies": 323,
+   "reply_to": "",
+   "text": "Can confirm we do not have this result.",
+   "views": 1810827,
+   "reposts": 1503,
+   "note": ""
+  },
+  "2128985750041670117": {
+   "id": "2128985750041670117",
+   "handle": "willdepue",
+   "created": "2026-12-04T22:52:12.000Z",
+   "likes": 3179,
+   "replies": null,
+   "reply_to": "",
+   "text": "UPDATE: Sources inside OpenAI tell me this isn't true and they don't have a proof of BPQ=P. Information is direct from senior people there.\nLet's wait for more infromation, this a super large claim and needs real verification before people freak out!!"
+  },
+  "2129058407898300662": {
+   "id": "2129058407898300662",
+   "handle": "franzbruckhoff",
+   "created": "2026-12-05T03:40:55.000Z",
+   "likes": 2103,
+   "replies": 193,
+   "reply_to": "",
+   "text": "Just returned from a meeting. I have reason to believe that frontier AI did, in fact, discover a highly efficient algorithm capable of solving the elliptic-curve discrete logarithm problem.\n\nWhat this means is that standard public-key cryptography based on 256-bit elliptic curves such as P-256, X25519, and Ed25519 is not yet comfirmed broken, but likely deprecated.\n\nRight now I have no strong reason to believe that P=BQP has been proven, and I still believe that quantum computers continue to have fundamental computational advantages over classical computers for solving certain kinds of problems in polynomial time.\n\nIn other words: Elliptic-curve cryptography with 384 bits or more is most likely going to be secure for now, but the half-life of that assumption appears rather short, given the rate of progress with AI.\n\nAs a result, Google Chrome will no longer trust P-256 certificate authorities starting March 15, 2027, underscoring the seriousness of the situation.\n\nThis is why it is important that we migrate to post-quantum cryptography and abandon conventional public-key cryptography as soon as possible.\n\nSo what about Bitcoin?\n\nBitcoin relies on 256-bit elliptic-curve cryptography (secp256k1), which is below the NSA's target safety threshold of 384-bits. But this does not necessarily mean that Bitcoin is immediately at risk of being compromised.\n\nBitcoin's core developers just made post-quantum signatures their top priority, and they aim to draft their proposals by the end of January 2027.\n\nThe confidentiality around any newly discovered attack methods buys us time to migrate to post-quantum cryptography, and I have no reason to believe that frontier AI labs themselves or the state are going to use these breakthroughs in ways that would cause widespread harm.\n\nWhat you need to understand is that cryptography is dynamic. It evolves with available computing power, new discoveries in mathematics and cryptanalytic advances.\n\nAnd AI is now accelerating progress on these fronts, which means  that the rate at which we have to update our cryptographic security assumptions is going to increase drastically.\n\nI'll share more as I learn.",
+   "views": 817729,
+   "reposts": 241,
+   "note": ""
+  },
+  "2126472666718613584": {
+   "id": "2126472666718613584",
+   "handle": "franzbruckhoff",
+   "created": "2026-11-28T00:26:06.000Z",
+   "likes": 13980,
+   "replies": 847,
+   "reply_to": "",
+   "text": "Just came off a call. There are still rumors that one of the frontier AI labs cracked 2048-bit RSA.\n\nHere are 10 ways how you can prepare, just in case you prefer to be paranoid:\n\n1) Replace all your RSA SSH keys with Ed25519.\n\n2) Strongly prefer TLS 1.3 with ECDSA certs.\n\n3) Do not send anything sensitive in RSA-encrypted email.\n\n4) If you can, use Signal for top secret communications.\n\n5) Where possible, switch to hybrid post-quantum encryption, specifically X25519 + ML-KEM, which is already deployed! \n\n6) Don't trust RSA auth signatures, they might get forged.\n\n7) Rotate RSA-transmitted secrets where no forward secrecy was used, because they'll be retroactively vulnerable to any break of RSA.\n\n8) Disable RSA SSH host keys as well as user keys.\n\n9) Treat RSA-signed software updates and tokens like JWTs as untrusted.\n\n10) Scan the trust chains of your ECDSA certificates for RSA-signed certs or RSA CA keys, and if you find any, migrate to a purely ECC-based trust chain.\n\nBitcoin isn't affected by any breach of RSA because it uses secp256k1 elliptic-curve + SHA-256 hashing.\n\nAnything AES encrypted wouldn't be affected, so AES-encrypted hard drives and password manager vaults should remain safe.\n\nWhatsApp and Signal encryption of messages should be fine too, because they rely on elliptic-curve key agreement, AES-256 for message encryption and HMAC-SHA256 for message auth. Signal is a bit safer because it already uses post-quantum cryptography for its keys (CRYSTALS-Kyber-1024 + ML-KEM-768, very cool stuff).\n\nDo I do all that stuff? No, not yet. But my situational awareness parameter is set DBL_MAX.",
+   "views": 5440685,
+   "reposts": 1849,
+   "note": ""
+  },
+  "2129119717730472411": {
+   "id": "2129119717730472411",
+   "handle": "MartinShkreli",
+   "created": "2026-12-05T07:44:32.000Z",
+   "likes": 855,
+   "replies": 297,
+   "reply_to": "",
+   "text": "hey, asshole. i don't even know what these letters or 'complexity classes' mean. i woke up, got a phone call, and reported what i heard.\n\nis your position i just decided to invent a complexity class equivalence for fun?\n\nread the room: google is saying stop using p-256. bruce says its broken. cloudflare guy, scott aaronson, and just wait for my story tomorrow.",
+   "views": 249844,
+   "reposts": 34,
+   "note": "Shkreli's P=BQP claim from a phone call was denied by OpenAI scientist Dan Roberts. Google/Schneier/Cloudflare/Aaronson statements address precautionary PQC migration amid unverified advances, not confirming the equivalence or P-256 broken. \nx.com/danintheory/st…\nblog.google/security/keepi…\nschneier.com/blog/archives/…"
+  },
+  "2129118253079257193": {
+   "id": "2129118253079257193",
+   "handle": "kaepora",
+   "created": "2026-12-05T07:38:43.000Z",
+   "likes": 736,
+   "replies": null,
+   "reply_to": "",
+   "text": "This is obviously complete BS.\n\n(I’m sorry I didn’t debunk it sooner: I was at a Christmas market and spending the evening with family.)"
+  },
+  "2129200932873256976": {
+   "id": "2129200932873256976",
+   "handle": "dinodaizovi",
+   "created": "2026-12-05T13:07:15.000Z",
+   "likes": 159,
+   "replies": 12,
+   "reply_to": "",
+   "text": "This is an important one to read.\n\nTo put some numbers on it, a 2^{85} attack against P-256 would require *the entire bitcoin network hashrate* for *months to a year* to crack a single key. That's assuming that even in specialized hardware, ECC is 100-1000x as expensive as computing SHA-256 (cite: grok).\n\nThat's well beyond the timeline used for an online authentication using P-256. So your passkeys, SSH keys, x.509 certificate-based authentication are all fine (for quite a while going forward).\n\nUnless it's in a 100% vulnerability free, offline, and air-gapped HSM, your private key protection is weaker than the cryptography. I promise you.",
+   "views": 14369,
+   "reposts": 24,
+   "note": ""
+  },
+  "2128882291682488687": {
+   "id": "2128882291682488687",
+   "handle": "neha",
+   "created": "2026-12-04T16:01:05.000Z",
+   "likes": 233,
+   "replies": null,
+   "reply_to": "",
+   "text": "More speculation in the same direction, from a strong source:\n\nhttps://t.co/MwBmVaIhZ3 https://t.co/cxWg2LC5Sl"
+  },
+  "2129275422411997508": {
+   "id": "2129275422411997508",
+   "handle": "C_C_Krebs",
+   "created": "2026-12-05T18:03:15.000Z",
+   "likes": 696,
+   "replies": 27,
+   "reply_to": "",
+   "text": "Here we go! Joint statement from @AnthropicAI and @OpenAI. That alone is notable. They each found these weaknesses separately, disclosed them to the government, and back the ensuing NSA guidance.\n\nWorth pointing out that they reinforce (again) that the threat is not immediate, but they're absolutely signaling urgency in their own migration plans.\n\nWhy? It doesn't sound like the attack is practical today (Saturday, December 5, 2026). But as they say, \"AI is advancing quickly, and American labs are not the only research labs,\" and \"slowing legitimate research will not prevent adversaries from making similar discoveries.\"\n\nWho needs to worry? Not the average user. The core internet infrastructure providers are already moving fast (see Chrome), and high-value targets are too (Govt agencies, the labs, banks, etc). Everyone else should revisit their plans and take this seriously, alongside everything else on their plate.\n\nIs the timing great? No. Holidays, change freezes, Artex, outages. But it's never going to be a good time from here on out. It's only getting faster and more complex.\n\nGood luck.",
+   "views": 100742,
+   "reposts": 236,
+   "note": ""
+  },
+  "2129264898932899987": {
+   "id": "2129264898932899987",
+   "handle": "AnthropicAI",
+   "created": "2026-12-05T17:21:26.000Z",
+   "likes": 23782,
+   "replies": null,
+   "reply_to": "",
+   "text": "Joint statement from Anthropic and OpenAI on recent advances in cryptography https://t.co/LLcLRz2ghQ"
+  },
+  "2129306205688668582": {
+   "id": "2129306205688668582",
+   "handle": "secparam",
+   "created": "2026-12-05T20:05:34.000Z",
+   "likes": 93,
+   "replies": 3,
+   "reply_to": "",
+   "text": "Quick update on ai-crypto-gate. Anthropic and OpenAI released a new joint statement today. It confirms much of what I said but adds urgency, a concrete migration timeline (mid-2027) and may suggest skipping larger curves as a stopgap and just migrating to PQ (lattice) crypto.\nhttps://www.anthropic.com/news/joint-statement-cryptography\n\nRecap: AI results have changed cryptographers' estimates of how secure some of the cryptography we use today is. This is about attacks using normal computers, not quantum computers, and it is not related to Anthropic's previous lattice result (the statement now says this explicitly). We have safe options: post quantum (PQ) cryptography isn't affected.\n\nWhat changed: the labs are now indicating NSA's guidance is for everyone, not just classified systems. Unlike NSA's earlier announcement, the labs suggested a timeline of the first half of 2027, and earlier for critical systems. They also say it's not an immediate threat, so don't upgrade so fast you risk crashing your systems.\n\nWhat didn't change: we still don't know which algorithms are affected or by how much. A cost estimate would still be useful, as well as comments on pairing-based cryptography (e.g. BLS12-381 and BN254). These are both particularly necessary for cryptocurrency because it has a different risk profile and it's unclear how that has been considered, especially as it may vary across different projects. We still need better guidance here.\n\nThere's still the odd gap that the labs push PQ crypto in strong terms but point to NSA's guidance, which includes larger curves as a stopgap. My read is the labs have refined their estimates compared to NSA and don't think the stopgap is worth it. But there are possibly benign reasons for the difference: NSA is responsible for systems that maybe can't really upgrade. Either way, to be safe, just upgrade to a PQ scheme.\n\n(I'm out at a friend's 40th birthday and there's no reason to panic, so we're doing this the easy way: me talking to an AI that has everything I've already said and the new statement. Apologies if it doesn't sound like me. I have checked what's in here.)",
+   "views": 6408,
+   "reposts": 16,
+   "note": ""
+  },
+  "2129382014235381936": {
+   "id": "2129382014235381936",
+   "handle": "IceSolst",
+   "created": "2026-12-06T01:06:48.000Z",
+   "likes": 76,
+   "replies": 5,
+   "reply_to": "",
+   "text": "There is risk in rushing crypto upgrades. Some vendors may roll their own. \n\nThe NSA intended to help with prioritization, knowing these changes take years.\n\nMany misread, applying SLAs that are for typical software upgrades. But it’s not as urgent.",
+   "views": 3340,
+   "reposts": 3,
+   "note": ""
+  },
+  "2129326591360860646": {
+   "id": "2129326591360860646",
+   "handle": "BRIAN_____",
+   "created": "2026-12-05T21:26:35.000Z",
+   "likes": 21,
+   "replies": null,
+   "reply_to": "",
+   "text": "It may be worth noting that many P-384 implementations are not very good, in various ways."
+  }
+ }
+}

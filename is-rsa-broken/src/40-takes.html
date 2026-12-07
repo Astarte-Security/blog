@@ -1,0 +1,379 @@
+<section class="slide" id="takes" data-section="4 · The takes" data-title="Grading the takes">
+  <div class="stage center">
+    <p class="kicker in" style="--d:.2s">4 · The takes</p>
+    <p class="huge in" style="--d:.4s;font-size:128px">Grading the takes</p>
+    <div class="chips in" style="--d:1s;margin-top:54px;gap:34px">
+      <span class="stamp ok sm" style="rotate:-4deg">valid</span>
+      <span class="stamp bad sm" style="rotate:3deg">exaggerated</span>
+      <span class="stamp sm" style="rotate:-2deg">speculation</span>
+      <span class="stamp info sm" style="rotate:4deg">good point</span>
+    </div>
+    <p class="sub in" style="--d:1.4s;margin-top:44px">Graded against one thing only: what is public as of December 6.</p>
+  </div>
+  <aside class="notes">
+    <p class="say">Section four. Everyone had a take last week. Let us grade the ones that travelled furthest, plus a few that deserved more attention than they got.</p>
+    <p class="say">Four stamps. Valid: matches the public record. Exaggerated: goes beyond what anyone has shown. Speculation: might be right, cannot be checked. Good point: true, useful, and mostly ignored. And one extra for a claim with nothing behind it at all: no evidence.</p>
+    <p class="say">One rule. I am grading against what is public today. If details come out next month, some of these grades will change, and that is fine.</p>
+  </aside>
+</section>
+
+<section class="slide" id="schneier" data-section="4 · The takes" data-title="Two definitions of 'broken'">
+  <div class="stage center">
+    <figure class="paper in" style="--d:.3s;max-width:1260px;font-size:44px;line-height:1.34;padding:54px 62px 40px">
+      <blockquote>“Remember that cryptographers have <mark>very different definitions of ‘broken’</mark> than regular people do. We think an algorithm is broken if it is <mark>weaker than expected</mark>, not if it can expose operational systems.”</blockquote>
+      <figcaption style="font-size:22px">Bruce Schneier, December 3, 2026</figcaption>
+    </figure>
+    <p class="src">Sources: <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Schneier on Security: “NSA Urging Rapid Transition to Post-Quantum Cryptography”</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: the same distinction</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Before we grade anything, one definition. It is the most useful sentence anyone wrote last week, and it is from Bruce Schneier.</p>
+    <p class="say">"Remember that cryptographers have very different definitions of 'broken' than regular people do. We think an algorithm is broken if it is weaker than expected, not if it can expose operational systems."</p>
+    <p class="say">Read that twice. When a cryptographer says "broken", they mean: the best attack is now faster than we designed for. It might still take longer than the age of the universe. To them that is a break, because the safety margin they promised is gone.</p>
+    <p class="say">When your CEO hears "broken", they hear: someone is reading our database right now.</p>
+    <p class="say">Same word. Two meanings. Most of last week's panic was one group's word landing in the other group's ears. Keep both meanings in your head for the next ten slides.</p>
+    <ul><li>The sentence is from his post about the NSA advisory. On the live page it has a typo ("broken is if it weaker than expected"). The slide fixes the typo and changes nothing else.</li>
+    <li>The sentence before it: "This implies a break to elliptic curve systems. Almost certainly not a break that exposes operational systems, but one that significantly weakens the current parameters."</li>
+    <li>Same post: "I don't think the panicked statements are warranted, but this seems real and important. The NSA does not make these sorts of statements lightly."</li>
+    <li>Symbolic Software made the same distinction, aimed at the AI labs: "The discovery of a theoretical weakness, an improvement to an asymptotic complexity bound, a reduction in quantum resource estimates and a practical attack against a deployed implementation are substantially different developments."</li>
+    <li>He also made a point almost nobody else did: the post-quantum algorithms are newer and "far less cryptographically studied". That is not a reason to stay put. It is a reason to use hybrid, which keeps both.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-loud" data-section="4 · The takes" data-title="The loudest ones">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The loudest ones</h2>
+    <div class="body" style="gap:70px;align-items:center;padding-bottom:30px">
+      <x-tweet id="2128358091607642482" class="sm stamped in" style="--d:.3s;flex:1">
+          <p>Very important to upgrade your cryptography. <mark class="pk">Older protocols are no longer secure.</mark></p>
+          <span class="stamp bad sm abs" data-step="1">exaggerated</span>
+        </x-tweet>
+      <x-tweet id="2128333858798186982" class="sm r stamped in" style="--d:.6s;flex:1">
+          <p><mark class="pk">Assume anything that uses RSA or Elliptic Curve cryptography.</mark></p>
+          <span class="stamp bad sm abs" data-step="2">exaggerated</span>
+        </x-tweet>
+    </div>
+    <p class="y" data-step="3" style="margin:0 0 30px;text-align:center">No official source says “no longer secure”. Nothing public points at RSA.</p>
+    <p class="src">Sources: <a href="https://x.com/elonmusk/status/2128358091607642482">Musk on X</a> · <a href="https://x.com/eastdakota/status/2128333858798186982">Prince on X</a> · <a href="https://www.theregister.com/security/2026/12/04/calm-the-fud-down-and-use-post-quantum-cryptography-says-former-nsa-cyber-boss/5314463">The Register: “Calm the FUD down”</a> · <a href="https://www.ft.com/content/319cf763-44ce-4597-bfd6-518d73038f39">Financial Times report</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Start with the two posts that reached the most people.</p>
+    <p class="say">"Older protocols are no longer secure." Sixteen million views. Exaggerated. No government and no lab has said any deployed protocol is no longer secure. The official wording is "not an immediate and widespread threat". The strongest thing a named cryptographer wrote was "likely broken or significantly weaker than we thought", in Schneier's sense of the word, and about one family of curves.</p>
+    <p class="say">"Assume anything that uses RSA or Elliptic Curve cryptography." Exaggerated, and the RSA part in particular. The NSA's own advisory keeps RSA-3072 as an approved fallback. The Financial Times reported that the findings did not compromise RSA-2048. A former NSA cybersecurity director, reading the same public documents we have, said "there is no break of RSA".</p>
+    <p class="say">Here is the fair version of both. Is it true that all classical public-key crypto has to be replaced eventually? Yes. That has been the plan since 2015. Is it true that it is all unsafe today? Nobody has shown that.</p>
+    <ul><li>Direction of advice: fine. Specific claims: beyond the evidence. That combination describes most of last week.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-shkreli" data-section="4 · The takes" data-title="The 'sources say' genre">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The “sources say” genre</h2>
+    <div class="body" style="gap:54px">
+      <x-tweet id="2128941103760220336" class="xs stamped in" style="--d:.3s;max-width:780px;font-size:22px">
+        <p>posted on Godel Terminal 5 min ago:</p>
+        <p>**<mark class="pk">OPENAI DISCLOSES P=BQP</mark> TO INTELLIGENCE COMMUNITY, SOURCES</p>
+        <p>**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES</p>
+        <p>**MOST CRYPTOGRAPHY WILL BE AFFECTED, CURRENT SYSTEMS WILL NOT “WEATHER THE STORM”, SOURCES</p>
+        <span class="stamp bad sm abs" data-step="1">no evidence</span>
+      </x-tweet>
+      <div style="display:grid;gap:26px;flex:1">
+        <p data-step="1" style="margin:0">Denied by an OpenAI researcher the same day.</p>
+        <x-tweet id="2129119717730472411" class="xs r" data-step="2" stats="none">
+          <p><span class="cut">[…]</span> i don't even know what these letters or 'complexity classes' mean. i woke up, got a phone call, and reported what i heard. <span class="cut">[…]</span></p>
+        </x-tweet>
+        <p data-step="3" class="small o" style="margin:0">Scott Aaronson: the post knocked about $1 billion off quantum-computing stocks, and the author is short those stocks.</p>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/MartinShkreli/status/2128941103760220336">The post</a> · <a href="https://x.com/danintheory/status/2128996152158904401">Denial from OpenAI's Dan Roberts</a> · <a href="https://x.com/MartinShkreli/status/2129119717730472411">“i don't even know what these letters … mean”</a> · <a href="https://scottaaronson.blog/?p=10454">Scott Aaronson: “BQP lives another day!”</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Then there is a whole genre of post that goes: all caps, two asterisks, "sources".</p>
+    <p class="say">This one claimed OpenAI had told the intelligence community that P equals BQP. In plain English, that would mean ordinary computers can do everything quantum computers can. It would be one of the biggest results in the history of computer science. Five million views.</p>
+    <p class="say">An OpenAI researcher denied it the same day. Nothing in any official statement describes anything like it. And the next day the author wrote, and I quote, "I don't even know what these letters or complexity classes mean. I woke up, got a phone call, and reported what I heard."</p>
+    <p class="say">Scott Aaronson, who actually works on quantum complexity, pointed out two things: the post wiped about a billion dollars off quantum computing stocks, and its author is a short seller of those stocks.</p>
+    <p class="say">I am not going to tell you what was in anyone's head. I am going to tell you the pattern, because you will see it again. Anonymous sources. No numbers you can check. A claim so big that being wrong costs nothing and being right makes you look like a prophet. When you see that shape, the correct amount of infrastructure to change is zero.</p>
+    <ul><li>Follow-up posts from the same account claimed a "practical break" of P-256 and that a key "can be broken with as little as $25 million of compute". Anonymous hearsay; contradicted by every official "not an immediate threat".</li>
+    <li>Other examples of the genre last week: a politician linking recent outages to AI breaking encryption (no evidence), and a claim that AI would find "secret backdoors" (the labs say the weaknesses are in the math and "have always existed").</li>
+    <li>The grade is "no evidence", not "proven false": it was denied by someone at the company named, nothing official matches it, and its author says he did not understand it. That is as far as the public record goes.</li>
+    <li>The slide skips one line of the post, marked […]: "**OPENAI ALGORITHM FOR P=BQP IS PRESENTLY GALACTIC, BUT NOT EXPECTED TO STAY, SOURCES".</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-calm" data-section="4 · The takes" data-title="The former NSA cyber director">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The former NSA cyber director</h2>
+    <div class="body">
+      <figure class="paper stamped in" style="--d:.3s;max-width:1180px;font-size:33px">
+        <blockquote>
+          <p style="margin:0 0 .6em">“People are reading too much into the government advisories and listening to conjecture. … <mark>There is no break of RSA.</mark> …</p>
+          <p style="margin:0">This is a <mark>strategic call to arms. It is not a tactical emergency.</mark> Heed the warning. Get moving toward quantum resistance. Don't cancel your evening and weekend plans…”</p>
+        </blockquote>
+        <figcaption>Rob Joyce, former NSA Director of Cybersecurity, LinkedIn, Dec 3 2026</figcaption>
+        <span class="stamp ok abs" data-step="1">mostly valid</span>
+      </figure>
+    </div>
+    <p class="src">Sources: <a href="https://www.linkedin.com/feed/update/urn:li:activity:7534248930247737345/">Rob Joyce on LinkedIn</a> · <a href="https://x.com/RGB_Lights/status/2128484066400047581">on X</a> · <a href="https://www.theregister.com/security/2026/12/04/calm-the-fud-down-and-use-post-quantum-cryptography-says-former-nsa-cyber-boss/5314463">The Register</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Now the calm side. Rob Joyce ran cybersecurity at the NSA, and before that its hacking unit. If anyone knows how the NSA writes advisories, it is him.</p>
+    <p class="say">"People are reading too much into the government advisories and listening to conjecture. There is no break of RSA. This is a strategic call to arms. It is not a tactical emergency. Heed the warning. Get moving toward quantum resistance. Don't cancel your evening and weekend plans."</p>
+    <p class="say">Mostly valid. "Strategic, not tactical" is the best five-word summary of the whole week. It matches the government text, the labs' statement, and how the labs themselves reacted: they moved their own deadline to mid-2027, which is months, not days.</p>
+    <p class="say">Why only "mostly"? Two reasons. He had left government and did not claim to have been briefed, so this is an expert reading of the documents, not inside knowledge. And in the same post he wrote "Elliptic curve crypt is still solid". Later that day Chrome announced it will stop trusting one class of elliptic curve keys in March. Two days after that, the labs confirmed a mathematical weakness in deployed crypto. Whether "solid" holds up depends on which meaning of "broken" you use. Which is exactly the next few slides.</p>
+    <ul><li>The slide cuts the middle of his post, marked with dots. The cut part includes the "elliptic curve" sentence and a summary of the NSA and UK guidance.</li>
+    <li>He also framed this as "Q-day" getting closer, meaning the day a quantum computer can break today's keys. That looks off now: the labs describe a weakness in the math, not faster quantum hardware.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-ptacek" data-section="4 · The takes" data-title="The practitioner">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The practitioner</h2>
+    <div class="body col" style="gap:34px">
+      <x-tweet id="2128333682893259207" class="stamped in" style="--d:.3s;max-width:1100px">
+        <p>Unlike the galactic lattice announcement from the other day, all the cryptographers I talk to are taking this one deadly seriously; not in a "OH SHIT OH SHIT OH SHIT" sense, but in a <mark>"the transition timelines have very definitely and abruptly changed" sense.</mark></p>
+        <span class="stamp ok abs" data-step="1">valid</span>
+      </x-tweet>
+      <figure class="paper xs r" data-step="2" style="max-width:900px">
+        <blockquote>“…however bad this attack is going to be, <mark>it's still not going to be as bad as Log4Shell was</mark> (this is the cross us cryptography vulnerability people must bear: our attacks, as amazing as they can be, are rarely ever in the operational top tier)…”</blockquote>
+        <figcaption>Same author, Hacker News</figcaption>
+      </figure>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/tqbf/status/2128333682893259207">Ptacek on X</a> · <a href="https://news.ycombinator.com/item?id=50776842">Hacker News comment</a> · <a href="https://www.latacora.com/blog/post-quantum-right-answers-december-2026/">Latacora: post-quantum right answers</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Thomas Ptacek has spent a career finding real vulnerabilities, cryptographic ones included. Here is how he calibrated it.</p>
+    <p class="say">The cryptographers he talks to are taking this deadly seriously. But not in a panic sense. In a "the transition timelines have very definitely and abruptly changed" sense.</p>
+    <p class="say">Valid. That is the right frame. The news is about schedules. No government deadline moved, but the companies that were briefed pulled their own plans in: Cloudflare from 2029 to 2027, the labs to mid-2027. It is not about anything you need to do tonight.</p>
+    <p class="say">And then the line I wish every executive had read. However bad this attack turns out to be, it is still not going to be as bad as Log4Shell was. Cryptographic attacks are rarely in the operational top tier.</p>
+    <p class="say">That comes from someone who would love nothing more than a spectacular crypto attack to play with. Log4Shell, in 2021, was a single request that ran the attacker's code on a huge number of Java servers, with public exploit code within a day. Very little in cryptography has ever been that easy to use.</p>
+    <ul><li>Also from him: "the labs aren't creating these vulnerabilities … they are simple facts about the universe, and we're just learning about them on an accelerated schedule." A pause on AI research would not fix the math.</li>
+    <li>His old firm's version: "The sky isn't falling. You're running out of warnings, and it's time to fix this."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-p256" data-section="4 · The takes" data-title="The leading theory">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The leading theory</h2>
+    <div class="body" style="gap:56px">
+      <div style="flex:none;width:560px;display:grid;gap:22px">
+        <p class="lead in" style="--d:.3s">A faster attack on <span class="y">256&#8209;bit elliptic curves</span>.</p>
+        <p class="in dim" style="--d:.6s;margin:0">P-256, X25519, Ed25519.<br>On ordinary computers.<br>RSA and P-384: not implicated.</p>
+        <span class="stamp sm" data-step="3" style="justify-self:start;margin-top:14px">informed speculation</span>
+      </div>
+      <div style="display:grid;gap:34px;flex:1">
+        <figure class="paper sm" data-step="1">
+          <blockquote>“…this is a <mark>‘get off 256-bit elliptic curves’</mark> advisory.”</blockquote>
+          <figcaption>Filippo Valsorda, cryptography engineer, Dec 2. His own label: “hastily drafted”.</figcaption>
+        </figure>
+        <x-tweet id="2128367657065828561" class="sm r" data-step="2" stats="none" style="font-size:22px">
+          <p>These warnings seem serious, but any claim or rumor-mongering that 256-bit curves are broken remains a hypothesis that <mark class="pk">absolutely nothing in the public record</mark> so far either directly contributes to or lets us independently assess.</p>
+        </x-tweet>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://words.filippo.io/nsa-advisory/">Valsorda: What to make of the NSA advisory</a> · <a href="https://www.linkedin.com/posts/alfredmenezes_the-recent-nsa-statements-prioritize-the-share-7534562437266681856-ojvW/">Menezes on LinkedIn</a> · <a href="https://x.com/kaepora/status/2128367657065828561">Kobeissi on X</a> · <a href="https://soatok.blog/2026/12/02/rumors-will-metastasize/">Soatok</a> · <a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">Schneier</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome: P-256 CA keys</a> · <a href="https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/subexponential-ecdl.pdf">Bochum paper on curve maths</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">So what do the people who do this for a living think was actually found? There is a leading theory, and you should know it, with a big label on it.</p>
+    <p class="say">The theory: a faster attack on 256-bit elliptic curves. That is P-256, the curve in most certificates, and Curve25519, which you see as X25519 and Ed25519. An attack that runs on ordinary computers, not quantum ones. And one that does not reach RSA or the bigger P-384 curve.</p>
+    <p class="say">Where does it come from? Filippo Valsorda read the NSA advisory within hours and concluded: this is a "get off 256-bit elliptic curves" advisory. Alfred Menezes, who co-wrote the standard handbook of this field, put a number on it: if the theory is right, breaking P-256 would take roughly two to the 85 steps where it was designed to take two to the 128. He called that "feasible, but barely so". The next slide shows what those numbers mean.</p>
+    <p class="say">The circumstantial evidence piled up during the week. Chrome announced it will stop trusting certificate authority keys on P-256 in March. Bruce Schneier said a reliable source told him P-256 was "broken", in the cryptographer's sense you just saw. And the labs confirmed a weakness "in the underlying mathematics".</p>
+    <p class="say">But, and this is the second card, nothing in the public record lets anyone check it. So the grade is informed speculation. It is the best guess of very good people. It is still a guess.</p>
+    <p class="say">One thing before you ask. The hybrid key exchange everyone is switching on uses one of these curves, X25519. That is fine. The hybrid pairs it with the post-quantum ML-KEM, and an attacker has to break both halves.</p>
+    <ul><li>Menezes's own hedge: the NSA guidance is "consistent with the theory that" such an attack was found. He did not claim it was.</li>
+    <li>The counter-argument that held up: the NSA dropped P-256 from its approved list in 2015. So its absence from last week's advisory proves nothing by itself. The cryptographer Soatok made the sharper observation: the NSA now tolerates RSA-2048 for legacy systems but not P-256, which ranks P-256 below RSA-2048.</li>
+    <li>Why "ordinary computers"? If it were a quantum attack, P-384 would fall too. Keeping P-384 as a stopgap only makes sense if the attack scales with curve size.</li>
+    <li>Schneier's update: "I just heard from a reliable source that ECC P-256 was broken. (Remember that cryptographers have a different definition of 'broken' than normal people do.) I don't know the details (and they matter)…" One anonymous source.</li>
+    <li>There is one public paper on the maths, from a university group in Bochum (revised Dec 2): a new way to attack the elliptic-curve problem. The authors call it "asymptotic and conditional", and say that for P-256 and Ed25519 it gives "no improvement" over the standard attack. It depends on an unreviewed OpenAI result. So the public maths says: nothing usable at real key sizes.</li>
+    <li>Symbolic Software, the same week: "We see no public evidence that anyone can practically break P-256, X25519 or Ed25519 today. Our working assessment is that their classical security margin has likely narrowed significantly."</li>
+    <li>If the theory is right, what is fine anyway: passkeys, SSH logins, anything where the attacker would need months of enormous compute per key. Valsorda himself: "Passkeys are fine."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="ladder" data-section="4 · The takes" data-title="If the theory is right: how bad?">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>If the theory is right: how bad?</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 540" width="1400" height="540" role="img" aria-label="A staircase of attack costs for a 256-bit elliptic curve. 2 to the 128 is the designed strength. 2 to the 110 already counts as broken to a cryptographer. 2 to the 90 is worrying. The rumoured figure is about 2 to the 85. 2 to the 80 is within reach of a state for one key. 2 to the 70 would be an emergency.">
+        <g class="ck">
+          <path class="ln draw" d="M60 120 H320 V200 H580 V280 H840 V360 H1100 V440 H1350" style="--d:.3s;--t:2s"/>
+          <path class="ln s-y draw" d="M760 180 C 800 200, 820 230, 836 300" data-arrow data-step="1"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.6s"><text x="190" y="78" class="mid lbl-xl">2<tspan dy="-18" font-size="26">128</tspan></text><text x="190" y="108" class="mid lbl-s f-d">designed strength</text></g>
+          <g class="in" style="--d:1s"><text x="450" y="158" class="mid lbl-xl">2<tspan dy="-18" font-size="26">110</tspan></text><text x="450" y="188" class="mid lbl-s f-b">“broken” to a cryptographer</text></g>
+          <g class="in" style="--d:1.4s"><text x="710" y="238" class="mid lbl-xl">2<tspan dy="-18" font-size="26">90</tspan></text><text x="710" y="268" class="mid lbl-s f-d">worrying</text></g>
+          <g class="in" style="--d:1.8s"><text x="970" y="318" class="mid lbl-xl">2<tspan dy="-18" font-size="26">80</tspan></text><text x="970" y="348" class="mid lbl-s f-d">a state can break a key</text></g>
+          <g class="in" style="--d:2.2s"><text x="1225" y="398" class="mid lbl-xl f-p">2<tspan dy="-18" font-size="26">70</tspan></text><text x="1225" y="428" class="mid lbl-s f-p">a real emergency</text></g>
+          <g data-step="1"><text x="760" y="150" class="mid lbl-l f-y">the rumour: about 2<tspan dy="-12" font-size="21">85</tspan></text></g>
+          <g data-step="2"><text x="60" y="436" class="lbl-s">At that level, one key would take roughly</text><text x="60" y="466" class="lbl-s">the whole Bitcoin network's computing</text><text x="60" y="496" class="lbl-s">power for months to a year. <tspan class="f-d">(a rough outside estimate)</tspan></text></g>
+        </g>
+      </svg>
+    </div>
+    <p class="src">Sources: <a href="https://bsky.app/profile/ncweaver.skerry-tech.com/post/3n3sjsqihjk2d">Ladder adapted from Nicholas Weaver</a> · <a href="https://www.linkedin.com/posts/alfredmenezes_the-recent-nsa-statements-prioritize-the-share-7534562437266681856-ojvW/">Menezes: the 2^85 hypothesis</a> · <a href="https://x.com/dinodaizovi/status/2129200932873256976">Dino Dai Zovi: cost estimate</a> · <a href="https://x.com/kaepora/status/2128576670479376705">Kobeissi: “10, 20 and 30 bits”</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Suppose the theory is right. How bad is that? This is where numbers help.</p>
+    <p class="say">A 256-bit curve is designed so the best attack takes about two to the 128 steps. Every step down this staircase is not "a bit worse". Each single number in the exponent halves the work. Ten down is a thousand times easier. Forty down is a trillion times easier.</p>
+    <p class="say">Researcher Nicholas Weaver laid out the ladder. Two to the 110 already counts as a break. That is Schneier's definition at work: below the design target is "broken", even if nobody could ever run it. Two to the 90: a concern. Two to the 80: someone with a state-sized budget could break a single high-value key. Two to the 70: now we have a real emergency.</p>
+    <p class="say">The rumoured number is around two to the 85. One outside estimate puts that at the entire Bitcoin network's computing power, pointed at one key, for months to a year.</p>
+    <p class="say">So think about who that attacker is. A government, going after one key that is worth it: a root certificate, a firmware signing key, a recorded session from an embassy. That fits everything the NSA said and did. It also tells you who it is not. It is not a criminal going after your login page.</p>
+    <p class="caveat">Every number on this slide below the first step is unconfirmed. The 2^85 figure is a hypothesis. The compute estimate stacks an assumption on top of it; other people doing the same sum got wildly different answers. The honest summary: we do not know which step we are on, and that is the single most important missing fact.</p>
+    <ul><li>Menezes, in full: "Computing logarithms in P-256 would require roughly 2^85 operations, which is feasible, but barely so (and so is not an immediate and widespread threat). On the other hand, computing logarithms in P-384 would require roughly 2^128 operations, which is infeasible." "Computing logarithms" is the math problem you must solve to recover a private key from a public one.</li>
+    <li>Weaver's original wording: "2^110 would be a break (it is supposed to take 2^128). 2^90 a concern. 2^80 is steal satoshi's stash. 2^70 is we are fuuuucked. Even if there is a 'break' we have no clue which category it might be."</li>
+    <li>Kobeissi: "There's an enormous difference between 10, 20 and 30 bits, and this sort of thing can really determine timelines."</li>
+    <li>For comparison, the first SHA-1 collision in 2017 cost about 2^63 operations.</li>
+    <li>D. J. Bernstein pointed out that anyone holding a real break of a curve could prove it publicly without revealing the method, by solving a published challenge. Nobody has.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-balance" data-section="4 · The takes" data-title="The best one-line summary">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The best one-line summary</h2>
+    <div class="body col" style="gap:40px">
+      <x-tweet id="2128769567778312276" class="stamped in" style="--d:.3s;max-width:1120px;font-size:28px">
+        <p>As of right now, everything points to 128-bit security elliptic curves being partially weakened without being broken outright.</p>
+        <p>There is absolutely no reason to think that these curves are practically broken today.</p>
+        <p>However, all signs point to a significant reduction in the security margin such that migration within the next two to three years is necessary.</p>
+        <p><mark class="pk">Calling them broken today is irresponsible.</mark> <mark>Delaying a migration beyond two-three years is equally irresponsible.</mark></p>
+        <span class="stamp ok abs" data-step="1">valid</span>
+      </x-tweet>
+      <p data-step="2" class="lead">For your migration, the unit is <span class="y">years</span>. Not days.</p>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/kaepora/status/2128769567778312276">Kobeissi on X, Dec 4</a> · <a href="https://x.com/C_C_Krebs/status/2128939252725461323">Chris Krebs: “Keep Calm and Migrate On. Just faster.”</a> · <a href="https://soatok.blog/2026/12/02/rumors-will-metastasize/">Soatok: “Rumors will metastasize”</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: the long version, with dates</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">If you want one line to send your boss, this is it. From Nadim Kobeissi, who spent the first two days of the week as the loudest skeptic and then updated in public as evidence came in, which is to his credit.</p>
+    <p class="say">"Calling them broken today is irresponsible. Delaying a migration beyond two to three years is equally irresponsible."</p>
+    <p class="say">Both halves. Not broken today. Do not sit on it for five years either. And look at the unit he picked. Years.</p>
+    <p class="say">That lines up with what the people who have seen the findings actually did. The labs moved their own deadline to the first half of 2027. Cloudflare moved from 2029 to 2027.</p>
+    <p class="say">The one fast mover is Chrome. Its date is March 15, and because certificates last ninety days, certificate authorities have to switch within about ten days. That is as fast as the web's plumbing can move without breaking sites. It is still a scheduled change with notice, done by a handful of companies. It is not something you patch tonight.</p>
+    <ul><li>Full post: "As of right now, everything points to 128-bit security elliptic curves being partially weakened without being broken outright. There is absolutely no reason to think that these curves are practically broken today. However, all signs point to a significant reduction in the security margin such that migration within the next two to three years is necessary."</li>
+    <li>The "two to three years" is his estimate, not an official number. His firm's write-up turns it into dates: aim for December 2028, finish by December 2029, for systems that depend on these curves alone. It adds: "The NSA sets no such deadline in its advisory."</li>
+    <li>What "depend on these curves alone" means for a web app: the TLS key exchange before you switch on the hybrid, and later your certificates and token-signing keys. The first is today's ten-minute change. The others arrive through your vendors.</li>
+    <li>Valsorda on Chrome: "Chrome's actual deadline is not in three months. It's in 10 days. … This is as fast as anything can move without breaking millions of websites."</li>
+    <li>Chris Krebs, first director of CISA: "A weakness in cryptography doesn't necessarily translate into a practical attack against deployed systems. … Keep Calm and Migrate On. Just faster."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-rush" data-section="4 · The takes" data-title="The point that got buried">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The point that got buried</h2>
+    <div class="body" style="gap:44px;align-items:flex-start;padding-top:34px">
+      <x-tweet id="2128331748945887261" class="sm stamped in" style="--d:.3s;flex:1.25">
+        <p>Someone needs to be arguing to whoever is coordinating the embargo that secrecy needs to be balanced against the risk of <mark>unnecessarily rushed, botched upgrades</mark>. Practitioners need to at least know what’s vulnerable or the current best cost of attacks to prioritize. <span class="cut">[…]</span></p>
+        <span class="stamp info sm abs" data-step="2">good point</span>
+      </x-tweet>
+      <div style="display:grid;gap:30px;flex:1">
+        <figure class="paper xs r" data-step="1">
+          <blockquote>“…panic is an expensive way to do major IT upgrades.”</blockquote>
+          <figcaption>Chris Soghoian, Dec 4</figcaption>
+        </figure>
+        <x-tweet id="2128535424557797828" class="xs" data-step="1" stats="none">
+          <p>The cynic in me says that the NSA absolutely loves it when civilians have botched upgrades.</p>
+        </x-tweet>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/DefuseSec/status/2128331748945887261">Hornby on X</a> · <a href="https://soghoian.net/blog/silence-at-nist-panic-on-x/">Soghoian: “Silence at NIST, panic on X”</a> · <a href="https://x.com/cperciva/status/2128535424557797828">Percival on X</a> · <a href="https://x.com/grittygrease/status/2128913521010508002">Nick Sullivan: “big mistakes are likely to happen when you rush”</a> · <a href="https://x.com/rmhrisk/status/2128746381246697532">Ryan Hurst: module counts</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is a point several good people made and almost no headline carried. Rushing is a risk too.</p>
+    <p class="say">Taylor Hornby: secrecy has to be balanced against the risk of unnecessarily rushed, botched upgrades. Engineers need to know at least what is vulnerable, or what an attack costs, in order to prioritize.</p>
+    <p class="say">Chris Soghoian: panic is an expensive way to do major IT upgrades. He compared it to Y2K, but fast, and without the years of planning and testing.</p>
+    <p class="say">And Colin Percival, with the driest line of the week: the cynic in me says the NSA absolutely loves it when civilians have botched upgrades.</p>
+    <p class="say">Good point, and under-covered. A crypto migration done in a hurry is where you get the downgrade bug, the hard-coded key, the vendor who "rolled their own". We will come back to this in the next section with two tombstones.</p>
+    <ul><li>Nick Sullivan, who co-chairs the internet's crypto research group: "big mistakes are likely to happen when you rush."</li>
+    <li>Ryan Hurst on why "immediately" is physically impossible in regulated shops: of 854 validated crypto modules, 14 cover the new signature algorithm and only 6 of those are hardware security modules.</li>
+    <li>Marcus Hutchins: "completely transitioning to post-quantum cryptography is genuinely impossible right now. So many devices have no PQC support. Smart cards, firewalls, satellites, TPMs, Yubikeys, Wi-Fi routers…"</li>
+    <li>Brian Smith on the "just switch to P-384" stopgap: "many P-384 implementations are not very good, in various ways."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="take-scope" data-section="4 · The takes" data-title="'It is only for the NSA crowd'">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>“It's only for the NSA crowd”</h2>
+    <div class="body" style="gap:50px">
+      <div style="flex:1;display:grid;gap:22px">
+        <p class="lead in" style="--d:.3s;font-size:34px">The <span class="m">advisory</span> is addressed to national security systems.</p>
+        <span class="stamp ok sm" data-step="1" style="justify-self:start">valid</span>
+        <p class="lead" data-step="2" style="font-size:34px;margin-top:26px">The <span class="o">direction</span> applies to everyone: the industry statement says “organizations”, and NIST says “the private and public sectors”.</p>
+        <span class="stamp sm" data-step="3" style="justify-self:start">…with a catch</span>
+      </div>
+      <x-tweet id="2129275422411997508" class="xs r" data-step="4" style="flex:none;width:620px;font-size:22px">
+        <p><span class="cut">[…]</span> <mark>Who needs to worry? Not the average user.</mark> The core internet infrastructure providers are already moving fast (see Chrome), and high-value targets are too (Govt agencies, the labs, banks, etc). Everyone else should revisit their plans and take this seriously, <mark>alongside everything else on their plate.</mark> <span class="cut">[…]</span></p>
+      </x-tweet>
+    </div>
+    <p class="src">Sources: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA advisory</a> · <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement</a> · <a href="https://x.com/NSACyber/status/2128214519084163363">@NSACyber</a> · <a href="https://x.com/C_C_Krebs/status/2129275422411997508">Krebs on X</a> · <a href="https://soghoian.net/blog/silence-at-nist-panic-on-x/">Soghoian</a> · <a href="https://x.com/secparam/status/2128520764756218116">Ian Miers</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Next take, and it is one I made myself: this advisory is for national security systems, not for normal companies.</p>
+    <p class="say">On the document, that is valid. The NSA advisory says who it is for: national security systems, the defense department, defense contractors. The six actions talk about standing up your own certificate authorities and re-signing firmware. That is not written for a twelve-person SaaS company.</p>
+    <p class="say">But there is a catch, and it would be dishonest to skip it. The industry statement says "organizations", not "national security systems". NIST, which does speak to everyone, said the private and public sectors should "aggressively accelerate". The NSA's own account posted "all partners and vendors should implement PQC mitigations now". And after the labs spoke on Saturday, the message is clearly aimed at everybody.</p>
+    <p class="say">So the right reading is: the deadlines and the heavy actions are for the NSA's world. The direction is for all of us. What differs is how much work it is and how fast you need to go. For most of you: not much, and not very.</p>
+    <p class="say">Chris Krebs, who ran CISA, put it well. Who needs to worry? Not the average user. Everyone else should revisit their plans and take this seriously, alongside everything else on their plate. That last clause is the whole next section.</p>
+    <ul><li>Chris Soghoian's institutional point is worth repeating: guidance for everyone else should come from NIST or CISA with a civilian timeline. Last week the only detailed document was the NSA's, so everyone applied it to themselves by default.</li>
+    <li>NIST's statement asks for "urgency and care" and to prioritize "high-risk and critical applications and systems".</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="jokes" data-section="4 · The takes" data-title="The jokes were right">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The jokes were right</h2>
+    <div class="body" style="padding-bottom:58px">
+      <div class="hookgrid" style="gap:34px 50px">
+        <x-tweet id="2128566343259828613" class="xs pop" style="--d:.4s;rotate:-1.6deg;font-size:21px" stats="likes,views"></x-tweet>
+        <x-tweet id="2128545423543710093" class="xs pop" style="--d:.9s;rotate:1.4deg;font-size:21px" stats="likes,views"></x-tweet>
+        <x-tweet handle="IceSolst" class="xs pop" style="--d:1.4s;rotate:1deg;font-size:21px" stats="none">
+          <p>New pentest free finding: “lack of post-quantum cryptography” on every https webapp</p>
+        </x-tweet>
+        <x-tweet id="2128648996571033903" class="xs pop" style="--d:1.9s;rotate:-1.2deg;font-size:21px" stats="likes,views">
+          <p>when my developers have public s3 buckets to remediate and they’re asking what we’re doing about quantum-resistant encryption</p>
+        </x-tweet>
+      </div>
+      <p class="note-y" data-step="1" style="font-size:31px">Every one of these is the same point: the basics come first.</p>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/10x_er/status/2128566343259828613">@10x_er</a> · <a href="https://x.com/IceSolst/status/2128545423543710093">@IceSolst</a> · <a href="https://x.com/rekdt/status/2128648996571033903">@rekdt</a> · <a href="https://x.com/dinodaizovi/status/2129200932873256976">Dino Dai Zovi</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">And honestly, the people who got last week most right were the ones making jokes.</p>
+    <p class="say">Half my company still has not rotated the API key someone pasted in Slack in 2023, and now we are supposed to be post-quantum by Friday. Forty-four thousand likes, because everyone recognised their own company.</p>
+    <p class="say">A hundred-and-seven-year-old head of IT at a mid-sized bank, with a budget of three hundred dollars and half an intern: so you are saying we need to migrate off Windows XP now?</p>
+    <p class="say">And my own, which I am waiting to see in a real report: new free pentest finding, "lack of post-quantum cryptography", on every HTTPS web app. If you get that as a medium or a high in 2027, send them this video.</p>
+    <p class="say">These are funny because they are all the same true statement. For almost every organization, the cryptography is the strongest part of the system. The attacker is not going to spend a government's compute budget on your key exchange when your S3 bucket is public.</p>
+    <ul><li>Dino Dai Zovi, same point without the joke: "Unless it's in a 100% vulnerability free, offline, and air-gapped HSM, your private key protection is weaker than the cryptography. I promise you."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="meme" data-section="4 · The takes" data-title="The week in one picture">
+  <div class="stage">
+    <p class="kicker">4 · The takes</p>
+    <h2>The week in one picture</h2>
+    <div class="body" style="gap:64px;padding-bottom:20px">
+      <x-tweet id="2128640172048716185" class="sm flat in" style="--d:.3s;width:700px;flex:none">
+        <p>proud to announce i migrated to PQC</p>
+        <x-media asset="meme-vault.jpg" alt="A meme. Caption: Everyone panicking about ECC / RSA right now. A man carefully padlocks a huge vault door that stands alone in a field, labelled Post-Quantum Migration. Worn footpaths lead around both sides of the door, labelled Phishing and Leaked API Keys."></x-media>
+      </x-tweet>
+      <div style="flex:1;display:grid;gap:30px">
+        <p class="lead" data-step="1">The door is your cryptography.</p>
+        <p class="lead" data-step="2">The footpaths are how people actually get in.</p>
+        <p class="lead y" data-step="3">Lock the door. But look at the grass first.</p>
+      </div>
+    </div>
+    <p class="src">Source: <a href="https://x.com/0x4D31/status/2128640172048716185">@0x4D31 on X</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">And one picture summed up the whole week better than any thread.</p>
+    <p class="say">A vault door standing alone in a field, labelled "Post-Quantum Migration". A man is carefully padlocking it. And on both sides there are footpaths worn into the grass, labelled "Phishing" and "Leaked API Keys".</p>
+    <p class="say">The door is your cryptography. It is a very good door. The footpaths are how people actually get in. Nobody has gone through the door in years. They walk around it.</p>
+    <p class="say">This is not an argument against a better door. We are going to fit one later in this video, and it takes ten minutes. It is an argument about where to look first. Hold on to this picture. The next part puts numbers on those footpaths.</p>
+  </aside>
+</section>
+
+

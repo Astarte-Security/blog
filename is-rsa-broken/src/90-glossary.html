@@ -1,0 +1,60 @@
+<div class="overlay" id="ov-gloss" role="dialog" aria-modal="true" aria-label="Glossary">
+  <button type="button" class="close" data-close>Close <kbd>Esc</kbd></button>
+  <h3>Glossary</h3>
+  <p class="hint">Plain-English definitions. Terms with a dotted underline on the slides show these on hover.</p>
+  <dl class="gloss">
+    <div id="g-encryption"><dt>Encryption</dt><dd>Scrambling data so that only someone with the right key can read it.</dd></div>
+    <div id="g-symmetric"><dt>Symmetric crypto</dt><dd>One shared key both encrypts and decrypts. Fast. AES and ChaCha20 are symmetric. Not part of this week's scare.</dd></div>
+    <div id="g-public-key"><dt>Public-key crypto</dt><dd>Two keys: a public one you hand out and a private one you keep. Used to set up connections and to sign. RSA and elliptic curves are public-key. This is the part under discussion.</dd></div>
+    <div id="g-kex"><dt>Key exchange</dt><dd>How two computers agree on a secret key over the open internet without ever sending the key itself. Also called key agreement or key establishment.</dd></div>
+    <div id="g-signature"><dt>Digital signature</dt><dd>A mathematical stamp that proves who made something and that nobody changed it. Used in certificates, software updates, firmware and login tokens.</dd></div>
+    <div id="g-rsa"><dt>RSA</dt><dd>A public-key algorithm from 1977. It is safe as long as nobody can split a huge number back into the two primes that made it. Typical size today: 2048 bits.</dd></div>
+    <div id="g-ecc"><dt>ECC (elliptic-curve crypto)</dt><dd>Public-key crypto built on elliptic-curve math. Smaller and faster than RSA. Names you will see: ECDH and X25519 for key exchange, ECDSA and Ed25519 for signatures, P-256 and P-384 for the curves.</dd></div>
+    <div id="g-tls"><dt>TLS</dt><dd>The protocol behind the padlock in HTTPS. TLS 1.3 (2018) is current. TLS 1.2 is still fine. TLS 1.0 and 1.1 are obsolete.</dd></div>
+    <div id="g-cipher-suite"><dt>Cipher suite</dt><dd>The set of algorithms one TLS connection uses: one for key exchange, one for signatures, one for encrypting the data. The server and the browser pick the best one they both support.</dd></div>
+    <div id="g-certificate"><dt>Certificate</dt><dd>A signed file that says "this public key belongs to example.com". Issued by a certificate authority (CA) that browsers trust.</dd></div>
+    <div id="g-quantum"><dt>Quantum computer</dt><dd>A machine that computes with qubits. Today's machines are small and make many errors. A large, reliable one could run Shor's algorithm and break RSA and ECC.</dd></div>
+    <div id="g-crqc"><dt>CRQC</dt><dd>"Cryptographically relevant quantum computer": one big and stable enough to break real RSA or ECC keys. None is publicly known to exist.</dd></div>
+    <div id="g-shor"><dt>Shor's algorithm</dt><dd>A 1994 quantum algorithm that factors large numbers quickly. It is the reason a big quantum computer would break RSA and ECC.</dd></div>
+    <div id="g-grover"><dt>Grover's algorithm</dt><dd>A quantum algorithm that speeds up brute-force key search, but only by a square root. It is why AES-256 is still considered safe.</dd></div>
+    <div id="g-pqc"><dt>PQC (post-quantum crypto)</dt><dd>New public-key algorithms that run on ordinary computers and are designed to resist both normal and quantum attacks. "Quantum-resistant" means the same thing.</dd></div>
+    <div id="g-ml-kem"><dt>ML-KEM</dt><dd>The NIST-standard post-quantum key exchange (FIPS 203, August 2024). Formerly called Kyber. Comes in sizes 512, 768 and 1024.</dd></div>
+    <div id="g-ml-dsa"><dt>ML-DSA</dt><dd>The NIST-standard post-quantum signature (FIPS 204, August 2024). Formerly called Dilithium. Keys and signatures are much larger than ECDSA's.</dd></div>
+    <div id="g-slh-dsa"><dt>SLH-DSA</dt><dd>A second NIST post-quantum signature (FIPS 205), built only from hash functions. Formerly SPHINCS+. Very conservative, with large signatures.</dd></div>
+    <div id="g-lms"><dt>LMS / XMSS</dt><dd>Hash-based signature schemes for signing firmware and software. Old, simple and well trusted, but each key can only sign a limited number of times.</dd></div>
+    <div id="g-hybrid"><dt>Hybrid key exchange</dt><dd>Running a classic key exchange (X25519) and a post-quantum one (ML-KEM) together, and mixing both results. An attacker has to break both. In configs: X25519MLKEM768.</dd></div>
+    <div id="g-lattice"><dt>Lattice</dt><dd>The kind of math problem behind ML-KEM and ML-DSA: finding short vectors in a huge grid of points. Believed hard for normal and quantum computers.</dd></div>
+    <div id="g-hndl"><dt>Harvest now, decrypt later</dt><dd>Recording encrypted traffic today in the hope of decrypting it years from now, once the key exchange can be broken. Only matters for data with a long shelf life.</dd></div>
+    <div id="g-forward-secrecy"><dt>Forward secrecy</dt><dd>Each connection uses a fresh, throwaway key. Stealing the server's long-term key later does not reveal old traffic. Standard in TLS 1.3.</dd></div>
+    <div id="g-cryptanalysis"><dt>Cryptanalysis</dt><dd>The study of attacking cryptographic algorithms. A result can be anything from "slightly faster than brute force, on paper" to "works on a laptop".</dd></div>
+    <div id="g-broken"><dt>"Broken" (cryptographer's sense)</dt><dd>Any attack that does better than the design promised, even if it would still take longer than the age of the universe. It does not mean real systems can be attacked.</dd></div>
+    <div id="g-nss"><dt>NSS (National Security Systems)</dt><dd>US government systems that handle classified or military information. The NSA sets the crypto rules for these and for the vendors that sell into them.</dd></div>
+    <div id="g-cnsa"><dt>CNSA 2.0</dt><dd>The NSA's list of approved algorithms for National Security Systems, published in 2022. It names ML-KEM-1024, ML-DSA-87, LMS/XMSS, AES-256 and SHA-384/512, with deadlines out to the 2030s.</dd></div>
+    <div id="g-nist"><dt>NIST</dt><dd>The US standards agency. It ran the public competition that picked the post-quantum algorithms and publishes them as FIPS standards.</dd></div>
+    <div id="g-cisa"><dt>CISA</dt><dd>The US civilian cybersecurity agency. It advises the rest of government, critical infrastructure and private companies.</dd></div>
+    <div id="g-threat-model"><dt>Threat model</dt><dd>An honest answer to three questions: who would attack you, what do they want, and how much are they willing to spend to get it.</dd></div>
+    <div id="g-p256"><dt>256-bit curves (P-256, X25519, Ed25519)</dt><dd>The most widely used elliptic curves on the internet. They were designed so that breaking one takes about 2^128 steps. Last week's leading theory is that the real number is lower.</dd></div>
+    <div id="g-bits"><dt>Bits of security (2^128)</dt><dd>A way to say how much work an attack takes. Each extra bit doubles the work. 2^128 is far out of reach. Around 2^80 is where the best-funded attackers can start to finish the job.</dd></div>
+    <div id="g-ca"><dt>Certificate authority (CA)</dt><dd>An organization that browsers trust to vouch for websites. A root CA signs intermediate CAs, and an intermediate CA signs your certificate.</dd></div>
+    <div id="g-policy"><dt>TLS security policy</dt><dd>A named bundle of TLS settings on a cloud load balancer: which TLS versions, cipher suites and key exchange groups it accepts.</dd></div>
+    <div id="g-mitm"><dt>Network position (man in the middle)</dt><dd>Being able to see or change the traffic between you and a server: the same Wi-Fi, a hacked router, an internet provider. Most attacks on TLS need this first.</dd></div>
+    <div id="g-qubit"><dt>Qubit</dt><dd>The basic unit of a quantum computer. Today's best machines have a few hundred noisy ones. Estimates for breaking RSA-2048 start at about a hundred thousand.</dd></div>
+    <div id="g-mtc"><dt>Merkle Tree Certificates</dt><dd>A new certificate format, expected during 2027, that makes post-quantum signatures small enough for the web. It should reach you through automatic renewal.</dd></div>
+    <div id="g-iac"><dt>Infrastructure as code</dt><dd>Creating cloud resources from templates (CloudFormation, CDK, Terraform) and not by clicking in a console. Defaults can differ between the two.</dd></div>
+    <div id="g-ecdhe"><dt>ECDHE</dt><dd>The usual key exchange in TLS today: elliptic-curve Diffie-Hellman with a fresh throwaway key for every connection. If a cipher suite name starts with ECDHE, it has forward secrecy.</dd></div>
+    <div id="g-gcm"><dt>AES-GCM, CBC, 3DES, RC4</dt><dd>Ways of encrypting the data once the key is agreed. AES-GCM and ChaCha20-Poly1305 are the modern ones. CBC suites, 3DES and RC4 are older designs with known weaknesses; switch them off.</dd></div>
+    <div id="g-rot"><dt>Root of trust</dt><dd>The key at the very top of a chain, the one everything else is checked against. A root certificate, or the key a device uses to check its own firmware. Hard to change once shipped.</dd></div>
+    <div id="g-pki"><dt>PKI</dt><dd>Public key infrastructure: the whole system of certificate authorities, certificates and the rules for issuing and revoking them.</dd></div>
+    <div id="g-qday"><dt>Q-day</dt><dd>Nickname for the day a quantum computer can break the public-key crypto in use today. Nobody knows when, or if, it arrives.</dd></div>
+    <div id="g-fips"><dt>FIPS</dt><dd>US federal standards for cryptography. "FIPS 203" is the ML-KEM standard. A "FIPS" policy or module is one validated for US government use.</dd></div>
+    <div id="g-log4shell"><dt>Log4Shell</dt><dd>A 2021 bug in a very common Java logging library. One crafted request ran the attacker's code on the server. The standard example of a true drop-everything vulnerability.</dd></div>
+    <div id="g-beast"><dt>BEAST</dt><dd>A 2011 attack on TLS 1.0. It needs the attacker to sit on the victim's network and run code in their browser. No breach on record is tied to it.</dd></div>
+    <div id="g-sla"><dt>SLA (remediation deadline)</dt><dd>How fast your organization promises to fix a finding, usually by severity. For example: exploited bugs in days, critical patches within a month.</dd></div>
+    <div id="g-kev"><dt>KEV</dt><dd>CISA's Known Exploited Vulnerabilities catalog: bugs that attackers are confirmed to be using right now. The closest thing to a real "patch this week" list.</dd></div>
+    <div id="g-crypto-agility"><dt>Crypto agility</dt><dd>Building systems so that an algorithm can be swapped by changing configuration, without redesigning the product.</dd></div>
+    <div id="g-hsm"><dt>HSM</dt><dd>Hardware security module: a tamper-resistant box that holds private keys and does the signing. Often the slowest part of any crypto migration.</dd></div>
+    <div id="g-noise"><dt>Noise</dt><dd>A toolkit of well-studied recipes for setting up an encrypted connection. WireGuard and WhatsApp are built on it. Its standard recipes all use elliptic-curve key exchange.</dd></div>
+    <div id="g-firmware"><dt>Firmware</dt><dd>The software built into a device, such as a router, a car or a pacemaker. The device only installs an update if it is signed with a key the device already trusts.</dd></div>
+    <div id="g-alb"><dt>Load balancer / CDN edge</dt><dd>The front door of most cloud apps (AWS ALB, CloudFront, Cloudflare). It usually handles TLS for you, so most crypto settings live there and not in your code.</dd></div>
+  </dl>
+</div>

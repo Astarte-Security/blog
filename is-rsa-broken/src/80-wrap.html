@@ -1,0 +1,89 @@
+<!-- ===================== 8 · WRAP-UP ===================== -->
+<section class="slide" id="wrap" data-section="8 · Wrap-up" data-title="So: is RSA broken? Should I panic?">
+  <div class="stage">
+    <p class="kicker">8 · Wrap-up</p>
+    <h2>So. Is RSA broken? Should I panic?</h2>
+    <div class="body">
+      <div class="six">
+        <div class="in" style="--d:.3s"><b>1</b><h3>No sign RSA is broken</h3><p>Best guess: it is about 256-bit curves. Everyone who has seen it says: not immediate.</p></div>
+        <div data-step="1"><b>2</b><h3>It depends who you are</h3><p>The NSA's threat model is not a B2B SaaS threat model.</p></div>
+        <div data-step="2"><b>3</b><h3>Most of the fix is a setting</h3><p>For key exchange, at the edge. The slow half is mostly your vendors' job.</p></div>
+        <div data-step="3"><b>4</b><h3>The warning is for slow movers</h3><p>Hardware, firmware, governments. Changes that take a decade.</p></div>
+        <div data-step="4"><b>5</b><h3>Mind the incentives</h3><p>Scary and vague is good for business. Wait for details.</p></div>
+        <div class="hl" data-step="5"><b>6</b><h3 class="y">Do not panic. Plan.</h3><p>Security is risk management.</p></div>
+      </div>
+    </div>
+    <p class="src">Sources: <a href="https://x.com/IceSolst/status/2128484878312198170">my thread, Dec 3</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement</a> · <a href="https://x.com/C_C_Krebs/status/2128939252725461323">Chris Krebs</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Let us put it together. On December 3 I posted five quick answers to "is RSA broken, should I panic". Here they are again, corrected with what we learned since.</p>
+    <p class="say">One. No sign RSA is broken. Something real was found, two labs and two governments confirm it, and every one of them says it is not an immediate threat. My first version said most crypto weaknesses are theoretical, like needing a quantum computer. As a base rate that is right. For this one, the best public guess is a weakness that ordinary computers can use, against 256-bit elliptic curves, not RSA. That is still a guess, and there is still no evidence it is cheap.</p>
+    <p class="say">Two. It depends who you are. The NSA plans against other intelligence agencies with thirty-year secrets. You probably do not.</p>
+    <p class="say">Three. Most of the fix is a setting at the edge. That holds for key exchange. For certificates, firmware and hardware it is a real multi-year project, and for most of us the vendors carry it.</p>
+    <p class="say">Four. The warning is aimed at organizations that take a decade to change anything. Which is why it sounds urgent when the unit is years.</p>
+    <p class="say">Five. Mind the incentives. Some people gained from the noise. That does not make the finding fake. It means scary and vague deserves a discount until details arrive.</p>
+    <p class="say">And six, the one I would keep. Do not panic. Plan. Security is risk management.</p>
+    <ul><li>Chris Krebs, first director of CISA: "Keep Calm and Migrate On. Just faster."</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="checklist" data-section="8 · Wrap-up" data-title="Your Monday list">
+  <div class="stage">
+    <p class="kicker">8 · Wrap-up</p>
+    <h2>Your Monday list</h2>
+    <div class="body" style="gap:80px;align-items:flex-start;padding-top:24px">
+      <ul class="todo" style="flex:1;font-size:31px;gap:20px">
+        <li class="on in" style="--d:.3s">Find where your TLS ends<small>load balancer: list the policies · CDN: already hybrid</small></li>
+        <li data-step="1">Check logs. Switch to the hybrid policy.<small>old name = your rollback · new name goes in your templates</small></li>
+        <li data-step="2">Run the one-line test<small>look for “Negotiated TLS1.3 group”</small></li>
+        <li data-step="3">Check your certificate chain for a P-256 CA<small>before 15 March 2027</small></li>
+      </ul>
+      <ul class="todo" style="flex:1;font-size:31px;gap:20px">
+        <li data-step="4">Add four lines to next year's roadmap<small>runtimes, inventory, internal hops, certificates</small></li>
+        <li data-step="5">Delete the “quantum-safe” sales emails</li>
+        <li data-step="6" class="y">Go back to MFA, patching and phishing<small style="color:var(--yellow)">that is where your breaches come from</small></li>
+      </ul>
+    </div>
+    <p class="src">Sources: <a href="https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html">AWS: ALB security policies</a> · <a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Chrome: P-256 CA date</a> · <a href="https://www.verizon.com/business/resources/T1f2/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">If you want it as a list for Monday morning.</p>
+    <p class="say">Find where your TLS ends and what it allows. If that is a CDN, the hybrid is already on. If it is a load balancer, list the policies. Check the logs for old clients, note the old policy name, switch to the hybrid policy, and write its name into your templates. Run the one-line test. Check your certificate chain for a P-256 CA before March 15.</p>
+    <p class="say">Add four lines to next year's roadmap: runtime upgrades, a one-page inventory, the internal hops, and keeping certificate renewal automatic.</p>
+    <p class="say">Delete the quantum-safe sales emails.</p>
+    <p class="say">And then the most important item on the list. Go back to MFA, patching and phishing. Thirty-one percent of breaches started with an unpatched bug last year. Breaking RSA does not appear in the data at all.</p>
+    <ul><li>Not on AWS? Same list, different names: find where TLS ends, check that the hybrid group is offered, raise the minimum to TLS 1.2.</li>
+    <li>If you ship hardware, sign firmware, or sell to US national security: your list is longer and you should start on signing now. See the "which bucket" slide.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="watch" data-section="8 · Wrap-up" data-title="What would change this advice">
+  <div class="stage">
+    <p class="kicker">8 · Wrap-up</p>
+    <h2>What would change this advice</h2>
+    <div class="body" style="gap:70px;padding-bottom:56px">
+      <svg class="dg" viewBox="0 0 220 220" width="220" height="220" aria-hidden="true" style="flex:none"><g class="ck"><use href="#i-eye" x="10" y="10" width="200" height="200" class="in floaty" style="--d:.3s;--sw:2.6"/></g></svg>
+      <ul class="chalk" style="font-size:36px;gap:24px;max-width:960px">
+        <li class="in" style="--d:.4s">The labs publish the method, and what it costs to run</li>
+        <li data-step="1">NIST's new, “more aggressive” timeline</li>
+        <li data-step="2">Chrome moves its 15 March date earlier</li>
+        <li data-step="3">Someone cracks a public challenge key</li>
+      </ul>
+      <p class="note-y" data-step="4">None of these has happened. If one does, run the three questions again.</p>
+    </div>
+    <p class="src">Sources: <a href="https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security">NIST statement, Dec 3</a> · <a href="https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o">CCADB notice</a> · <a href="https://www.whitehouse.gov/wp-content/uploads/2026/12/Encryption-Statement.pdf">Joint statement</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">I have told you not to panic. So it is fair to ask: what would make me change that?</p>
+    <p class="say">Four things I am watching.</p>
+    <p class="say">One. The labs publish the method and its cost. That turns the question marks into ticks or crosses. If the answer is "a few thousand dollars per key", this becomes a very different video.</p>
+    <p class="say">And one honest caveat about the history I just showed you. The gap between a paper and a working attack used to be years, because improving an attack took scarce human experts. This finding came out of an AI system. If that speeds up the improving as well as the finding, the gap could be shorter this time. Nobody knows yet. It is the best reason to keep this list somewhere you will see it.</p>
+    <p class="say">Two. NIST has said it will soon release a revised, more aggressive timeline. That will be the first official change to any date.</p>
+    <p class="say">Three. Chrome said it may move its March 15 date earlier. If it does, that tells you something about how worried the people with details are.</p>
+    <p class="say">Four. A public demonstration. Someone cracking a published challenge key, or moving very old Bitcoin whose keys nobody should have.</p>
+    <p class="say">As of today, none of these has happened. If one does, do not ask your feed. Run the three questions: does it work without intercepting traffic, is it cheap, does it pay out directly.</p>
+    <ul><li>NIST, Dec 3: it "will soon release a revised and more aggressive deprecation timeline".</li>
+    <li>The Bitcoin point comes from several cryptographers: early Bitcoin addresses expose 256-bit curve public keys with large balances behind them. It is a public, very well-funded bug bounty. A government would not burn a capability that way, so silence there is weak evidence, not proof.</li></ul>
+  </aside>
+</section>
+

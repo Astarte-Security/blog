@@ -1,0 +1,44 @@
+<section class="slide" id="flow" data-section="6 · What do I do?" data-title="Which bucket are you in?">
+  <div class="stage">
+    <p class="kicker">6 · What do I do?</p>
+    <h2>Which bucket are you in?</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 580" width="1400" height="580" role="img" aria-label="Flowchart. If you sell to US defense or intelligence, follow CNSA 2.0. If you ship hardware or sign long-lived firmware, start on signing now. If a copy of today's traffic would still hurt someone when read in 2040, turn on hybrid key exchange everywhere. Otherwise, change one TLS setting and plan the rest.">
+        <g class="ck">
+          <rect class="ln draw" x="40" y="14" width="600" height="96" rx="14" style="--d:.3s"/>
+          <path class="ln draw s-p" d="M640 62 H740" data-arrow data-step="1"/>
+          <rect class="ln draw s-p" x="760" y="14" width="600" height="96" rx="14" data-step="1"/>
+          <path class="ln draw s-d" d="M340 110 V152" data-arrow data-step="2"/>
+          <rect class="ln draw" x="40" y="160" width="600" height="96" rx="14" data-step="2"/>
+          <path class="ln draw s-o" d="M640 208 H740" data-arrow data-step="3"/>
+          <rect class="ln draw s-o" x="760" y="160" width="600" height="96" rx="14" data-step="3"/>
+          <path class="ln draw s-d" d="M340 256 V298" data-arrow data-step="4"/>
+          <rect class="ln draw" x="40" y="306" width="600" height="96" rx="14" data-step="4"/>
+          <path class="ln draw s-y" d="M640 354 H740" data-arrow data-step="5"/>
+          <rect class="ln draw s-y" x="760" y="306" width="600" height="96" rx="14" data-step="5"/>
+          <path class="ln draw s-d" d="M340 402 V444" data-arrow data-step="6"/>
+          <rect class="ln draw s-m thick" x="40" y="452" width="1320" height="110" rx="16" data-step="6"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.5s"><text x="340" y="56" class="mid">Do you sell to US defense</text><text x="340" y="90" class="mid">or intelligence customers?</text></g>
+          <g data-step="1"><text x="690" y="50" class="mid lbl-s f-p">yes</text><text x="1060" y="56" class="mid f-p">The advisory is addressed to you.</text><text x="1060" y="90" class="mid lbl-s">Follow CNSA 2.0 and its dates.</text></g>
+          <g data-step="2"><text x="362" y="140" class="lbl-s f-d">no</text><text x="340" y="202" class="mid">Do you ship hardware, or sign</text><text x="340" y="236" class="mid">firmware that lives 10+ years?</text></g>
+          <g data-step="3"><text x="690" y="196" class="mid lbl-s f-o">yes</text><text x="1060" y="202" class="mid f-o">Start on signing now.</text><text x="1060" y="236" class="mid lbl-s">It is the slow part, and you cannot patch it later.</text></g>
+          <g data-step="4"><text x="362" y="286" class="lbl-s f-d">no</text><text x="340" y="348" class="mid">Would today's traffic still hurt</text><text x="340" y="382" class="mid">someone if it was read in 2040?</text></g>
+          <g data-step="5"><text x="690" y="342" class="mid lbl-s f-y">yes</text><text x="1060" y="348" class="mid f-y">Hybrid key exchange everywhere.</text><text x="1060" y="382" class="mid lbl-s">Inventory where your crypto lives. This year.</text></g>
+          <g data-step="6"><text x="362" y="432" class="lbl-s f-d">no</text><text x="700" y="500" class="mid lbl-l f-m">Everyone else: change one TLS setting. Plan the rest.</text><text x="700" y="538" class="mid lbl-s">Then go back to MFA, patching and phishing, where your real risk is.</text></g>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="say">Here is the whole decision on one board. Three questions.</p>
+    <p class="say">One. Do you sell to US defense or intelligence customers? Then the advisory is addressed to you, and you already have a compliance team reading it.</p>
+    <p class="say">Two. Do you ship hardware, or sign firmware for devices that will be in the field for ten years or more? Then start on signing now. A device that can only verify RSA signatures cannot be fixed with a config change later.</p>
+    <p class="say">Three. Here is the test: if someone recorded your traffic today and could read it in 2040, would it still hurt anyone? For invoices, support tickets and dashboards, no. For health records, legal files, government data or a trade secret with a twenty-year life, yes. If yes, record-now-decrypt-later is a real scenario for you. Turn on hybrid key exchange everywhere, including the internal hops, and build an inventory this year.</p>
+    <p class="say">If you answered no three times, you are in the big green box with most of us. One TLS setting now, the rest on a roadmap, and then back to the things that actually cause breaches.</p>
+    <ul><li>Your customers are hospitals or law firms? Then you carry their long-lived data, and you are a "yes" on question three even if your own company is small.</li>
+    <li>You sell to civilian US federal agencies, not defense? The NSA advisory is not addressed to you. Your dates come from the June 2026 executive order instead: a contractor rule is being drafted with an end-of-2030 target. Treat it as roadmap, and watch for the proposed rule.</li>
+    <li>"Sell to" means your product runs inside their systems or has to pass their procurement. Having one agency as a SaaS customer does not make you a national security vendor.</li></ul>
+  </aside>
+</section>

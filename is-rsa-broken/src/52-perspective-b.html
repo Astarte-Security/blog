@@ -1,0 +1,107 @@
+<section class="slide" id="breach-causes" data-section="5 · Perspective" data-title="How breaches actually start">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>How breaches actually start</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 520" width="1400" height="520" role="img" aria-label="Bar chart, Verizon DBIR 2026, first step of the attack in confirmed breaches. Exploited vulnerability 31 percent. Phishing 16 percent. Stolen credentials 13 percent. Pretexting 6 percent. Breaking the encryption algorithm: not a category in the report.">
+        <g class="ck">
+          <line class="ln thin s-d in" x1="490" y1="30" x2="490" y2="452" style="--d:.2s"/>
+          <rect class="grow" x="490" y="46"  width="620" height="46" fill="url(#hatch-d)" style="--d:.4s;--t:1.1s"/>
+          <rect class="grow" x="490" y="126" width="320" height="46" fill="url(#hatch-d)" style="--d:.6s"/>
+          <rect class="grow" x="490" y="206" width="260" height="46" fill="url(#hatch-d)" style="--d:.8s"/>
+          <rect class="grow" x="490" y="286" width="120" height="46" fill="url(#hatch-d)" style="--d:1s"/>
+          <path class="ln thin s-y dash" d="M490 386 h10 v46 h-10" data-step="1"/>
+        </g>
+        <g>
+          <g class="in" style="--d:.4s"><text x="470" y="79" class="end">A bug you did not patch</text><text x="1124" y="79" class="lbl-l">31%</text></g>
+          <g class="in" style="--d:.6s"><text x="470" y="159" class="end">Phishing</text><text x="824" y="159" class="lbl-l">16%</text></g>
+          <g class="in" style="--d:.8s"><text x="470" y="239" class="end">Stolen passwords</text><text x="764" y="239" class="lbl-l">13%</text></g>
+          <g class="in" style="--d:1s"><text x="470" y="319" class="end">A convincing phone call</text><text x="624" y="319" class="lbl-l">6%</text></g>
+          <g data-step="1"><text x="470" y="419" class="end f-y" font-weight="700">Broke the encryption algorithm</text><text x="520" y="419" class="lbl-l f-y">not in the data</text></g>
+          <text x="490" y="494" class="lbl-s f-d in" style="--d:.3s">first step of the attack · 22,000+ confirmed breaches · Verizon DBIR 2026</text>
+        </g>
+      </svg>
+      <x-tweet id="2128960840837779815" class="xs r" data-step="2" style="position:absolute;right:0;top:150px;width:400px" stats="none">
+          <p>2015-2025: phishing, stolen creds<br>2026: exploits<br><mark>Never: weak crypto</mark></p>
+        </x-tweet>
+      <p class="small y" data-step="3" style="position:absolute;right:0;top:400px;width:390px;margin:0;text-align:left;line-height:1.3">Careful version: never a break of a modern, correctly used algorithm. Misused crypto shows up all the time.</p>
+    </div>
+    <p class="src">Sources: <a href="https://www.verizon.com/business/resources/T1f2/reports/2026-dbir-data-breach-investigations-report.pdf">Verizon DBIR 2026</a> · <a href="https://www.gstatic.com/security-marketing/m-trends-2026-en.pdf">Mandiant M-Trends 2026</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a> · <a href="https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures">OWASP A04:2025</a> · <a href="https://x.com/IceSolst/status/2128960840837779815">@IceSolst</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">So where does real risk come from? Attackers are lazy in the best sense: they use the cheapest thing that works. Here is what that looks like in data. This is the 2026 Verizon breach report: more than twenty-two thousand confirmed breaches, sorted by how the attacker first got in.</p>
+    <p class="say">Thirty-one percent: a vulnerability somebody had not patched. This is the first year that is number one. Sixteen percent: phishing. Thirteen percent: stolen passwords. Six percent: pretexting, which is someone calling your help desk with a good story.</p>
+    <p class="say">And "the attacker broke the encryption algorithm". It is not a small bar. It is not a category. I searched the report for it. Mandiant's report, built from their own incident response cases, has exploits at thirty-two percent and no such category either.</p>
+    <p class="say">I posted the short version last week: never weak crypto. Let me give you the careful version, because the short one is too strong. Missing crypto, misused crypto, obsolete crypto like the old Wi-Fi standard WEP, and guessable passwords behind fast hashes show up all the time. What has never shown up as a measurable cause is somebody mathematically breaking a modern, properly implemented algorithm.</p>
+    <p class="say">And if that ever does become possible, the first users will be intelligence agencies going after governments. They will not spend it on a B2B dashboard while your help desk still resets passwords over the phone.</p>
+    <p class="caveat">Honest limit: these reports only count what victims can see. An intelligence agency quietly decrypting recorded traffic would not appear in them. That is a real gap, and it is also not the threat most companies face.</p>
+    <ul><li>DBIR 2026 figures are shares of breaches excluding errors and insider misuse; they do not add up to 100% because smaller vectors are not shown.</li>
+    <li>Same report: ransomware in 48% of breaches, a human involved in 62%, and only 26% of known-exploited bugs fully fixed, with a median of 43 days.</li>
+    <li>CISA's known-exploited list has 1,814 entries. Under 2% touch cryptography, and every one of those is an implementation bug or misuse, by my count.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="risk-mgmt" data-section="5 · Perspective" data-title="Security is risk management">
+  <div class="stage center">
+    <p class="big in" style="--d:.3s;max-width:1280px">Cybersecurity is a subset of <span class="y">risk management</span>.</p>
+    <p class="sub in" style="--d:.9s;font-size:36px;color:var(--chalk);max-width:1100px;margin-top:44px">There is always risk, everywhere.</p>
+    <p class="sub" data-step="1" style="font-size:36px;max-width:1150px;margin-top:14px">The job: under what conditions does it show up,<br>and how likely are those conditions <span class="y">for you</span>?</p>
+    <p class="src" style="text-align:center">Source: <a href="https://x.com/IceSolst/status/2128473976087216169">my post, Dec 3</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">This is the one sentence I would like people to take from this video. Cybersecurity is a subset of risk management.</p>
+    <p class="say">There is always risk, everywhere. Our job is to put it in perspective: under what conditions does this risk show up, and how likely are those conditions for this particular organization?</p>
+    <p class="say">A lot of people failed at that last week, including professionals. "Is it broken" is the wrong question. "Who can use it, against whom, at what cost, and am I on that list" is the right one.</p>
+    <ul><li>A cost nobody counted: many security teams spent Thursday answering executive and customer questions about this instead of doing security work.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="risk-matrix" data-section="5 · Perspective" data-title="All the risks on one board">
+  <div class="stage">
+    <p class="kicker">5 · Perspective</p>
+    <h2>All the risks on one board</h2>
+    <div class="body">
+      <svg class="dg" viewBox="0 0 1400 570" width="1400" height="570" role="img" aria-label="Illustrative chart of likelihood against impact. Stolen passwords, phishing and unpatched servers are likely and damaging. Crypto attacks sit far to the unlikely side.">
+        <g class="ck">
+          <path class="ln draw" d="M250 20 V500 H1360" style="--d:.2s;--t:1.1s"/>
+          <path class="ln draw thin dash s-d" d="M805 30 V500 M250 260 H1350" style="--d:.9s;--t:.9s"/>
+          <g data-stagger=".2" data-delay="1.2">
+            <circle class="pop" cx="1190" cy="92" r="15" fill="#f79c9c"/>
+            <circle class="pop" cx="1140" cy="150" r="15" fill="#f79c9c"/>
+            <circle class="pop" cx="1235" cy="205" r="15" fill="#f79c9c"/>
+            <circle class="pop" cx="960" cy="330" r="15" fill="#f5aa70"/>
+          </g>
+          <circle class="pop" cx="330" cy="92" r="15" fill="#93d3ea" data-step="1"/>
+          <circle class="pop" cx="400" cy="215" r="15" fill="#93d3ea" data-step="1"/>
+          <circle class="pop" cx="380" cy="400" r="15" fill="#93d3ea" data-step="1"/>
+        </g>
+        <g>
+          <text x="805" y="548" class="mid lbl-s f-d in" style="--d:.5s">how likely is it to hit you this year?  &#8594;</text>
+          <text x="210" y="260" class="mid lbl-s f-d in" style="--d:.5s" transform="rotate(-90 210 260)">how bad if it does?  &#8594;</text>
+          <text x="1348" y="528" class="end lbl-s f-d in" style="--d:.5s">likely</text>
+          <text x="262" y="528" class="lbl-s f-d in" style="--d:.5s">very unlikely</text>
+          <g data-stagger=".2" data-delay="1.3" class="lbl-s">
+            <text x="1166" y="100" class="end in">stolen password, no MFA</text>
+            <text x="1116" y="158" class="end in">unpatched VPN or firewall</text>
+            <text x="1211" y="213" class="end in">phished employee</text>
+            <text x="936" y="338" class="end in">leaked API key in a repo</text>
+          </g>
+          <g data-step="1" class="lbl-s">
+            <text x="356" y="100">forged certificate (RSA broken)</text>
+            <text x="426" y="223">recorded traffic decrypted in 2040</text>
+            <text x="406" y="408">TLS 1.0 still switched on</text>
+          </g>
+          <text x="1350" y="44" class="end lbl-s f-p in" style="--d:1.1s">fix these first</text>
+          <text x="270" y="44" class="lbl-s f-b" data-step="1">plan these</text>
+          <text x="1350" y="486" class="end lbl-s f-d" font-style="italic">illustrative placement, typical small SaaS</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes">
+    <p class="say">So let us do the job. Put everything on one board: how likely is it to hit you this year, and how bad is it if it does.</p>
+    <p class="say">On the right are the things that are both likely and painful. Stolen passwords with no MFA. An unpatched VPN box. Phishing. These are where breaches come from.</p>
+    <p class="say">On the left, the crypto scenarios. Some of them would be very bad. All of them are very unlikely for a normal company this year. That does not mean ignore them. It means plan them, and do not let them jump the queue ahead of the right-hand side.</p>
+        <p class="caveat">The dot positions are my judgment for a typical small SaaS company, not measured data. Say so on camera. If you hold data that must stay secret for decades, the "decrypted in 2040" dot moves to the right for you.</p>
+  </aside>
+</section>

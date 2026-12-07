@@ -1,0 +1,60 @@
+<section class="slide" id="six-actions" data-section="3 · Last week" data-title="The six actions">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2</p>
+    <h2>The NSA's six actions</h2>
+    <div class="body top" style="padding-top:26px">
+      <div class="six" data-stagger=".16" data-delay=".35">
+        <div class="in"><b>1</b><h3>Inventory</h3><p>Find where crypto is used: TLS, SSH, VPN, certificates, code signing.</p></div>
+        <div class="in hl"><b>2</b><h3>TLS 1.3</h3><p>Move TLS to 1.3. Turn on post-quantum settings where they exist.</p></div>
+        <div class="in"><b>3</b><h3>New top-level keys</h3><p>Stand up certificate authorities that can issue post-quantum certificates.</p></div>
+        <div class="in"><b>4</b><h3>Re-sign</h3><p>Replace certificates. Re-sign software and firmware with new algorithms.</p></div>
+        <div class="in hl"><b>5</b><h3>Update</h3><p>Install vendor updates that add post-quantum support.</p></div>
+        <div class="in"><b>6</b><h3>Triage</h3><p>What cannot be upgraded gets isolated, monitored and put on a plan.</p></div>
+      </div>
+      <p class="y" style="position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center" data-step="1">Ordered, in the NSA's words, for "quick wins with the broadest reach first".</p>
+    </div>
+    <p class="src">Source: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956, Dec 2026)</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">The advisory is seven pages, and it is a to-do list. Six actions, ordered so the quick wins with the widest reach come first.</p>
+    <p class="say">One: inventory. Know where you use cryptography. Two: move TLS to version 1.3 and switch on post-quantum key exchange where your software supports it. Three: stand up certificate authorities and what the NSA calls roots of trust, the top-level keys everything else is checked against, that can handle the new algorithms. Four: replace certificates and re-sign code and firmware. Five: install vendor updates that add post-quantum support. Six: for systems that cannot be upgraded, isolate them, monitor them and write a plan.</p>
+    <p class="say">Read that list again as a normal engineer. Two and five are a config change and a software update. Those are the ones that reach you. Three, four and six are for people who run their own certificate authorities and their own hardware fleets.</p>
+    <p class="say">This list is the NSA helping its own community prioritize. It knows this work takes years, so it tells them what to do first.</p>
+    <ul><li>The document itself says these actions "need to be part of the organization's planned, coordinated effort", in line with Executive Order 14412.</li>
+    <li>Highlighted tiles (2 and 5) are the ones a typical cloud-hosted app can act on directly.</li></ul>
+  </aside>
+</section>
+
+<section class="slide" id="not-said" data-section="3 · Last week" data-title="What the advisory does not say">
+  <div class="stage">
+    <p class="kicker">3 · Last week · Dec 2</p>
+    <h2>What the advisory does not say</h2>
+    <div class="body" style="gap:60px">
+      <ul class="chalk no" style="font-size:34px;gap:22px;flex:0 0 520px">
+        <li class="in" style="--d:.3s">"RSA is broken"</li>
+        <li class="in" style="--d:.5s">"Elliptic curves are broken"</li>
+        <li class="in" style="--d:.7s">Any technical detail of any attack</li>
+        <li class="in" style="--d:.9s">Anything about ordinary companies</li>
+      </ul>
+      <figure class="paper r sm" data-step="1" style="max-width:760px">
+        <blockquote>
+          <p style="margin:0 0 .7em">“Verify the use of <mark>RSA 3K or P-384</mark> as the base size for roots when updating infrastructure.”</p>
+          <p style="margin:0">“An interim solution may be to update to use <mark>CNSA 1.0 algorithms</mark>.”</p>
+        </blockquote>
+        <figcaption>NSA advisory, actions 3 and 6. CNSA 1.0 is RSA-3072, elliptic curve P-384 and AES-256.</figcaption>
+      </figure>
+    </div>
+    <p class="y" style="margin:0 0 6px;text-align:center" data-step="2">The NSA's own fallback, in its own urgent advisory, is bigger RSA and bigger curves.</p>
+    <p class="src">Source: <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA, Immediate Actions to Push Toward Post-Quantum (PP-26-4956, Dec 2026)</a> · <a href="https://symbolic.software/blog/2026-12-02-post-quantum-transition/">Symbolic Software: same reading</a></p>
+  </div>
+  <aside class="notes">
+    <p class="say">Now the part that most of the takes skipped. Here is what is not in the advisory. It does not say RSA is broken. It does not say elliptic curves are broken. It gives no technical detail of any attack. It mentions AI exactly once, in passing. And it says nothing about ordinary companies.</p>
+    <p class="say">Then look at what it tells national security systems to do when they cannot move to post-quantum yet. Use RSA with 3072-bit keys, or the P-384 curve, for your roots of trust. A footnote even allows 2048-bit RSA where legacy systems need it. And as an interim solution: fall back to the CNSA 1.0 suite, which is RSA-3072 and P-384.</p>
+    <p class="say">Think about that. If the NSA believed RSA and elliptic curves were dead today, its emergency instructions to the military would not be "use bigger RSA for now".</p>
+    <p class="caveat">Careful with the conclusion: this shows the NSA does not treat classical crypto as broken right now. It does not prove the AI findings are harmless. We still do not know what they are.</p>
+    <ul><li>Footnote 3 of the advisory: "2K may be required for legacy support in certain instances."</li>
+    <li>A cryptography firm read it the same way: "These are not the technical recommendations one would ordinarily expect in response to an established, practical break of the underlying mathematical assumptions at those parameters."</li>
+    <li>The inventory step does flag "elliptic curves other than P-384 or P-521", which covers P-256, X25519 and Ed25519. P-256 has been off the NSA's approved list since 2015, and the other two were never on it. So the listing alone proves nothing either way. We come back to this in the takes.</li>
+    <li>"Roots of trust" are the keys at the very top of a chain: the ones everything else is checked against, like a root certificate or the key a device uses to check its firmware.</li></ul>
+  </aside>
+</section>
