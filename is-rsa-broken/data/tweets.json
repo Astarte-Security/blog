@@ -822,9 +822,12 @@
    "handle": "BRIAN_____",
    "created": "2026-12-05T21:26:35.000Z",
    "likes": 21,
-   "replies": null,
+   "replies": 2,
    "reply_to": "",
-   "text": "It may be worth noting that many P-384 implementations are not very good, in various ways."
+   "text": "It may be worth noting that many P-384 implementations are not very good, in various ways.",
+   "views": 4359,
+   "reposts": 3,
+   "note": ""
   }
  }
 }

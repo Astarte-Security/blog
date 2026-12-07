@@ -101,11 +101,59 @@
     });
   }
 
+  /* ---------- auto-play ----------
+     A slide builds itself: its steps appear one after another, then it waits for an arrow key.
+     All times are in milliseconds. Change them here. */
+  const PACE = {
+    first: 450,   // pause after the slide's opening animation, before the first step
+    step: 600,    // gap between two steps
+    beat: 150,    // extra pause after a step that draws a line or grows a bar
+    punch: 350,   // extra pause before the closing line of a slide (.note-y)
+  };
+  let playT = 0;
+  const secs = (el, name, dflt) => { const v = parseFloat(getComputedStyle(el).getPropertyValue(name)); return isNaN(v) ? dflt : v; };
+  function enterWait(s) {   // when the slide's own opening animation is over
+    if (s._enter == null) {
+      let d = 0;
+      s.querySelectorAll('.stage [style*="--d"]').forEach(e => { if (!e.closest('[data-step]')) d = Math.max(d, parseFloat(e.style.getPropertyValue('--d')) || 0); });
+      s._enter = Math.min(2600, Math.max(900, d * 1000 + PACE.first));
+    }
+    return s._enter;
+  }
+  function stepWait(s, n) {   // how long step n is on screen before step n + 1 joins it
+    const key = '_w' + n;
+    if (s[key] == null) {
+      let own = 0;   // how long step n takes to draw itself, in seconds
+      s.querySelectorAll('[data-step="' + n + '"]').forEach(e => {
+        const c = e.classList;
+        if (c.contains('draw') || c.contains('grow')) own = Math.max(own, secs(e, '--d', .25) + secs(e, '--t', .9));
+        else if (c.contains('pop')) own = Math.max(own, secs(e, '--d', .25) + .5);
+      });
+      const punch = s.querySelector('.note-y[data-step="' + (n + 1) + '"]') ? PACE.punch : 0;
+      s[key] = Math.min(2200, Math.max(PACE.step, own * 800 + PACE.beat)) + punch;
+    }
+    return s[key];
+  }
+  function play(s) {
+    clearTimeout(playT);
+    const m = maxStep(s);
+    if ((s._step || 0) >= m) return;
+    if (reduce) { setStep(s, m); chrome(); cast(); return; }
+    const tick = () => {
+      if (slides[cur] !== s) return;
+      const n = (s._step || 0) + 1;
+      setStep(s, n); chrome(); cast();
+      if (n < m) playT = setTimeout(tick, stepWait(s, n));
+    };
+    playT = setTimeout(tick, s._step ? PACE.step : enterWait(s));
+  }
+
   /* ---------- navigation ---------- */
   function go(i, o = {}) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     const prev = cur, s = slides[i];
     cur = i;
+    clearTimeout(playT);
     if (i !== prev) {
       const old = slides[prev];
       setTimeout(() => { if (cur !== prev) { old.classList.remove('is-active'); setStep(old, 0); } }, reduce ? 0 : 750);
@@ -121,17 +169,11 @@
     }
     chrome();
     if (!o.silent) cast();
+    if (!o.mirror) play(s);
   }
-  function next() {
-    const s = slides[cur], n = s._step || 0;
-    if (n < maxStep(s)) { setStep(s, n + 1); chrome(); cast(); }
-    else if (cur < slides.length - 1) go(cur + 1, { step: 0 });
-  }
-  function prev() {
-    const s = slides[cur], n = s._step || 0;
-    if (n > 0) { setStep(s, n - 1); chrome(); cast(); }
-    else if (cur > 0) go(cur - 1, { step: maxStep(slides[cur - 1]) });
-  }
+  /* Arrows move between slides. Forward: the slide builds itself. Back: it is shown complete. */
+  function next() { if (cur < slides.length - 1) go(cur + 1, { step: 0 }); }
+  function prev() { if (cur > 0) go(cur - 1, { step: maxStep(slides[cur - 1]) }); }
   function settle() {
     lock = false;
     const i = Math.round(deck.scrollLeft / Math.max(1, deck.clientWidth));
@@ -238,10 +280,8 @@
     if (anyOverlay()) return;
     if ((k === ' ' || k === 'Enter') && onControl) return;
     switch (k) {
-      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter': next(); break;
-      case 'ArrowLeft': case 'PageUp': case 'Backspace': prev(); break;
-      case 'ArrowDown': if (cur < slides.length - 1) go(cur + 1, { step: 0 }); break;
-      case 'ArrowUp': if (cur > 0) go(cur - 1, { step: 0 }); break;
+      case 'ArrowRight': case 'ArrowDown': case 'PageDown': case ' ': case 'Enter': next(); break;
+      case 'ArrowLeft': case 'ArrowUp': case 'PageUp': case 'Backspace': prev(); break;
       case 'Home': go(0, { instant: true }); break;
       case 'End': go(slides.length - 1, { instant: true }); break;
       case 'n': case 'N': toggleNotes(); break;
@@ -256,7 +296,7 @@
 
   /* ---------- sync between two windows of this page ---------- */
   let bc = null;
-  try { bc = new BroadcastChannel('pqc-deck-sync'); bc.onmessage = e => { const d = e.data; if (d && typeof d.i === 'number') go(d.i, { step: d.step, silent: true, instant: true }); }; } catch (e) {}
+  try { bc = new BroadcastChannel('pqc-deck-sync'); bc.onmessage = e => { const d = e.data; if (d && typeof d.i === 'number') go(d.i, { step: d.step, silent: true, instant: true, mirror: true }); }; } catch (e) {}
   function cast() { try { bc && bc.postMessage({ i: cur, step: slides[cur]._step || 0 }); } catch (e) {} }
 
   /* ---------- start ---------- */

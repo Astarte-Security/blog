@@ -1,7 +1,7 @@
-<section class="slide" id="rushing" data-section="5 · Perspective" data-title="Rushing is a risk too">
+<section class="slide" id="rushing" data-section="5 · Perspective" data-title="New crypto gets broken too">
   <div class="stage">
     <p class="kicker">5 · Perspective</p>
-    <h2>Rushing is a risk too</h2>
+    <h2>New crypto gets broken too</h2>
     <div class="body">
       <svg class="dg" viewBox="0 0 1400 560" width="1400" height="560" role="img" aria-label="Two gravestones: Rainbow, broken in a weekend on a laptop in 2022, and SIKE, broken in minutes on one CPU core in 2022. Both were post-quantum candidates in the NIST competition.">
         <g class="ck">
@@ -43,7 +43,7 @@
     <p class="src">Sources: <a href="https://eprint.iacr.org/2022/214">Beullens: Rainbow</a> · <a href="https://eprint.iacr.org/2022/975">Castryck &amp; Decru: SIDH</a> · <a href="https://kyberslash.cr.yp.to/">KyberSlash</a> · <a href="https://www.anthropic.com/research/discovering-cryptographic-weaknesses">Anthropic: HAWK attack (July 2026)</a></p>
   </div>
   <aside class="notes">
-    <p class="say">One risk that got almost no airtime last week: rushing crypto upgrades is itself dangerous.</p>
+    <p class="say">Back to the risk of rushing, with the two tombstones I promised.</p>
     <p class="say">Two reminders from 2022. Rainbow was a finalist in the NIST post-quantum competition. A researcher broke it over a weekend on a laptop. SIKE made it to the fourth round. It was broken on a single CPU core, in about an hour at first and in about ten minutes once the attack was tuned. Normal computers, no quantum anything. Both had survived years of expert review before that.</p>
     <p class="say">The algorithms NIST actually standardized have held up, and that is exactly the point: new crypto needs years of people attacking it before you trust it.</p>
     <p class="say">So if a vendor shows up this month with their own proprietary quantum-safe encryption, or your team decides to hand-roll ML-KEM over a weekend, that is more dangerous than the thing you are running from. Use the standards. Use hybrid, so the old lock is still there. Use the mainstream libraries: OpenSSL, BoringSSL, AWS-LC, Go's standard library.</p>
@@ -112,77 +112,11 @@
     <p class="say">A cryptography consultancy called Symbolic Software put the whole argument in two sentences. Their recommendation number seven is titled "Do not introduce vulnerabilities in the name of post-quantum security", and it ends like this.</p>
     <p class="say">"A system using post-quantum cryptography is not necessarily a secure system. Replacing an adequately understood classical construction with a poorly understood or incorrectly implemented post-quantum construction can make a system less secure against the adversaries it faces today."</p>
     <p class="say">The adversaries it faces today. For most of us that is a phishing email, a bot trying leaked passwords, someone scanning for an unpatched VPN box. A botched crypto migration helps exactly those people. It does nothing against an attacker who may not exist yet.</p>
-    <p class="say">And to be straight with you, this is not a "do nothing" article. The same post says to start now and finish within two to three years for anything that depends on these curves alone. They label that as their own judgment, not a government deadline. They also sell audits and migration tooling, so give them the same discount I am about to give everyone else. The difference is that they show their reasoning and mark their guesses. That is the opposite of "trust me, it is big".</p>
+    <p class="say">And to be straight with you, this is not a "do nothing" article. The same post says to start now and finish within two to three years for anything that depends on these curves alone. They label that as their own judgment, not a government deadline. They also sell audits and migration tooling, so give them the same discount as anyone else with something to sell. The difference is that they show their reasoning and mark their guesses. That is the opposite of "trust me, it is big".</p>
     <ul><li>Same section: "Organizations should favor standardized constructions and established, maintained implementations over bespoke designs."</li>
     <li>Their closing line: "Calling these curves practically broken today would be irresponsible. On our assessment of the risk, it would be equally irresponsible to leave production systems dependent on them alone beyond the next two to three years."</li>
     <li>On hybrid TLS they say what this video says: it "protects session confidentiality", it "does not, by itself, provide post-quantum authentication", and you "should not postpone" it because your certificates are not ready.</li>
     <li>For ordinary users: keep your devices updated, and "there is currently no public evidence suggesting that individuals should make extraordinary changes to their banking arrangements, communications habits or cryptocurrency holdings".</li>
     <li class="caveat">The page is dated December 2. I read it on December 7 and cannot tell whether it was revised in between.</li></ul>
-  </aside>
-</section>
-
-<section class="slide" id="incentives" data-section="5 · Perspective" data-title="Who gains from the noise?">
-  <div class="stage">
-    <p class="kicker">5 · Perspective</p>
-    <h2>Who gains from the noise?</h2>
-    <div class="body" style="gap:60px;padding-bottom:30px">
-      <x-tweet id="2128472368183922892" class="in" style="--d:.3s;width:560px;flex:none;font-size:26px">
-        <p>1. Spread fear<br>2. “Buy my product”</p>
-        <p>Every. Single. Time.</p>
-        <x-quote id="2128465067951665343"><span class="cut">[…]</span> Now that AI-accelerated research has made the move to post-quantum even more urgent we’ve moved our deadline to be fully post-quantum from 2029 to 2027.</x-quote>
-      </x-tweet>
-      <figure class="shot r" data-step="1" style="width:760px;flex:none">
-        <img data-asset="cloudflare-5d.webp" alt="The same five-day Cloudflare share price chart as earlier: flat near 330 dollars, then a jump on 3 December to a close of 373.65 dollars, with an arrow to Matthew Prince's post.">
-        <figcaption>The chart from earlier. Evening: the post. Morning: the roadmap. Close: +13.2%.</figcaption>
-      </figure>
-    </div>
-    <p class="src">Sources: <a href="https://x.com/IceSolst/status/2128472368183922892">@IceSolst</a> · <a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare: Project Quantum Leap</a> · <a href="https://x.com/eastdakota/status/2128329678633287903">Prince's post</a></p>
-  </div>
-  <aside class="notes">
-    <p class="say">Last topic in this section, and I want to be fair about it, because I was loud about this last week.</p>
-    <p class="say">I posted: spread fear, buy my product, every single time. That was about Cloudflare. In the evening the CEO posts "Do not ignore this" and "No, we can't give you all the details yet". The next morning the company announces it has pulled its own post-quantum deadline in from 2029 to 2027, with a post about how you can use Cloudflare to make the transition.</p>
-    <p class="say">And here is the chart again. Up thirteen percent by the close.</p>
-    <p class="say">It looks like an open-and-shut case. So let us grade it the way we graded everyone else.</p>
-    <ul><li>My post also carried a screenshot of a heading from Cloudflare's write-up: "How you can use Cloudflare to make the post-quantum transition".</li>
-    <li>Smaller vendors were less subtle. One press release the next day: its "quantum-safe products are ready". Same page linked "Five stocks that could benefit from the NSA's cybersecurity alert".</li></ul>
-  </aside>
-</section>
-
-<section class="slide" id="incentives-check" data-section="5 · Perspective" data-title="Grading my own take">
-  <div class="stage">
-    <p class="kicker">5 · Perspective</p>
-    <h2>Grading my own take</h2>
-    <div class="body" style="gap:64px;padding-bottom:60px">
-      <div style="flex:1;display:grid;gap:40px">
-        <div class="in" style="--d:.3s">
-          <p class="lead">“They gained from it.”</p>
-          <p class="dim" style="margin:8px 0 14px;font-size:27px">A record close, and a roadmap post that morning.</p>
-          <span class="stamp ok sm">valid</span>
-        </div>
-        <div data-step="1">
-          <p class="lead">“They did it to move the stock.”</p>
-          <p class="dim" style="margin:8px 0 14px;font-size:27px">Peers that said nothing rose about as much. Four signers fell.</p>
-          <span class="stamp sm">speculation</span>
-        </div>
-      </div>
-      <div style="flex:none;width:520px;display:grid;gap:34px">
-        <figure class="paper xs r" data-step="2">
-          <blockquote>“The Labs are putting these resources in expecting a return, <mark>mostly in terms of marketing</mark>.”</blockquote>
-          <figcaption>Sophie Schmieg, Google cryptographer. She helped draft the industry statement.</figcaption>
-        </figure>
-      </div>
-      <p class="note-y" data-step="3">You do not need a motive. Scary, vague and “we can't say more” cannot be checked. Discount it.</p>
-    </div>
-    <p class="src">Sources: <a href="https://infosec.exchange/@sophieschmieg/117717137735273148">Schmieg on Mastodon</a> · <a href="https://finance.yahoo.com/technology/ai/articles/01-quantum-says-quantum-safe-045800244.html">01 Quantum</a> · <a href="https://www.linkedin.com/posts/cyberciaran_if-wall-street-and-the-city-of-london-genuinely-activity-7534222319062466560-N7If">Ciaran Martin on LinkedIn</a> · <a href="https://scottaaronson.blog/?p=10454">Scott Aaronson</a></p>
-  </div>
-  <aside class="notes">
-    <p class="say">"They gained from it." Valid. A record close and a product post the same morning. That is on the record.</p>
-    <p class="say">"They did it to move the stock." I cannot show that, and the data does not support it. You saw the bars earlier. CrowdStrike, Palo Alto and Zscaler rose about as much without saying a word. Microsoft, Amazon, Apple and Meta signed the statement and fell. The stock was already up nearly ten percent before the roadmap post went out. Investors bought "security spending goes up". So that is speculation about motive, and I should label it that way.</p>
-    <p class="say">And one of my own to take back. I also posted that everyone who panicked was a grifter. That was too strong. The finding is real, and the direction of Prince's advice was confirmed. His specifics were not.</p>
-    <p class="say">A cryptographer at Google, who helped write the industry statement, said the quiet part: the AI labs put resources into this expecting a return, mostly in marketing. Both things can be true. The finding is real, and announcing it is good for business.</p>
-    <p class="say">Here is the rule I would actually use. You do not need to prove a motive. A claim that is scary, vague, and comes with "we cannot say more" cannot be checked by anyone. Give it very little weight until details arrive. That rule would have served you perfectly last week.</p>
-    <ul><li>Ciaran Martin, who founded the UK's cyber agency: if markets really believed RSA was secretly broken, "there would have been a massive financial market impact". There was not.</li>
-    <li>Scott Aaronson noted that the "P=BQP" poster is a short-seller of quantum computing companies, whose valuations dropped about a billion dollars.</li>
-    <li>Not every security stock moved the same: Fortinet rose 11.3% and Akamai 6.8% that day.</li></ul>
   </aside>
 </section>

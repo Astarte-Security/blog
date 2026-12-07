@@ -43,7 +43,18 @@ The build needs Python 3 and nothing else.
 - `assets/` holds the images and profile pictures. The build puts them inside `index.html`.
 - `tools/expand.py` builds the tweet cards. It stops the build if a quoted post is not word for word.
 
-In the deck: arrow keys move, `N` shows notes, `G` the glossary, `C` the contents, `F` goes full screen.
+In the deck: arrow keys move between slides, `N` shows notes, `G` the glossary, `C` the contents, `F` goes full screen.
+
+Each slide builds itself: its parts appear one after another, then the slide waits for an arrow key. Going back shows a slide complete at once. The timing is the `PACE` block near the top of the script in `src/95-tail.html`:
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `step` | 600 ms | Gap between two parts. |
+| `first` | 450 ms | Pause after the slide's opening animation, before the first part. |
+| `beat` | 150 ms | Extra pause after a part that draws a line or grows a bar. |
+| `punch` | 350 ms | Extra pause before the closing line of a slide. |
+
+With the browser's "reduce motion" setting on, every part is shown at once.
 
 ## License
 
