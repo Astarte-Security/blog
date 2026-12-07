@@ -44,3 +44,7 @@ The build needs Python 3 and nothing else.
 - `tools/expand.py` builds the tweet cards. It stops the build if a quoted post is not word for word.
 
 In the deck: arrow keys move, `N` shows notes, `G` the glossary, `C` the contents, `F` goes full screen.
+
+## License
+
+Astarte Security's own slides and write-ups in this repository are licensed under [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0). Material from other people that a post quotes or shows, such as tweets, screenshots and logos, belongs to its owners and is not covered.
