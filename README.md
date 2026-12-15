@@ -9,6 +9,7 @@ Slides, talks and write-ups. Plain static files, no site generator. To be served
 | `index.html` | The landing page: one card per post. |
 | `icon.svg` | The favicon. |
 | `is-rsa-broken/` | Slide deck: "Is RSA Broken? Should I Panic?" |
+| `why-aspnet-will-annihilate-humanity/` | Slide deck: "Why ASP.NET will annihilate humanity" (NemesIIS, CVE-2026-142748) |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
 Every post lives in its own folder with an `index.html`, so its address is `/<folder>/`.
@@ -58,6 +59,12 @@ Each slide builds itself: its parts appear one after another, then the slide wai
 | `punch` | 350 ms | Extra pause before the closing line of a slide. |
 
 With the browser's "reduce motion" setting on, every part is shown at once.
+
+## The NemesIIS deck
+
+`why-aspnet-will-annihilate-humanity/index.html` is one self-contained file. Its fonts and images are inside it, and it loads nothing from other sites.
+
+In the deck: arrow keys move between slides, `D` shows more detail, `N` shows notes, `T` changes the theme, `I` plays the intro, `F` goes full screen. The address ends in `#` and the slide number, so a link can open a given slide.
 
 ## License
 
