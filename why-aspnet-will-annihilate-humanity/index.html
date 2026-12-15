@@ -1156,9 +1156,9 @@ body{background-color:var(--ground)}
 <p>For a Visual Basic page, the vulnerable code generator copies that path into a string without escaping it correctly. The important question is how text from an HTTP request gets into a file path.</p><p class="src">Source: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>.</p></aside>
 </section>
 
-<section data-ref="8.3" class="slide" data-path="/part-1/three-views" aria-label="One URL, three views">
+<section data-ref="8.3" class="slide" data-path="/part-1/three-views" aria-label="Reading the URL 3x">
 <div class="canvas"><div class="security-panel views09" role="group" aria-label="IIS hands ASP.NET several views of one URL. For a request to /app/page.aspx/extra with the query x=1, the file path is /app/page.aspx, the path is /app/page.aspx/extra and the physical path is the file on disk. IIS and ASP.NET each make decisions from these values, so they must agree. Each bug in the chain makes two components read the same URL differently.">
-<div class="policy"><span class="teal">IIS hands ASP.NET several views of one URL.</span> Each one drives a different decision.</div>
+<div class="policy"><span class="teal">IIS hands ASP.NET several views of one URL.</span></div>
 <div class="req09"><small>Request</small><span>GET <span class="teal">/app/page.aspx</span><span class="green">/extra</span><span class="dim09">?x=1</span></span></div>
 <div class="rule"><div><b>Request.FilePath</b></div><div class="val09"><span class="teal">/app/page.aspx</span></div><div>The page to run.</div></div>
 <div class="rule"><div><b>Request.Path</b></div><div class="val09"><span class="teal">/app/page.aspx</span><span class="green">/extra</span></div><div>The whole path, with the extra text.</div></div>
@@ -1172,7 +1172,7 @@ body{background-color:var(--ground)}
 <li>ASP.NET checks banned characters and URL length on the normalized path. It picks the page from the file path.</li>
 <li>The query, <code>x=1</code>, stays apart from all three views.</li>
 </ul></aside>
-<aside class="notes"><h3>One URL, three views</h3><p>Before the attacker’s URL, look at a normal one. The request asks for a page, adds some extra path text and ends with a query.</p>
+<aside class="notes"><h3>Reading the URL 3x</h3><p>Before the attacker’s URL, look at a normal one. The request asks for a page, adds some extra path text and ends with a query.</p>
 <p>IIS hands ASP.NET several views of that one URL. The file path names the page to run. The path is the whole path, with the extra text. The physical path is the file on disk. The query stays separate.</p>
 <p>IIS and ASP.NET each make routing and access decisions from these values, so the values must agree. Every bug in the next slides is a place where two components read the same URL differently. Keep these three names in mind.</p><p class="src">Source: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>, sample request.</p></aside>
 </section>
@@ -1220,7 +1220,7 @@ body{background-color:var(--ground)}
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
 </section>
 
-<section data-ref="9.5" class="slide trace" data-path="/part-1/bug-1-steps" aria-label="The rewrite bug, step by step">
+<section data-ref="9.5" class="slide trace" data-path="/part-1/bug-1-steps" aria-label="The rewrite bug">
 <div class="canvas"><div class="trace-body" role="group" aria-label="A short example from Searchlight’s writeup. The input is a folder, a go-up step and a query. The rewrite saves the query position as 3 when it reads the question mark. The go-up step then shrinks the output to one character, but the saved position stays at 3. IIS splits the rewritten URL at position 3, so the first two characters of the query count as path.">
 <div class="rail"><div class="station lit"><b>01</b>IIS rewrite</div><div class="station"><b>02</b>Path validation</div><div class="station"><b>03</b>VB.NET compiler</div></div>
 <div class="in95"><small>Input</small><span><span class="mint">/a/..</span><span class="pink">?q=1</span></span><small>after the session ID is removed</small></div>
@@ -1238,7 +1238,7 @@ body{background-color:var(--ground)}
 <li>In the full request the removed folder is the filler. A longer filler moves more query text into the path.</li>
 <li>XBOW: the December 10 fix records the position when the question mark is written.</li>
 </ul></aside>
-<aside class="notes"><h3>The rewrite bug, step by step</h3><p>This is the short example from Searchlight’s writeup. The input is one folder, a “go up one folder” step and a query. Step 1: the rewrite copies the folder to its output. The two dots are still pending.</p>
+<aside class="notes"><h3>The rewrite bug</h3><p>This is the short example from Searchlight’s writeup. The input is one folder, a “go up one folder” step and a query. Step 1: the rewrite copies the folder to its output. The two dots are still pending.</p>
 <p>Press Next. The rewrite reads the question mark and saves where the query starts. The output holds three characters, so the saved position is 3.</p>
 <p>Press Next. Now the rewrite applies the “go up” step. It removes the folder, and the output shrinks to one character. The saved position should move back to 1. It stays at 3.</p>
 <p>Press Next. The rewrite copies the query text. The output is correct. The saved position is not.</p>
@@ -1524,7 +1524,7 @@ body{background-color:var(--ground)}
 <p>If compromise is suspected, isolate the server and preserve evidence before a reboot clears volatile state. Investigate persistence, replace affected keys and credentials, and verify recovery before restoring access.</p><p class="src">Sources: <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress</a>, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>.</p></aside>
 </section>
 
-<section data-ref="18.5" class="slide" data-path="/part-1/three-updates" aria-label="Three updates, not one">
+<section data-details-step data-ref="18.5" class="slide" data-path="/part-1/three-updates" aria-label="Three updates, not one">
 <div class="canvas"><div class="security-panel fix19" role="group" aria-label="Microsoft released three updates for three different bugs. The December 8 .NET Framework update fixes NemesIIS, CVE-2026-142748. The December 8 Windows update fixes iis2bleed, CVE-2026-145705, a memory leak in HTTP.sys. The December 10 out-of-band Windows update fixes CVE-2026-105519, the IIS rewrite bug used as Bug 1 of the chain, which can also bypass access rules. It includes the December 8 Windows fixes. A server needs two packages: the .NET Framework update and the December 10 Windows update.">
 <div class="policy"><span class="teal">Three updates for three different bugs.</span> No single update fixes all three.</div>
 <div class="rule head19 overline"><div>Update</div><div>Released</div><div>What it fixes</div></div>
@@ -1561,7 +1561,7 @@ body{background-color:var(--ground)}
 </section>
 
 <!-- ============ PART 2 ============ -->
-<section data-ref="19.5" class="slide" data-path="/part-1/cannot-patch" aria-label="If you cannot patch">
+<section data-details-step data-ref="19.5" class="slide" data-path="/part-1/cannot-patch" aria-label="If you cannot patch">
 <div class="canvas"><div class="security-panel fix19 hold19" role="group" aria-label="Microsoft lists four temporary controls for servers that cannot be updated now. Restrict access to the networks and users that need the application. Apply the WAF vendor’s NemesIIS rule. Turn off legacy path handling in every .NET Framework 4.x application. Turn off URL line pragmas where an application sets them to true. Microsoft says these controls may not stop every exploit variant and do not replace the updates.">
 <div class="policy"><span class="teal">Temporary controls from Microsoft</span> for servers you cannot update now.</div>
 <div class="rule head19 overline"><div>Control</div><div>What to do</div><div>Scope and limits</div></div>
