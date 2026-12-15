@@ -1056,7 +1056,7 @@ body{background-color:var(--ground)}
     <ul>
       <li>CVE-2026-142748, CVSS 9.8.</li>
       <li>Searchlight reproduced the flaw on a default IIS site with classic ASP.NET enabled.</li>
-      <li>Code runs as the app pool account. Huntress saw SYSTEM and NETWORK SERVICE.</li>
+      <li>Code runs as the app pool account. Reports name SYSTEM and NETWORK SERVICE, depending on the pool.</li>
       <li>Port 80 works as well as 443.</li>
     </ul>
   </aside>
@@ -1126,7 +1126,7 @@ body{background-color:var(--ground)}
 <div class="wire" aria-live="polite"><span class="host">https://demo.invalid/</span><span class="token" data-raw="%5Bsession%5D/" style="--t:var(--u1)">%5Bsession%5D/</span><i class="break join"></i><span class="token" data-raw="%5Bquote%20%2B%20VB%20code%5D/" style="--t:var(--u2)">%5Bquote%20%2B%20VB%20code%5D/</span><i class="break"></i><span class="token" data-raw="%5Bfolders%5D/" style="--t:var(--u3)">%5Bfolders%5D/</span><span class="token" data-raw="default.aspx/" style="--t:var(--u4)">default.aspx/</span><span class="token" data-raw="%5Bpadding%5D" style="--t:var(--u5)">%5Bpadding%5D</span><span class="token" data-raw="?%5Bquery%5D" style="--t:var(--u6)">?%5Bquery%5D</span></div>
 <div class="key off" data-f="1"><b style="--t:var(--u1)">Session ID<small>BUG 1</small></b><b style="--t:var(--u2)">Quote + VB<small>BUG 3</small></b><b style="--t:var(--u3)">Folders<small>BUG 2</small></b><b style="--t:var(--u4)">Page<small>TARGET</small></b><b style="--t:var(--u5)">Padding<small>BUG 2</small></b><b style="--t:var(--u6)">Query<small>BUG 1</small></b></div>
 <div class="escapes off" data-f="2"><b><em>%5B</em> → <strong>[</strong></b><b><em>%20</em> → <strong>space</strong></b><b><em>%2B</em> → <strong>+</strong></b><b><em>%5D</em> → <strong>]</strong></b></div>
-<div class="explain"><article class="part-card" style="--t:var(--u1)" data-f="3"><h3><b>01</b> Session ID <small>BUG 1</small></h3><p>IIS removes the ID but can keep the old position of the query.</p></article>
+<div class="explain"><article class="part-card" style="--t:var(--u1)" data-f="3"><h3><b>01</b> Session ID <small>BUG 1</small></h3><p>The rewrite that removes the ID can keep the query’s old position.</p></article>
 <article class="part-card" style="--t:var(--u2)" data-f="4"><h3><b>02</b> Quote + VB <small>BUG 3</small></h3><p>An unescaped quote ends the path string. VB reads the next text as code.</p></article>
 <article class="part-card" style="--t:var(--u3)" data-f="5"><h3><b>03</b> Folders <small>BUG 2</small></h3><p>Legacy .NET can resolve a folder name as a move to the parent.</p></article>
 <article class="part-card" style="--t:var(--u4)" data-f="6"><h3><b>04</b> Page <small>TARGET</small></h3><p>Windows ships a compressed copy of default.aspx in WinSxS.</p></article>
@@ -1150,14 +1150,14 @@ body{background-color:var(--ground)}
 <div class="canvas"><div class="trace-body" role="group" aria-label="The cookieless session filter rewrites the URL. If it keeps the old query position, ASP.NET can treat query text as path data that HTTP.sys never checked as a path.">
 <div class="rail"><div class="station lit"><b>01</b>IIS rewrite</div><div class="station"><b>02</b>Path validation</div><div class="station"><b>03</b>VB.NET compiler</div></div><div class="lane"><div class="owner">HTTP.sys<small>Before the rewrite</small></div>
 <div class="packet"><span class="path">Path with session ID</span><span>Query text</span><span class="query">More query text</span><b class="divider">?</b></div></div>
-<div class="rewrite">IIS removes the cookieless session ID but can keep the old offset.</div>
+<div class="rewrite">The rewrite resolves a “go up one folder” step before the query but can keep the old offset.</div>
 <div class="lane after" data-f="1"><div class="owner">ASP.NET<small>After the rewrite</small></div>
 <div class="packet"><span class="path">Shorter path</span><span class="changed">Now part of path</span><span class="query">Remaining query</span><b class="divider">?</b></div></div>
 <div class="compare-line"><span class="t-label"><span class="ok12">Expected</span><span class="bad12">Bug</span> / pseudocode</span><code>savedSplit <span class="ok12">==</span><span class="bad12">!=</span> findQuery(rewrittenURL)</code></div>
 <div class="finding" data-f="1"><div><strong>Result</strong> &nbsp;ASP.NET gets path text that HTTP.sys checked only as query data.</div></div>
 </div></div>
 <aside class="more"><h3>Why cookieless sessions matter</h3><ul><li>Older ASP.NET sites can carry a session ID in the path. An IIS filter removes it before routing.</li><li>The filter can run even if the app uses cookies. In the affected rewrite, the saved query position can become stale.</li><li>The question marks in this diagram show where each component splits the URL. No extra question mark arrives on the wire.</li><li>The comparison shows whether the saved position still matches the rewritten URL.</li></ul></aside>
-<aside class="notes"><h3>IIS loses track of where the query starts</h3><p>Start with the line HTTP.sys sees. It separates the path from the query and applies different checks to each. The cookieless session filter then rewrites the URL.</p><p>Press Next. The saved position can point into the query after the rewrite. The pink span now counts as part of the path. These bars show how the server classifies the same text, not literal byte offsets.</p><p>The native rewrite helper is in iisutil.dll. The application itself does not need to use cookieless sessions. The next question is how ASP.NET validates this new path.</p>
+<aside class="notes"><h3>IIS loses track of where the query starts</h3><p>Start with the line HTTP.sys sees. It separates the path from the query and applies different checks to each. The cookieless session filter then removes the session ID and rewrites the URL.</p><p>Press Next. The saved position can point into the query after the rewrite. This happens when the rewrite resolves a “go up one folder” step that sits right before the query. The output gets shorter, but the saved position does not move. The pink span now counts as part of the path. These bars show how the server classifies the same text, not literal byte offsets.</p><p>The native rewrite helper is in iisutil.dll. The application itself does not need to use cookieless sessions. The next question is how ASP.NET validates this new path.</p>
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
 </section>
 
@@ -1167,7 +1167,7 @@ body{background-color:var(--ground)}
 <table class="dot-checks"><thead><tr><th>Segment</th><th>ASP.NET long-path check</th><th>Legacy .NET resolver</th></tr></thead>
 <tbody><tr><td>..</td><td>Flags directory traversal</td><td>Go up one directory</td></tr>
 <tr data-f="1"><td class="lime">...</td><td class="lime">Can pass validation</td><td>Go up one directory</td></tr></tbody></table>
-<div class="finding" data-f="1"><div><strong>Impact</strong> &nbsp;IIS can read files outside the site root if the worker has access.</div></div>
+<div class="finding" data-f="1"><div><strong>Impact</strong> &nbsp;ASP.NET can load a page outside the site root if the worker has access.</div></div>
 </div></div>
 <aside class="more"><h3>Why validation falls short</h3><ul>
 <li>The physical path includes the site’s root folder. Its length can differ from the URL length.</li>
@@ -1178,7 +1178,7 @@ body{background-color:var(--ground)}
 <aside class="notes"><h3>Why a validated path can leave the site root</h3>
 <p>This is insufficient input validation. Imagine the site lives in a folder called Site. Moving up one level from Site puts you in the folder that contains Site. Files there can sit outside the web application.</p>
 <p>Press Next. The resolver treats both rows as a move up one directory. The long-path check can let the second row through because it recognizes fewer forms of the same operation. The check runs, but its decision can be wrong.</p>
-<p>This is a path traversal bug. It does not grant extra file permissions. The worker still needs access to the file. In the study, the path reached a page in the Windows component store.</p>
+<p>This is a path traversal bug. It does not grant extra file permissions. The worker still needs access to the file. It is not a general file read either: IIS serves static files through its own code, which does not follow this traversal. In the study, the path reached a page in the Windows component store.</p>
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
 </section>
 
@@ -1261,11 +1261,11 @@ body{background-color:var(--ground)}
       <li>December 8, 17:59 UTC: the CVE goes public.</li>
       <li>5 hours 25 minutes later: first probe, per GreyNoise.</li>
       <li>13 hours 9 minutes later: first observed attempt.</li>
-      <li>A public proof of concept existed by the morning of December 9.</li>
+      <li>VulnCheck published a proof of concept on December 8, the day of the patch.</li>
     </ul>
   </aside>
   <aside class="notes"><h3>GreyNoise saw an exploit attempt after 13 hours</h3><p>GreyNoise first observed a probe 5 hours and 25 minutes after disclosure. The first exploit attempt it observed came 13 hours and 9 minutes after disclosure, at 07:08 UTC on December 9.</p>
-<p>Those are timestamps from one sensor network. Other organizations may have seen earlier activity. For a team waiting until the next maintenance window, even the observed interval was short.</p><p class="src">Sources: <a href="https://xbow.com/labs/field-notes/nemesiis-the-vengeance-of-unicode">XBOW (GreyNoise timings)</a>, <a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security timeline</a>.</p></aside>
+<p>Those are timestamps from one sensor network. Other organizations may have seen earlier activity. For a team waiting until the next maintenance window, even the observed interval was short.</p><p class="src">Sources: <a href="https://xbow.com/labs/field-notes/nemesiis-the-vengeance-of-unicode">XBOW (GreyNoise timings)</a>, <a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security timeline</a>, <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress (proof of concept date)</a>.</p></aside>
 </section>
 
 <section data-ref="15" class="slide" data-path="/part-1/four-days" aria-label="Huntress reported ransomware within four days">
@@ -1547,9 +1547,9 @@ body{background-color:var(--ground)}
 
 <section data-ref="25" class="slide" data-path="/part-2/no-owners" aria-label="Which products still receive security updates?">
   <div class="canvas">
-    <svg class="viz stg down" viewBox="0 0 1440 600" role="img" aria-label=".NET Framework gets security fixes only. Windows Server 2012 support ended in October 2026. Exchange 2016 and 2019 are out of support">
+    <svg class="viz stg down" viewBox="0 0 1440 600" role="img" aria-label=".NET Framework gets security fixes only. Paid updates for Windows Server 2012 ended in October 2026. Exchange 2016 and 2019 are out of support">
       <g><rect class="lq" x="178" y="78" width="124" height="124"/><path class="lq" d="M178 78L302 202M302 78L178 202"/><text x="240" y="282" text-anchor="middle" font-size="32">.NET Framework</text><text class="q" x="240" y="326" text-anchor="middle" font-size="22">security fixes only</text></g>
-      <g><rect class="lq" x="658" y="78" width="124" height="124"/><path class="lq" d="M658 78L782 202M782 78L658 202"/><text x="720" y="282" text-anchor="middle" font-size="32">Windows Server 2012</text><text class="q" x="720" y="326" text-anchor="middle" font-size="22">support ended October 2026</text></g>
+      <g><rect class="lq" x="658" y="78" width="124" height="124"/><path class="lq" d="M658 78L782 202M782 78L658 202"/><text x="720" y="282" text-anchor="middle" font-size="32">Windows Server 2012</text><text class="q" x="720" y="326" text-anchor="middle" font-size="22">paid updates ended October 2026</text></g>
       <g><rect class="lq" x="1138" y="78" width="124" height="124"/><path class="lq" d="M1138 78L1262 202M1262 78L1138 202"/><text x="1200" y="282" text-anchor="middle" font-size="32">Exchange 2016 and 2019</text><text class="q" x="1200" y="326" text-anchor="middle" font-size="22">out of support</text></g>
       <text class="g" x="720" y="446" text-anchor="middle" font-size="29">Only third-party micropatches were available for Server 2012.</text>
     </svg>
@@ -1640,12 +1640,12 @@ body{background-color:var(--ground)}
     <ul>
       <li>The right column covers attacks reported on default installations.</li>
       <li>Hard means special conditions and tuning for each target.</li>
-      <li>PHP2Shell: one public exploit needed about 24 tries for each shell.</li>
-      <li>Java4Shell: needs one CPU feature, one Java version, and a tuned heap.</li>
+      <li>PHP2Shell: in its first five days, no public exploit worked reliably on a default PHP setup.</li>
+      <li>Java4Shell: needs one CPU feature, Java 17.0.6 or later, and a tuned heap.</li>
     </ul>
   </aside>
   <aside class="notes"><h3>Exploit requirements and reported attacks</h3><p>This chart classifies seven examples using public reporting. The horizontal axis summarizes the conditions an exploit requires. The vertical axis shows the reported use. These are broad categories and the observation windows differ.</p>
-<p>NemesIIS and WP2Shell affected common default installations. Several other issues depended on a particular build or configuration. A KEV listing establishes known exploitation, but it does not tell us how frequently an exploit succeeds.</p><p class="src">Sources: <a href="https://github.com/4rthurAI/something2shell">something2shell tracker</a>, <a href="https://www.crowdsec.net/vulntracking-report/cve-2026-109618-php2shell-no-mass-exploitation-yet">CrowdSec on PHP2Shell</a>.</p></aside>
+<p>NemesIIS and WP2Shell affected common default installations. Several other issues depended on a particular build or configuration. A KEV listing establishes known exploitation, but it does not tell us how frequently an exploit succeeds.</p><p class="src">Sources: <a href="https://github.com/4rthurAI/something2shell">something2shell tracker</a>, <a href="https://www.crowdsec.net/vulntracking-report/cve-2026-109618-php2shell-no-mass-exploitation-yet">CrowdSec on PHP2Shell</a>, <a href="https://censys.com/advisory/cve-2026-114938/">Censys on Java4Shell</a>.</p></aside>
 </section>
 
 <section data-ref="30" class="slide" data-path="/part-3/every-bug-gets-a-website" aria-label="What a vulnerability website can tell you">
@@ -1662,13 +1662,13 @@ body{background-color:var(--ground)}
   <aside class="more">
     <h3>Limits of public trackers</h3>
     <ul>
-      <li>A NemesIIS-branded third-party site still said "not exploited" days into mass exploitation. Its status froze on December 8.</li>
+      <li>A NemesIIS-branded third-party site still said "not exploited" days into mass exploitation. It was updated by December 14.</li>
       <li>196 public GitHub repos named the CVE by December 12. A match is not a working exploit.</li>
       <li>Fake proof-of-concept repos are a known way to spread malware.</li>
       <li>Write-ups disagree on basics: the hour CISA listed the bug, and the day its ransomware flag changed.</li>
     </ul>
   </aside>
-  <aside class="notes"><h3>What a vulnerability website can tell you</h3><p>A website can be a convenient place to find patch links. Check the date and the underlying sources before relying on its status. One third-party NemesIIS tracker still showed an earlier assessment after responders had reported exploitation.</p>
+  <aside class="notes"><h3>What a vulnerability website can tell you</h3><p>A website can be a convenient place to find patch links. Check the date and the underlying sources before relying on its status. One third-party NemesIIS tracker still showed an earlier assessment after responders had reported exploitation. It has since been updated.</p>
 <p>The number of repositories that mention a CVE also tells you very little about how many working exploits exist.</p><p>Press Right to fill the screen with alerts. When every alert says “CRITICAL,” how do you decide what to patch first? Press Right again to compare those labels with evidence of exploitation.</p><p class="src">Sources: <a href="https://nemesiis.org/">nemesiis.org</a>, <a href="https://brandefense.io/security-news/nemesiis-iis2bleed-iis-code-execution/">Brandefense</a>.</p></aside>
 </section>
 
@@ -1894,7 +1894,7 @@ body{background-color:var(--ground)}
       <li><a href="https://github.com/malwarejake/nemesiis-vendor-watchlist">malwarejake: NemesIIS vendor watchlist</a></li>
       <li><a href="https://securityboulevard.com/2026/12/a-costly-disconnect-between-marketed-vulnerability-disclosures-and-practical-reality/">Tenable: marketed disclosures and reality</a></li>
       <li><a href="https://daily.dev/posts/every-bug-is-now-a-something2shell-and-defenders-are-tired-zgwzwlokp">daily.dev: every bug is now a something2Shell</a></li>
-      <li><a href="https://nemesiis.org/">nemesiis.org</a> <span>(third party, status frozen at Dec 8)</span></li>
+      <li><a href="https://nemesiis.org/">nemesiis.org</a> <span>(third party, status as of Dec 14)</span></li>
 <li><a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Microsoft Azure WAF mitigations</a></li>
 <li><a href="https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis">Akamai Rapid Rule 3000993</a></li>
 <li><a href="https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/">Cloudflare WAF release, Dec 9</a></li>
