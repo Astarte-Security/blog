@@ -873,6 +873,20 @@ body{background-color:var(--ground)}
 .hunt13 .event13.hot13 .num13{color:var(--ground);background:var(--hot)}
 .hunt13 .event13.hot13 b{color:var(--hot)}
 .hunt13 .callout{border:none;background:color-mix(in srgb,var(--hot) 7%,transparent);padding:16px 18px;font-size:25px}
+.fix19 .policy{font-size:28px}
+.fix19 .rule{display:grid;grid-template-columns:390px 190px 1fr;gap:24px;align-items:center;min-height:110px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.fix19 .rule.head19{min-height:0;margin-top:21px;padding:14px 16px;background:var(--panel);color:var(--mint)}
+.fix19 .rule b{font-size:29px}
+.fix19 .rule small{display:block;font:500 23px/1.3 var(--mono);color:var(--quiet)}
+.fix19 .when19{font-size:30px;font-weight:650;color:var(--mint)}
+.fix19 .cve19{font-size:25px}
+.fix19 .nb19{white-space:nowrap}
+.fix19 .rule:nth-last-child(2){border-bottom:0}
+.fix19 .callout{font-size:25px}
+.hold19 .rule:not(.head19){grid-template-columns:340px 540px 1fr;gap:20px;min-height:82px;padding:9px 16px;font-size:24px;line-height:1.3}
+.hold19 .rule.head19{grid-template-columns:340px 540px 1fr;gap:20px}
+.hold19 .rule b{font-size:27px}
+.hold19 .rule:not(.head19)>div:last-child{font-size:22px;color:var(--quiet)}
 .census16 .coverage16{margin:22px 0;width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
 .coverage16 th{font:600 21px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--panel);color:var(--quiet);padding:15px 21px}
 .coverage16 th:nth-child(1){width:18%}
@@ -1417,6 +1431,28 @@ body{background-color:var(--ground)}
 <p>If compromise is suspected, isolate the server and preserve evidence before a reboot clears volatile state. Investigate persistence, replace affected keys and credentials, and verify recovery before restoring access.</p><p class="src">Sources: <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress</a>, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>.</p></aside>
 </section>
 
+<section data-ref="18.5" class="slide" data-path="/part-1/three-updates" aria-label="Three updates, not one">
+<div class="canvas"><div class="security-panel fix19" role="group" aria-label="Microsoft released three updates for three different bugs. The December 8 .NET Framework update fixes NemesIIS, CVE-2026-142748. The December 8 Windows update fixes iis2bleed, CVE-2026-145705, a memory leak in HTTP.sys. The December 10 out-of-band Windows update fixes CVE-2026-105519, an access bypass in IIS, and includes the December 8 Windows fixes. A server needs two packages: the .NET Framework update and the December 10 Windows update.">
+<div class="policy"><span class="teal">Three updates for three different bugs.</span> No single update fixes all three.</div>
+<div class="rule head19 overline"><div>Update</div><div>Released</div><div>What it fixes</div></div>
+<div class="rule"><div><b>.NET Framework</b><small>security update</small></div><div class="when19">DEC 08</div><div><b class="pink">NemesIIS</b> <span class="cve19">&nbsp;CVE-2026-142748</span><small>A request with no login runs code in ASP.NET.</small></div></div>
+<div class="rule" data-f="1"><div><b>Windows</b><small>monthly security update</small></div><div class="when19">DEC 08</div><div><b class="green">iis2bleed</b> <span class="cve19">&nbsp;CVE-2026-145705</span><small>HTTP.sys can leak server memory.</small></div></div>
+<div class="rule" data-f="2"><div><b>Windows</b><small>out-of-band update</small></div><div class="when19">DEC 10</div><div><b class="teal">Second IIS bug</b> <span class="cve19">&nbsp;CVE-2026-105519</span><small>A request with no login can bypass access rules.</small></div></div>
+<div class="callout" data-f="3"><strong class="green">A server needs two packages.</strong> The December 10 Windows update includes the December 8 Windows fixes. It does not include the .NET Framework fix.</div>
+</div></div>
+<aside class="more"><h3>What each update fixes</h3><ul>
+<li>NemesIIS, CVSS 9.8: code injection in ASP.NET on .NET Framework. The earlier slides cover this bug.</li>
+<li>iis2bleed, CVSS 7.5: an out-of-bounds read in HTTP.sys over HTTP/2 or HTTP/3. CERT-EU says it can leak <code>web.config</code>, which can hold the machine key.</li>
+<li>CVE-2026-105519, CVSS 8.1: needs Forms authentication or URL-based authorization. Microsoft marks it as exploited.</li>
+<li>Microsoft lists iis2bleed as not exploited as of December 15. Precursor’s tracker reports attempts against sensors since December 11.</li>
+<li>The affected Windows versions differ for each bug. Check each advisory against the server’s OS.</li>
+</ul></aside>
+<aside class="notes"><h3>Three updates, not one</h3><p>The name NemesIIS covers one bug. Microsoft released three updates that week, for three different bugs. The first is the December 8 .NET Framework update. It fixes NemesIIS.</p>
+<p>Press Next. The December 8 Windows update fixes iis2bleed, an out-of-bounds read in HTTP.sys. CERT-EU says it can leak web.config. That file can hold the machine key from the previous slide.</p>
+<p>Press Next. On December 10, Microsoft released an out-of-band Windows update for CVE-2026-105519. This second IIS bug lets a request with no login bypass access restrictions. It needs Forms authentication or URL-based authorization.</p>
+<p>Press Next. No single update fixes all three. The December 10 Windows update includes the December 8 Windows fixes, but it does not include the .NET Framework fix. So a server needs two packages. The next slide shows how to install them.</p><p class="src">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>, <a href="https://www.cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU</a>, <a href="https://brandefense.io/security-news/nemesiis-iis2bleed-iis-code-execution/">Brandefense on iis2bleed</a>, <a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security tracker</a>. The iis2bleed status is from Microsoft’s advisory for CVE-2026-145705, checked December 15.</p></aside>
+</section>
+
 <section data-ref="19" class="slide" data-path="/part-1/homework" aria-label="Which updates do IIS servers need?">
   <div class="canvas">
     <svg class="viz custom" role="img" aria-label="Install the December 8 .NET Framework update and the December 10 Windows update, then reboot once and verify installation. If compromise is suspected, isolate and preserve evidence before rebooting." viewBox="0 0 1440 600" data-box="0 0 1440 550">
@@ -1432,6 +1468,29 @@ body{background-color:var(--ground)}
 </section>
 
 <!-- ============ PART 2 ============ -->
+<section data-ref="19.5" class="slide" data-path="/part-1/cannot-patch" aria-label="If you cannot patch">
+<div class="canvas"><div class="security-panel fix19 hold19" role="group" aria-label="Microsoft lists four temporary controls for servers that cannot be updated now. Restrict access to the networks and users that need the application. Apply the WAF vendor’s NemesIIS rule. Turn off legacy path handling in every .NET Framework 4.x application. Turn off URL line pragmas where an application sets them to true. Microsoft says these controls may not stop every exploit variant and do not replace the updates.">
+<div class="policy"><span class="teal">Temporary controls from Microsoft</span> for servers you cannot update now.</div>
+<div class="rule head19 overline"><div>Control</div><div>What to do</div><div>Scope and limits</div></div>
+<div class="rule"><div><b>Restrict access</b></div><div>Allow only the networks and users that need the application.</div><div>Covers NemesIIS and <span class="nb19">CVE-2026-105519.</span></div></div>
+<div class="rule"><div><b>WAF rule</b></div><div>Apply your vendor’s NemesIIS rule.</div><div>Does not cover <span class="nb19">CVE-2026-105519.</span></div></div>
+<div class="rule"><div><b>Legacy path handling</b></div><div>Turn it off in every .NET Framework 4.x application. Test each change.</div><div>NemesIIS only. Not possible on <span class="nb19">.NET 2.0 to 3.5.</span></div></div>
+<div class="rule"><div><b>URL line pragmas</b></div><div>Turn them off where an application sets them to true.</div><div>NemesIIS only. Off by default.</div></div>
+<div class="callout"><strong class="pink">Microsoft:</strong> these controls may not stop every exploit variant. They do not replace the updates.</div>
+</div></div>
+<aside class="more"><h3>Where each setting lives</h3><ul>
+<li>Legacy path handling: set <code>Switch.System.IO.UseLegacyPathHandling</code> to false, or set <code>targetFramework</code> on <code>httpRuntime</code> to 4.6.2 or later.</li>
+<li>A <code>targetFramework</code> on <code>compilation</code> does not turn it off. Check <code>web.config</code>, <code>machine.config</code>, the registry and startup code for a true value.</li>
+<li>URL line pragmas: check <code>urlLinePragmas</code> on <code>compilation</code> and <code>LinePragmas</code> in page, control and master directives.</li>
+<li>WAF rules: Azure WAF custom rules, Akamai rule 3000993 and Cloudflare’s managed and free rules.</li>
+<li>For iis2bleed, CERT-EU says only disabling HTTP/2 and HTTP/3 in HTTP.sys stops the leak. That needs a reboot and breaks gRPC.</li>
+</ul></aside>
+<aside class="notes"><h3>If you cannot patch</h3><p>Some servers cannot take the updates today. Some have no update at all. For both cases, Microsoft lists four temporary controls.</p>
+<p>The first two cover NemesIIS and CVE-2026-105519. Restrict access so that only the networks and users that need the application can reach it. Apply your WAF vendor’s rules. Each bug needs its own rule.</p>
+<p>The last two are ASP.NET settings and apply to NemesIIS only. Turn off legacy path handling in every .NET Framework 4.x application, and test each change. Applications on .NET Framework 2.0 to 3.5 cannot turn it off. Turn off URL line pragmas where an application has set them to true. They are off by default.</p>
+<p>Microsoft says these controls may not stop every exploit variant and do not replace the updates. Legacy path handling is a compatibility setting that keeps old applications working. Part 2 looks at settings like this one.</p><p class="src">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>, <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Azure WAF</a>, <a href="https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis">Akamai</a>, <a href="https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/">Cloudflare</a>, <a href="https://www.cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU</a>.</p></aside>
+</section>
+
 <section data-ref="20" class="slide part scene" data-path="/part-2" aria-label="Why legacy settings still matter">
   <div class="canvas">
     <div class="copy"><p class="num">PART 02</p><h2>Why <em>legacy</em><br>settings matter</h2><p>An upgrade can preserve older path rules.</p></div>
