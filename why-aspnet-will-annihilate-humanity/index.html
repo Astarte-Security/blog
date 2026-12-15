@@ -779,6 +779,15 @@ body{background-color:var(--ground)}
 .trace-body .branch.warn{border-color:var(--gold)}
 .trace-body .branch.warn.shown .partial{animation:traceDraw .6s .16s ease-out both}
 @keyframes traceDraw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.trace-body .in95{display:flex;align-items:baseline;gap:22px;margin:0 0 14px;font:700 31px/1.3 var(--mono)}
+.trace-body .in95 small{font:650 22px/1.25 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--quiet)}
+.trace-body .steps95{width:100%;border-collapse:collapse;font:500 25px/1.3 var(--mono)}
+.steps95 th{font:650 21px/1.25 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mint);text-align:left;background:var(--panel);padding:11px 16px}
+.steps95 td{padding:13px 16px;border-bottom:1px solid var(--line)}
+.steps95 td:first-child{width:76px;color:var(--quiet);font-weight:700}
+.steps95 td:nth-child(3){width:300px;font-weight:700;font-size:28px;white-space:pre}
+.steps95 td:nth-child(4){width:330px;font-weight:700;font-size:28px}
+.steps95 td small{font:500 22px/1 var(--mono);color:var(--quiet)}
 .trace-body .vb{border:2px solid var(--line);background:var(--panel);margin-top:21px}
 .trace-body .vb .t-label{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:2px solid var(--line);font-size:21px}
 .trace-body .vb pre{font:550 31px/1.55 var(--mono);padding:16px 26px;margin:0;color:var(--ink)}
@@ -882,6 +891,19 @@ body{background-color:var(--ground)}
 .fix19 .cve19{font-size:25px}
 .fix19 .nb19{white-space:nowrap}
 .fix19 .rule:nth-last-child(2){border-bottom:0}
+.need115 .rule:not(.head19){grid-template-columns:330px 1fr 520px;gap:20px;min-height:98px;padding:10px 16px;font-size:25px;line-height:1.32}
+.need115 .rule.head19{grid-template-columns:330px 1fr 520px;gap:20px}
+.need115 .rule:not(.head19)>div:last-child{font-size:23px;color:var(--quiet)}
+.views09 .policy{font-size:28px}
+.views09 .req09{display:flex;align-items:baseline;gap:24px;margin:20px 0 8px;background:var(--panel);border-left:5px solid var(--mint);padding:15px 22px;font:600 31px/1.3 var(--mono)}
+.views09 .req09 small{font:650 22px/1 var(--mono);color:var(--quiet);letter-spacing:.05em;text-transform:uppercase}
+.views09 .rule{display:grid;grid-template-columns:370px 560px 1fr;gap:20px;align-items:center;min-height:84px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.views09 .rule:nth-last-child(2){border-bottom:0}
+.views09 .rule b{font-size:27px}
+.views09 .val09{font:600 27px/1.3 var(--mono);white-space:nowrap}
+.views09 .rule>div:last-child{font-size:23px;color:var(--quiet)}
+.views09 .dim09{color:var(--quiet)}
+.views09 .callout{font-size:25px}
 .fix19 .callout{font-size:25px}
 .hold19 .rule:not(.head19){grid-template-columns:340px 540px 1fr;gap:20px;min-height:82px;padding:9px 16px;font-size:24px;line-height:1.3}
 .hold19 .rule.head19{grid-template-columns:340px 540px 1fr;gap:20px}
@@ -1134,29 +1156,52 @@ body{background-color:var(--ground)}
 <p>For a Visual Basic page, the vulnerable code generator copies that path into a string without escaping it correctly. The important question is how text from an HTTP request gets into a file path.</p><p class="src">Source: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>.</p></aside>
 </section>
 
+<section data-ref="8.3" class="slide" data-path="/part-1/three-views" aria-label="One URL, three views">
+<div class="canvas"><div class="security-panel views09" role="group" aria-label="IIS hands ASP.NET several views of one URL. For a request to /app/page.aspx/extra with the query x=1, the file path is /app/page.aspx, the path is /app/page.aspx/extra and the physical path is the file on disk. IIS and ASP.NET each make decisions from these values, so they must agree. Each bug in the chain makes two components read the same URL differently.">
+<div class="policy"><span class="teal">IIS hands ASP.NET several views of one URL.</span> Each one drives a different decision.</div>
+<div class="req09"><small>Request</small><span>GET <span class="teal">/app/page.aspx</span><span class="green">/extra</span><span class="dim09">?x=1</span></span></div>
+<div class="rule"><div><b>Request.FilePath</b></div><div class="val09"><span class="teal">/app/page.aspx</span></div><div>The page to run.</div></div>
+<div class="rule"><div><b>Request.Path</b></div><div class="val09"><span class="teal">/app/page.aspx</span><span class="green">/extra</span></div><div>The whole path, with the extra text.</div></div>
+<div class="rule"><div><b>Request.PhysicalPath</b></div><div class="val09">C:&#92;inetpub&#92;wwwroot<span class="teal">&#92;app&#92;page.aspx</span></div><div>The file on disk.</div></div>
+<div class="callout"><strong class="green">These views must agree.</strong> Each bug in the chain makes two components read the same URL differently.</div>
+</div></div>
+<aside class="more"><h3>Why the views matter</h3><ul>
+<li>HTTP.sys parses the request first, in the kernel. It checks the path and the query with different rules.</li>
+<li>IIS and ASP.NET share one process. ASP.NET calls back into IIS for path parsing.</li>
+<li>Each one makes its own routing and access decisions from these values.</li>
+<li>ASP.NET checks banned characters and URL length on the normalized path. It picks the page from the file path.</li>
+<li>The query, <code>x=1</code>, stays apart from all three views.</li>
+</ul></aside>
+<aside class="notes"><h3>One URL, three views</h3><p>Before the attacker’s URL, look at a normal one. The request asks for a page, adds some extra path text and ends with a query.</p>
+<p>IIS hands ASP.NET several views of that one URL. The file path names the page to run. The path is the whole path, with the extra text. The physical path is the file on disk. The query stays separate.</p>
+<p>IIS and ASP.NET each make routing and access decisions from these values, so the values must agree. Every bug in the next slides is a place where two components read the same URL differently. Keep these three names in mind.</p><p class="src">Source: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>, sample request.</p></aside>
+</section>
+
 <section data-ref="8.5" class="slide url-demo" data-phase="0" data-path="/part-1/request-fields" aria-label="What the attacker sends">
-<div class="canvas"><div class="url-view" data-print="https://demo.invalid/[session]/[quote + VB code]/[folders]/default.aspx/[padding]?[query]">
+<div class="canvas"><div class="url-view" data-print="https://demo.invalid/[session]/[quote + VB code]/[folders]/default.aspx/[filler]?[query]">
 <div class="url-label"><strong>The encoded URL</strong><i></i><small>REDACTED EXAMPLE</small></div>
-<div class="wire" aria-live="polite"><span class="host">https://demo.invalid/</span><span class="token" data-raw="%5Bsession%5D/" style="--t:var(--u1)">%5Bsession%5D/</span><i class="break join"></i><span class="token" data-raw="%5Bquote%20%2B%20VB%20code%5D/" style="--t:var(--u2)">%5Bquote%20%2B%20VB%20code%5D/</span><i class="break"></i><span class="token" data-raw="%5Bfolders%5D/" style="--t:var(--u3)">%5Bfolders%5D/</span><span class="token" data-raw="default.aspx/" style="--t:var(--u4)">default.aspx/</span><span class="token" data-raw="%5Bpadding%5D" style="--t:var(--u5)">%5Bpadding%5D</span><span class="token" data-raw="?%5Bquery%5D" style="--t:var(--u6)">?%5Bquery%5D</span></div>
-<div class="key off" data-f="1"><b style="--t:var(--u1)">Session ID<small>BUG 1</small></b><b style="--t:var(--u2)">Quote + VB<small>BUG 3</small></b><b style="--t:var(--u3)">Folders<small>BUG 2</small></b><b style="--t:var(--u4)">Page<small>TARGET</small></b><b style="--t:var(--u5)">Padding<small>BUG 2</small></b><b style="--t:var(--u6)">Query<small>BUG 1</small></b></div>
+<div class="wire" aria-live="polite"><span class="host">https://demo.invalid/</span><span class="token" data-raw="%5Bsession%5D/" style="--t:var(--u1)">%5Bsession%5D/</span><i class="break join"></i><span class="token" data-raw="%5Bquote%20%2B%20VB%20code%5D/" style="--t:var(--u2)">%5Bquote%20%2B%20VB%20code%5D/</span><i class="break"></i><span class="token" data-raw="%5Bfolders%5D/" style="--t:var(--u3)">%5Bfolders%5D/</span><span class="token" data-raw="default.aspx/" style="--t:var(--u4)">default.aspx/</span><span class="token" data-raw="%5Bfiller%5D" style="--t:var(--u5)">%5Bfiller%5D</span><span class="token" data-raw="?%5Bquery%5D" style="--t:var(--u6)">?%5Bquery%5D</span></div>
+<div class="key off" data-f="1"><b style="--t:var(--u1)">Session ID<small>BUG 1</small></b><b style="--t:var(--u2)">Quote + VB<small>BUG 3</small></b><b style="--t:var(--u3)">Folders<small>BUG 2</small></b><b style="--t:var(--u4)">Page<small>TARGET</small></b><b style="--t:var(--u5)">Filler<small>BUG 1</small></b><b style="--t:var(--u6)">Query<small>BUG 1</small></b></div>
 <div class="escapes off" data-f="2"><b><em>%5B</em> → <strong>[</strong></b><b><em>%20</em> → <strong>space</strong></b><b><em>%2B</em> → <strong>+</strong></b><b><em>%5D</em> → <strong>]</strong></b></div>
 <div class="explain"><article class="part-card" style="--t:var(--u1)" data-f="3"><h3><b>01</b> Session ID <small>BUG 1</small></h3><p>The rewrite that removes the ID can keep the query’s old position.</p></article>
 <article class="part-card" style="--t:var(--u2)" data-f="4"><h3><b>02</b> Quote + VB <small>BUG 3</small></h3><p>An unescaped quote ends the path string. VB reads the next text as code.</p></article>
 <article class="part-card" style="--t:var(--u3)" data-f="5"><h3><b>03</b> Folders <small>BUG 2</small></h3><p>Legacy .NET can resolve a folder name as a move to the parent.</p></article>
 <article class="part-card" style="--t:var(--u4)" data-f="6"><h3><b>04</b> Page <small>TARGET</small></h3><p>Windows ships a compressed copy of default.aspx in WinSxS.</p></article>
-<article class="part-card" style="--t:var(--u5)" data-f="7"><h3><b>05</b> Padding <small>BUG 2</small></h3><p>A longer physical path can change how ASP.NET checks it.</p></article>
+<article class="part-card" style="--t:var(--u5)" data-f="7"><h3><b>05</b> Filler <small>BUG 1</small></h3><p>Its length sets how much query text IIS counts as path.</p></article>
 <article class="part-card" style="--t:var(--u6)" data-f="8"><h3><b>06</b> Query <small>BUG 1</small></h3><p>HTTP.sys checked the path before IIS added this query text.</p></article>
 </div></div></div>
 <aside class="more"><h3>Reading the example</h3><ul>
 <li>This is a schematic version of Searchlight Cyber’s request. Brackets stand in for omitted input.</li>
 <li>Part 02 marks the quote that ends the file path string in generated VB source. URL decoding and VB string parsing are separate steps.</li>
 <li>The X-Marker header appeared in the server’s response. The client did not send it as a request header.</li>
-<li>The numbers 01–06 follow the URL. Cyan marks the IIS rewrite, green marks path validation and pink marks VB compilation. The page is the target.</li></ul></aside>
+<li>The numbers 01–06 follow the URL. Cyan marks the IIS rewrite, green marks path validation and pink marks VB compilation. The page is the target.</li>
+<li>Part 02 starts with a colon. A stray colon switches ASP.NET to the weaker path check in Bug 2.</li></ul></aside>
 <aside class="notes"><h3>What the attacker sends</h3>
 <p>Start with the URL. Searchlight sent a GET request. The important input is in the URL itself. This illustration uses a stand-in host and substitutes labels for the exploit syntax and code.</p>
 <p>Advance once to separate the fields by color. Advance again to decode the percent escapes. Point out how a space takes three characters in the encoded form. Decoding only makes the text readable.</p>
-<p>The six fields map to three bugs. The session marker and the query belong to the same rewrite bug. The folders and the padding affect path validation. Point to the start of the pink field, part 02. The quote belongs to the path text, but the VB compiler reads it as the end of the string. ASP.NET did not escape it when generating the source. IIS rewrites the session information. Searchlight demonstrated execution by adding X-Marker to the response headers.</p>
-<p>The folder names affect which file the server finds. Windows includes a compressed copy of default.aspx in its WinSxS component store. The customer never had to deploy that page. The physical path length affects path validation. Finish on the question mark. How can text that started in the query become part of a file path?</p>
+<p>The six fields map to three bugs. The session marker, the filler and the query belong to the same rewrite bug. The folders affect path validation. So does a colon at the start of part 02. Point to the start of the pink field, part 02. The quote belongs to the path text, but the VB compiler reads it as the end of the string. ASP.NET did not escape it when generating the source. IIS rewrites the session information. Searchlight demonstrated execution by adding X-Marker to the response headers.</p>
+<p>The folder names affect which file the server finds. Windows includes a compressed copy of default.aspx in its WinSxS component store. The customer never had to deploy that page. The filler is a folder that the rewrite removes. Its length sets how much of the query moves into the path. Finish on the question mark. How can text that started in the query become part of a file path?</p>
+<p>Searchlight’s writeup names the bugs in a different order. Bug 1 here is its Gadget B, Bug 2 is Gadget A and Bug 3 is Gadget C.</p>
 <p class="src">Adapted from <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS: The Path to RCE in Microsoft IIS</a>, opening request and response.</p></aside>
 </section>
 
@@ -1171,13 +1216,38 @@ body{background-color:var(--ground)}
 <div class="finding" data-f="1"><div><strong>Result</strong> &nbsp;ASP.NET gets path text that HTTP.sys checked only as query data.</div></div>
 </div></div>
 <aside class="more"><h3>Why cookieless sessions matter</h3><ul><li>Older ASP.NET sites can carry a session ID in the path. An IIS filter removes it before routing.</li><li>The filter can run even if the app uses cookies. In the affected rewrite, the saved query position can become stale.</li><li>The question marks in this diagram show where each component splits the URL. No extra question mark arrives on the wire.</li><li>The comparison shows whether the saved position still matches the rewritten URL.</li></ul></aside>
-<aside class="notes"><h3>IIS loses track of where the query starts</h3><p>Start with the line HTTP.sys sees. It separates the path from the query and applies different checks to each. The cookieless session filter then removes the session ID and rewrites the URL.</p><p>Press Next. The saved position can point into the query after the rewrite. This happens when the rewrite resolves a “go up one folder” step that sits right before the query. The output gets shorter, but the saved position does not move. The pink span now counts as part of the path. These bars show how the server classifies the same text, not literal byte offsets.</p><p>The native rewrite helper is in iisutil.dll. The application itself does not need to use cookieless sessions. The next question is how ASP.NET validates this new path.</p>
+<aside class="notes"><h3>IIS loses track of where the query starts</h3><p>Start with the line HTTP.sys sees. It separates the path from the query and applies different checks to each. The cookieless session filter then removes the session ID and rewrites the URL.</p><p>Press Next. The saved position can point into the query after the rewrite. This happens when the rewrite resolves a “go up one folder” step that sits right before the query. The output gets shorter, but the saved position does not move. The pink span now counts as part of the path. These bars show how the server classifies the same text, not literal byte offsets.</p><p>The native rewrite helper is in iisutil.dll. The application itself does not need to use cookieless sessions. The next slide walks through a short example.</p>
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
 </section>
 
+<section data-ref="9.5" class="slide trace" data-path="/part-1/bug-1-steps" aria-label="The rewrite bug, step by step">
+<div class="canvas"><div class="trace-body" role="group" aria-label="A short example from Searchlight’s writeup. The input is a folder, a go-up step and a query. The rewrite saves the query position as 3 when it reads the question mark. The go-up step then shrinks the output to one character, but the saved position stays at 3. IIS splits the rewritten URL at position 3, so the first two characters of the query count as path.">
+<div class="rail"><div class="station lit"><b>01</b>IIS rewrite</div><div class="station"><b>02</b>Path validation</div><div class="station"><b>03</b>VB.NET compiler</div></div>
+<div class="in95"><small>Input</small><span><span class="mint">/a/..</span><span class="pink">?q=1</span></span><small>after the session ID is removed</small></div>
+<table class="steps95"><thead><tr><th>Step</th><th>What the rewrite does</th><th>Output so far</th><th>Saved query position</th></tr></thead>
+<tbody><tr><td>1</td><td>Copies the folder. Two dots are pending.</td><td>/a/</td><td><small>not set</small></td></tr>
+<tr data-f="1"><td>2</td><td>Reads “?” and saves the query position.</td><td>/a/</td><td class="mint">3</td></tr>
+<tr data-f="2"><td>3</td><td>Goes up one folder. The output shrinks.</td><td>/</td><td class="pink">3 <small>should be 1</small></td></tr>
+<tr data-f="3"><td>4</td><td>Copies the query text.</td><td>/<span class="pink">?q</span>=1</td><td class="pink">3</td></tr></tbody></table>
+<div class="finding" data-f="4"><div><strong>Result</strong> &nbsp;IIS splits at position 3: path <b class="pink">/?q</b>, query <b>=1</b>. Two query characters became path.</div></div>
+</div></div>
+<aside class="more"><h3>Reading the example</h3><ul>
+<li>The example comes from Searchlight’s writeup. It shows the rewrite’s bookkeeping and does nothing harmful by itself.</li>
+<li>Positions count characters in the output, starting at 0. The correct split is path <code>/</code> and query <code>q=1</code>.</li>
+<li>HTTP.sys saw <code>q=1</code> as query text, so it never checked it as a path.</li>
+<li>In the full request the removed folder is the filler. A longer filler moves more query text into the path.</li>
+<li>XBOW: the December 10 fix records the position when the question mark is written.</li>
+</ul></aside>
+<aside class="notes"><h3>The rewrite bug, step by step</h3><p>This is the short example from Searchlight’s writeup. The input is one folder, a “go up one folder” step and a query. Step 1: the rewrite copies the folder to its output. The two dots are still pending.</p>
+<p>Press Next. The rewrite reads the question mark and saves where the query starts. The output holds three characters, so the saved position is 3.</p>
+<p>Press Next. Now the rewrite applies the “go up” step. It removes the folder, and the output shrinks to one character. The saved position should move back to 1. It stays at 3.</p>
+<p>Press Next. The rewrite copies the query text. The output is correct. The saved position is not.</p>
+<p>Press Next. IIS splits the URL at position 3. The first two characters of the query now count as path. In the full request, the removed folder is the filler from the URL slide. Searchlight’s request uses 42 filler characters and moves 42 characters of query into the path. HTTP.sys checked that text only as a query. The next question is how ASP.NET validates this new path.</p><p class="src">Sources: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>, <a href="https://xbow.com/labs/field-notes/nemesiis-the-vengeance-of-unicode">XBOW</a> for the fix.</p></aside>
+</section>
+
 <section data-ref="10" class="slide trace" data-path="/part-1/bug-2" aria-label="Why a validated path can leave the site root">
-<div class="canvas"><div class="trace-body" role="group" aria-label="ASP.NET can accept a long path that legacy .NET resolves outside the site root. Validation is incomplete because the two components disagree about what counts as a parent directory.">
-<div class="rail"><div class="station"><b>01</b>IIS rewrite</div><div class="station lit"><b>02</b>Path validation</div><div class="station"><b>03</b>VB.NET compiler</div></div><div class="path-explain"><b>The path check and the file resolver use different rules.</b><br>For long paths, ASP.NET can accept a name that legacy .NET reads as “go up one folder.”</div>
+<div class="canvas"><div class="trace-body" role="group" aria-label="ASP.NET can accept a long path, or a path with a stray colon, that legacy .NET resolves outside the site root. Validation is incomplete because the two components disagree about what counts as a parent directory.">
+<div class="rail"><div class="station"><b>01</b>IIS rewrite</div><div class="station lit"><b>02</b>Path validation</div><div class="station"><b>03</b>VB.NET compiler</div></div><div class="path-explain"><b>The path check and the file resolver use different rules.</b><br>For a long path, or one with a stray colon, ASP.NET can accept a name that legacy .NET reads as “go up one folder.”</div>
 <table class="dot-checks"><thead><tr><th>Segment</th><th>ASP.NET long-path check</th><th>Legacy .NET resolver</th></tr></thead>
 <tbody><tr><td>..</td><td>Flags directory traversal</td><td>Go up one directory</td></tr>
 <tr data-f="1"><td class="lime">...</td><td class="lime">Can pass validation</td><td>Go up one directory</td></tr></tbody></table>
@@ -1186,12 +1256,14 @@ body{background-color:var(--ground)}
 <aside class="more"><h3>Why validation falls short</h3><ul>
 <li>The physical path includes the site’s root folder. Its length can differ from the URL length.</li>
 <li>ASP.NET normally compares the entire path with <code>Path.GetFullPath(path)</code>.</li>
-<li>For a long path, the fallback checks a shorter prefix and looks for parent references in the rest. Its rules differ from the resolver’s.</li>
+<li>For a path over 259 characters, or one with a stray colon, a fallback checks a shorter prefix and looks for parent references in the rest.</li>
 <li>Legacy .NET can move up a directory where ASP.NET saw an ordinary name. The file can then fall outside the site root.</li>
+<li>Legacy rules follow the .NET version a site targets, not the one installed. A server on 4.8 can still target 4.5.</li>
 </ul></aside>
 <aside class="notes"><h3>Why a validated path can leave the site root</h3>
 <p>This is insufficient input validation. Imagine the site lives in a folder called Site. Moving up one level from Site puts you in the folder that contains Site. Files there can sit outside the web application.</p>
-<p>Press Next. The resolver treats both rows as a move up one directory. The long-path check can let the second row through because it recognizes fewer forms of the same operation. The check runs, but its decision can be wrong.</p>
+<p>Press Next. The resolver treats both rows as a move up one directory. The long-path check can let the second row through because it recognizes fewer forms of the same operation. The check runs, but its decision can be wrong. The weaker check applies when the physical path is longer than 259 characters or holds a stray colon. Searchlight’s final request uses the colon.</p>
+<p>People ask why a server on .NET Framework 4.8 is affected. Legacy path handling follows the version the site targets in its configuration, not the version installed. Searchlight says most applications it sees target a version below 4.6.2 or declare none.</p>
 <p>This is a path traversal bug. It does not grant extra file permissions. The worker still needs access to the file. It is not a general file read either: IIS serves static files through its own code, which does not follow this traversal. In the study, the path reached a page in the Windows component store.</p>
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
 </section>
@@ -1211,6 +1283,27 @@ body{background-color:var(--ground)}
 <aside class="more"><h3>Why VB.NET runs here</h3><ul><li>ASP.NET compiles a page on demand. The site’s configuration supplies the language when the page omits it.</li><li><code>#ExternalSource</code> maps generated code to the original page for debugging. The highlighted quotes mark the path string.</li><li>The file name check rejects the straight quote (U+0022). VB also recognizes left and right curly quotes (U+201C and U+201D) and the fullwidth quote (U+FF02).</li><li>The IIS worker loads the compiled page under the application pool identity.</li></ul></aside>
 <aside class="notes"><h3>VB.NET can read part of the path as code</h3><p>Windows stores the WinSxS copy of default.aspx in compressed form. ASP.NET sees no language declaration, so it uses the configured default. In classic ASP.NET that default is Visual Basic unless the site overrides it.</p><p>This is a simplified line from generated VB source. The highlighted path should be debug information. ASP.NET puts it into VB source, so the compiler also has to parse it as a string.</p><p>Press Next. The source generator did not escape the path for the compiler. A Unicode quotation mark that passed the earlier filter can terminate the string. The compiler can then interpret subsequent text as code. Compilation and execution are separate events.</p>
 <p class="src">Based on <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight Cyber, NemesIIS</a> and the supplied NemesIIS report, pp. 4–6.</p></aside>
+</section>
+
+<section data-ref="11.5" class="slide" data-path="/part-1/why-three" aria-label="Why it takes all three bugs">
+<div class="canvas"><div class="security-panel fix19 need115" role="group" aria-label="No single bug is enough. The path check bug alone reaches a page outside the site root, but leaves about 18 characters of room on a default site. Adding the VB compiler bug gives code execution, but only where the site already has a Visual Basic page. Adding the IIS rewrite bug removes the length limit and lets a colon through, and Windows supplies the page. Together they give code execution on a default install.">
+<div class="policy"><span class="teal">No single bug is enough.</span> Each one removes a limit on the others.</div>
+<div class="rule head19 overline"><div>Bugs used</div><div>What the attacker gets</div><div>What still limits it</div></div>
+<div class="rule"><div><b class="green">Path check</b><small>Bug 2 alone</small></div><div>A page outside the site root.</div><div>About 18 characters of room on a default site.</div></div>
+<div class="rule" data-f="1"><div><b class="pink">+ VB compiler</b><small>Bugs 2 and 3</small></div><div>Code execution.</div><div>The site must already have a Visual Basic page.</div></div>
+<div class="rule" data-f="2"><div><b class="teal">+ IIS rewrite</b><small>All three bugs</small></div><div>Code execution on a default install.</div><div>Nothing. Windows supplies the page.</div></div>
+<div class="callout" data-f="3"><strong class="green">What the rewrite adds:</strong> it removes the length limit and lets a colon through. The colon triggers the weak path check.</div>
+</div></div>
+<aside class="more"><h3>Where the limits come from</h3><ul>
+<li>The weak check needs a physical path over 259 characters or a stray colon. The default URL limit is 260 characters.</li>
+<li>The default site root, <code>C:&#92;inetpub&#92;wwwroot</code>, takes 18 characters. That leaves 18 for the folders and the page name.</li>
+<li>ASP.NET measures URL length and checks banned characters on the normalized path. After the rewrite bug, that path is a single slash.</li>
+<li>The rewrite bug alone cannot read files. IIS’s own file code ignores “go up” steps.</li>
+<li>A long site root or a raised URL limit gives the path check more room on its own.</li>
+</ul></aside>
+<aside class="notes"><h3>Why it takes all three bugs</h3><p>Why does this need three bugs? Start with the path check alone. It reaches a page outside the site root. On a default site that is hard to use. The weak check needs a path of 260 characters, the URL limit is 260, and the site root takes 18 of them. That leaves about 18 characters for the folders and the page name.</p>
+<p>Press Next. Add the VB compiler bug and the attacker gets code execution, but only where the site already has a Visual Basic page or a page that declares no language. Searchlight found that roughly 9% of pages on GitHub declare Visual Basic.</p>
+<p>Press Next. The rewrite bug removes both limits. Windows ships a page that compiles as Visual Basic, but its path is far longer than 18 characters. Press Next. ASP.NET measures URL length on the normalized path, and after the rewrite bug that path is a single slash. The same trick lets a colon through, and the colon triggers the weak path check without any padding. The next slide follows one request through all three.</p><p class="src">Source: <a href="https://www.slcyber.io/research/nemesiis-writeup">Searchlight technical writeup</a>.</p></aside>
 </section>
 
 <section data-ref="12" class="slide trace" data-path="/part-1/chain" aria-label="How the three bugs lead to code execution">
@@ -1253,7 +1346,7 @@ body{background-color:var(--ground)}
 <div class="callout"><strong class="green">Use the vendor’s NemesIIS rule and patch IIS and .NET.</strong> Character filters alone leave gaps.</div>
 </div></div>
 <aside class="more"><h3>Scope the policy to the route</h3><ul><li>Check the full request URI, including the query, with the vendor’s NemesIIS rule. Inspect decoded path segments before the proxy removes them.</li><li>On strict file routes, reject unexpected double quotes, line separators and parent-directory segments.</li><li>Free text in a search query can contain curly quotes. Test with real traffic before applying broad character bans.</li><li>Microsoft publishes Azure WAF mitigations. Akamai lists rule 3000993. Keep the origin behind the WAF.</li></ul></aside>
-<aside class="notes"><h3>What should the WAF block?</h3><p>The rows illustrate a restrictive path policy for affected endpoints. They are not an exhaustive signature. The quoted characters on slide 12 are the ones to check in the decoded path. A normal extension such as .aspx contains a dot without being a dot-only path segment.</p><p>Microsoft’s published WAF guidance inspects the decoded request URI for patterns in context. Apply the supported rules to the full URI, including the query. Check that the proxy and origin agree on decoding. Patch the server and investigate earlier exposure.</p><p class="src">Sources: <a href="https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis">Akamai</a>, <a href="https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/">Cloudflare</a>, <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Azure WAF</a>, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft</a>.</p></aside>
+<aside class="notes"><h3>What should the WAF block?</h3><p>The rows illustrate a restrictive path policy for affected endpoints. They are not an exhaustive signature. The quoted characters on slide 14 are the ones to check in the decoded path. A normal extension such as .aspx contains a dot without being a dot-only path segment.</p><p>Microsoft’s published WAF guidance inspects the decoded request URI for patterns in context. Apply the supported rules to the full URI, including the query. Check that the proxy and origin agree on decoding. Patch the server and investigate earlier exposure.</p><p class="src">Sources: <a href="https://www.akamai.com/blog/security-research/cve-2026-142748-unauthenticated-rce-nemesiis">Akamai</a>, <a href="https://developers.cloudflare.com/changelog/post/2026-12-09-emergency-waf-release/">Cloudflare</a>, <a href="https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-nemesiis-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359">Azure WAF</a>, <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft</a>.</p></aside>
 </section>
 
 <section data-ref="14" class="slide" data-path="/part-1/13-hours" aria-label="GreyNoise saw an exploit attempt after 13 hours">
@@ -1432,25 +1525,25 @@ body{background-color:var(--ground)}
 </section>
 
 <section data-ref="18.5" class="slide" data-path="/part-1/three-updates" aria-label="Three updates, not one">
-<div class="canvas"><div class="security-panel fix19" role="group" aria-label="Microsoft released three updates for three different bugs. The December 8 .NET Framework update fixes NemesIIS, CVE-2026-142748. The December 8 Windows update fixes iis2bleed, CVE-2026-145705, a memory leak in HTTP.sys. The December 10 out-of-band Windows update fixes CVE-2026-105519, an access bypass in IIS, and includes the December 8 Windows fixes. A server needs two packages: the .NET Framework update and the December 10 Windows update.">
+<div class="canvas"><div class="security-panel fix19" role="group" aria-label="Microsoft released three updates for three different bugs. The December 8 .NET Framework update fixes NemesIIS, CVE-2026-142748. The December 8 Windows update fixes iis2bleed, CVE-2026-145705, a memory leak in HTTP.sys. The December 10 out-of-band Windows update fixes CVE-2026-105519, the IIS rewrite bug used as Bug 1 of the chain, which can also bypass access rules. It includes the December 8 Windows fixes. A server needs two packages: the .NET Framework update and the December 10 Windows update.">
 <div class="policy"><span class="teal">Three updates for three different bugs.</span> No single update fixes all three.</div>
 <div class="rule head19 overline"><div>Update</div><div>Released</div><div>What it fixes</div></div>
 <div class="rule"><div><b>.NET Framework</b><small>security update</small></div><div class="when19">DEC 08</div><div><b class="pink">NemesIIS</b> <span class="cve19">&nbsp;CVE-2026-142748</span><small>A request with no login runs code in ASP.NET.</small></div></div>
 <div class="rule" data-f="1"><div><b>Windows</b><small>monthly security update</small></div><div class="when19">DEC 08</div><div><b class="green">iis2bleed</b> <span class="cve19">&nbsp;CVE-2026-145705</span><small>HTTP.sys can leak server memory.</small></div></div>
-<div class="rule" data-f="2"><div><b>Windows</b><small>out-of-band update</small></div><div class="when19">DEC 10</div><div><b class="teal">Second IIS bug</b> <span class="cve19">&nbsp;CVE-2026-105519</span><small>A request with no login can bypass access rules.</small></div></div>
+<div class="rule" data-f="2"><div><b>Windows</b><small>out-of-band update</small></div><div class="when19">DEC 10</div><div><b class="teal">IIS rewrite bug</b> <span class="cve19">&nbsp;CVE-2026-105519</span><small>Bug 1 of the chain. It can also bypass access rules.</small></div></div>
 <div class="callout" data-f="3"><strong class="green">A server needs two packages.</strong> The December 10 Windows update includes the December 8 Windows fixes. It does not include the .NET Framework fix.</div>
 </div></div>
 <aside class="more"><h3>What each update fixes</h3><ul>
-<li>NemesIIS, CVSS 9.8: code injection in ASP.NET on .NET Framework. The earlier slides cover this bug.</li>
+<li>NemesIIS, CVSS 9.8: code injection in ASP.NET on .NET Framework.</li>
 <li>iis2bleed, CVSS 7.5: an out-of-bounds read in HTTP.sys over HTTP/2 or HTTP/3. CERT-EU says it can leak <code>web.config</code>, which can hold the machine key.</li>
-<li>CVE-2026-105519, CVSS 8.1: needs Forms authentication or URL-based authorization. Microsoft marks it as exploited.</li>
+<li>CVE-2026-105519, CVSS 8.1: XBOW found it repairs the IIS rewrite bug, Bug 1. Alone it needs Forms authentication or URL-based authorization.</li>
 <li>Microsoft lists iis2bleed as not exploited as of December 15. Precursor’s tracker reports attempts against sensors since December 11.</li>
 <li>The affected Windows versions differ for each bug. Check each advisory against the server’s OS.</li>
 </ul></aside>
 <aside class="notes"><h3>Three updates, not one</h3><p>The name NemesIIS covers one bug. Microsoft released three updates that week, for three different bugs. The first is the December 8 .NET Framework update. It fixes NemesIIS.</p>
 <p>Press Next. The December 8 Windows update fixes iis2bleed, an out-of-bounds read in HTTP.sys. CERT-EU says it can leak web.config. That file can hold the machine key from the previous slide.</p>
-<p>Press Next. On December 10, Microsoft released an out-of-band Windows update for CVE-2026-105519. This second IIS bug lets a request with no login bypass access restrictions. It needs Forms authentication or URL-based authorization.</p>
-<p>Press Next. No single update fixes all three. The December 10 Windows update includes the December 8 Windows fixes, but it does not include the .NET Framework fix. So a server needs two packages. The next slide shows how to install them.</p><p class="src">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>, <a href="https://www.cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU</a>, <a href="https://brandefense.io/security-news/nemesiis-iis2bleed-iis-code-execution/">Brandefense on iis2bleed</a>, <a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security tracker</a>. The iis2bleed status is from Microsoft’s advisory for CVE-2026-145705, checked December 15.</p></aside>
+<p>Press Next. On December 10, Microsoft released an out-of-band Windows update for CVE-2026-105519. You have seen this bug. XBOW compared the patched files and found that the update repairs the IIS rewrite bug, Bug 1 of the chain. The .NET Framework update alone leaves Bug 1 in place. On its own, Bug 1 lets a request with no login bypass access restrictions. That needs Forms authentication or URL-based authorization. Microsoft marks it as exploited.</p>
+<p>Press Next. No single update fixes all three. The December 10 Windows update includes the December 8 Windows fixes, but it does not include the .NET Framework fix. So a server needs two packages. The next slide shows how to install them.</p><p class="src">Sources: <a href="https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/">Microsoft Security Blog</a>, <a href="https://www.cert.europa.eu/publications/security-advisories/2026-024/">CERT-EU</a>, <a href="https://brandefense.io/security-news/nemesiis-iis2bleed-iis-code-execution/">Brandefense on iis2bleed</a>, <a href="https://www.precursorsecurity.com/blog/nemesiis-critical-iis-rce-vulnerability">Precursor Security tracker</a>, <a href="https://xbow.com/labs/field-notes/nemesiis-the-vengeance-of-unicode">XBOW</a>. The iis2bleed status is from Microsoft’s advisory for CVE-2026-145705, checked December 15.</p></aside>
 </section>
 
 <section data-ref="19" class="slide" data-path="/part-1/homework" aria-label="Which updates do IIS servers need?">
