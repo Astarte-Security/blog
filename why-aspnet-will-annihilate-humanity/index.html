@@ -911,11 +911,14 @@ body{background-color:var(--ground)}
 .hold19 .rule:not(.head19)>div:last-child{font-size:22px;color:var(--quiet)}
 .census16 .coverage16{margin:22px 0;width:100%;table-layout:fixed;border-collapse:collapse;text-align:left}
 .coverage16 th{font:600 21px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.04em;background:var(--panel);color:var(--quiet);padding:15px 21px}
-.coverage16 th:nth-child(1){width:18%}
-.coverage16 th:nth-child(2){width:17%}
-.coverage16 th:nth-child(3){width:23%}
-.coverage16 th:nth-child(4){width:17%}
-.coverage16 td{font:520 25px/1.28 var(--mono);height:113px;padding:15px 21px;border-bottom:1px solid var(--line)}
+.coverage16 th{padding:15px 14px}
+.coverage16 th:nth-child(1){width:16%}
+.coverage16 th:nth-child(2){width:13%}
+.coverage16 th:nth-child(3){width:16%}
+.coverage16 th:nth-child(4){width:24%}
+.coverage16 th:nth-child(5){width:12%}
+.coverage16 td{font:520 23px/1.28 var(--mono);height:113px;padding:15px 14px;border-bottom:1px solid var(--line)}
+.coverage16 .hit16 i{background:var(--hot);min-width:4px}
 .coverage16 td:first-child{font-size:31px;font-weight:700}
 .coverage16 td small{display:block;color:var(--quiet);font:500 21px/1.4 var(--mono);margin-top:3px}
 .coverage16 td b{font-size:33px;color:var(--mint)}
@@ -1745,28 +1748,30 @@ body{background-color:var(--ground)}
 </section>
 
 <section data-ref="28" class="slide" data-path="/part-3/exposure-vs-damage" aria-label="How do the three vulnerabilities compare?">
-<div class="canvas"><div class="security-panel census16" role="group" aria-label="Censys observed 4.18 million hosts running PHP and 1.49 million running IIS with classic ASP.NET. The Java4Shell advisory gives no comparable host count. Login requirements vary across the 11 products listed. None of these measurements establish patch status.">
-<div class="overline">Censys &nbsp; / &nbsp; Internet-facing hosts &nbsp; / &nbsp; 2026 snapshots</div>
+<div class="canvas"><div class="security-panel census16" role="group" aria-label="Censys observed 4.18 million hosts running PHP and 1.49 million running IIS with classic ASP.NET. The Java4Shell advisory gives no comparable host count. Reported compromises run the other way: Huntress saw at least 3,395 servers hit through NemesIIS in five days, the largest confirmed PHP2Shell campaign rooted 25 servers, and no Java4Shell compromise is confirmed. Exposure did not predict damage.">
+<div class="overline">Hosts: Censys snapshots, 2026 &nbsp; / &nbsp; Compromises: public reports</div>
 <table class="coverage16">
-<thead><tr><th>Vulnerability</th><th>Stack</th><th>Hosts observed</th><th>Login needed?</th><th>Verify locally</th></tr></thead>
+<thead><tr><th>Vulnerability</th><th>Stack</th><th>Hosts observed</th><th><div data-f="1">Reported compromises</div></th><th>Login?</th><th>Verify locally</th></tr></thead>
 <tbody>
-<tr><td>PHP2Shell<small>Oct 23</small></td><td>PHP</td><td><b>4.18M</b><div class="hostbar"><i style="width:100%"></i></div></td><td>No</td><td>PHP version and patch level</td></tr>
-<tr><td>NemesIIS<small>Dec 09</small></td><td>IIS + classic<br>ASP.NET</td><td><b>1.49M</b><div class="hostbar"><i style="width:35.65%"></i></div></td><td>No</td><td>.NET Framework and Windows updates</td></tr>
-<tr><td>Java4Shell<small>Nov 18 advisory</small></td><td>OpenJDK</td><td><strong>No host total</strong></td><td>Depends on the app</td><td>Java runtime and CPU features</td></tr>
+<tr><td>PHP2Shell<small>Oct 23</small></td><td>PHP</td><td><b>4.18M</b><div class="hostbar"><i style="width:100%"></i></div></td><td><div data-f="1"><b class="pink">25</b> servers<div class="hostbar hit16"><i style="width:0.74%"></i></div></div></td><td>No</td><td>PHP version and patch level</td></tr>
+<tr><td>NemesIIS<small>Dec 09</small></td><td>Classic<br>ASP.NET</td><td><b>1.49M</b><div class="hostbar"><i style="width:35.65%"></i></div></td><td><div data-f="1"><b class="pink">3,395</b> servers<div class="hostbar hit16"><i style="width:100%"></i></div></div></td><td>No</td><td>.NET and Windows updates</td></tr>
+<tr><td>Java4Shell<small>Nov 18 advisory</small></td><td>OpenJDK</td><td><strong>No host total</strong></td><td><div data-f="1"><strong>None confirmed</strong></div></td><td>Depends on the app</td><td>Java runtime and CPU features</td></tr>
 </tbody></table>
-<div class="callout"><b class="green">Java4Shell</b> &nbsp;Censys lists 11 product examples. Researchers demonstrated code execution without a login in six and needed a login in five.</div>
+<div class="callout" data-f="1"><b class="green">Exposure did not predict damage.</b> PHP2Shell had almost three times the hosts. Its reported compromises number in the dozens, against thousands for NemesIIS.</div>
 </div></div>
 <aside class="more"><h3>What the numbers cover</h3>
 <table><tr><th></th><th>NemesIIS</th><th>PHP2Shell</th><th>Java4Shell</th></tr>
 <tr><td>CVSS</td><td>9.8</td><td>9.2</td><td>8.1</td></tr>
 <tr><td>Version</td><td>v3.1</td><td>v4.0</td><td>v3.1</td></tr>
 <tr><td>Bug class</td><td>Logic</td><td>Memory</td><td>Memory</td></tr>
-</table><ul><li>Oracle scored Java4Shell at 8.1 under CVSS v3.1. Compare scores within the same version.</li><li>Censys lists six products where researchers demonstrated execution without login and five that required login. These are examples, not host counts.</li><li>CISA added NemesIIS to KEV after one day and PHP2Shell after five. Responders reported ransomware by day four for NemesIIS.</li></ul></aside>
+</table><ul><li>Oracle scored Java4Shell at 8.1 under CVSS v3.1. Compare scores within the same version.</li><li>Java4Shell: Censys lists 11 product examples. Six ran code without a login and five needed one. These are examples, not host counts.</li><li>Compromise counts use different methods. NemesIIS: Huntress customers, five days. PHP2Shell: one campaign in the first month.</li><li>CISA added NemesIIS to KEV after one day and PHP2Shell after five. Responders reported ransomware by day four for NemesIIS.</li></ul></aside>
 <aside class="notes"><h3>How do the three vulnerabilities compare?</h3>
 <p>Read the host column as a count of deployments. Censys observed 4,184,559 hosts running PHP on October 23 and about 1.49 million running IIS with classic ASP.NET on December 9. Both counts include servers that may already be patched.</p>
 <p>On November 18, Censys published application examples for Java4Shell without a comparable Java host count. It cannot verify the runtime build or CPU from the application alone. The gap in the chart means the total is unknown. The 11 examples come from two lists of products tested with and without authentication. They are a sample.</p>
 <p>Modat separately counted 90,407 hosts that needed checks across nine products. That narrower survey uses a different population, so it stays out of this comparison.</p>
-<p class="src">Sources: <a href="https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis/">Censys on NemesIIS</a>, <a href="https://censys.com/advisory/cve-2026-109618-cve-2026-109619/">Censys on PHP2Shell</a>, <a href="https://threatdefence.com/article/php2shell-php-remote-code-execution-advisory">ThreatDefence</a>, <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress</a>, <a href="https://censys.com/advisory/cve-2026-114938/">Censys on Java4Shell</a>, <a href="https://modat.io/blog/java4shell-java-exposure/">Modat survey</a>, <a href="https://linux.oracle.com/cve/CVE-2026-114938.html">Oracle</a>.</p></aside>
+<p>Press Next. Now compare the damage. In the first five days of NemesIIS, Huntress saw exploitation on at least 3,395 servers in about 3,066 organizations. For PHP2Shell, the largest confirmed count is 25 servers rooted in one campaign in the first month. 24 of them were Palo Alto firewalls. Check Point gateways were also hit, with no public count. GreyNoise logged 1,305 successful exploitations, but those were its own sensors. For Java4Shell, no compromise is confirmed. CrowdSec reported attempts but no mass exploitation as of November 30.</p>
+<p>These counts use different methods and time windows, so read them as thousands, dozens and none. PHP2Shell had almost three times the exposed hosts and a small fraction of the damage. Exposure did not predict damage.</p>
+<p class="src">Sources: <a href="https://censys.com/blog/nemesiis-cve-2026-142748-technical-analysis/">Censys on NemesIIS</a>, <a href="https://censys.com/advisory/cve-2026-109618-cve-2026-109619/">Censys on PHP2Shell</a>, <a href="https://threatdefence.com/article/php2shell-php-remote-code-execution-advisory">ThreatDefence</a>, <a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet">Huntress</a>, <a href="https://censys.com/advisory/cve-2026-114938/">Censys on Java4Shell</a>, <a href="https://modat.io/blog/java4shell-java-exposure/">Modat survey</a>, <a href="https://linux.oracle.com/cve/CVE-2026-114938.html">Oracle</a>, <a href="https://www.crowdsec.net/vulntracking-report/java4shell-cve-2026-114938">CrowdSec on Java4Shell</a>.</p></aside>
 </section>
 
 <section data-ref="29" class="slide" data-path="/part-3/easy-vs-hard" aria-label="Exploit requirements and reported attacks">
